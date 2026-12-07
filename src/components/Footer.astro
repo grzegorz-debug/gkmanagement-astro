@@ -6,23 +6,39 @@ const currentYear = new Date().getFullYear();
 
 <footer class="mt-auto border-t border-white/10 bg-[#0B2559] text-slate-300">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-    <!-- Kolumna 1: Dane firmy podzielone na 2 równe kolumny (lewa 11px, prawa 10px) -->
-    <div class="grid grid-cols-2 gap-4 leading-relaxed">
-      <!-- Lewa podkolumna: Adres (11px) -->
-      <div class="space-y-0.5 text-[11px] text-slate-200">
-        <p class="font-bold text-white">GK Management Sp. z o.o.</p>
-        <p>ul. Chmielna 2/31</p>
-        <p>00-020 Warszawa</p>
-        <p>Poland</p>
-      </div>
+    <!-- Kolumna 1: Logo (50 px) nad dwoma podkolumnami danych firmy -->
+    <div>
+      <a
+        href="/"
+        aria-label="GK Management Sp. z o.o. — Strona główna"
+        class="inline-flex h-[50px] items-center"
+      >
+        <img
+          src="/logo/GKM_logo_white.png"
+          alt="GK Management Sp. z o.o."
+          class="h-[50px] w-auto object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
 
-      <!-- Prawa podkolumna: Dane rejestrowe (10px) -->
-      <div class="space-y-0.5 text-[10px] tabular-nums text-slate-300">
-        <p>NIP 525 284 71 29</p>
-        <p>VAT UE PL 525 284 71 29</p>
-        <p>EORI PL 525284712900000</p>
-        <p>REGON 387806447</p>
-        <p>KRS 0000875928</p>
+      <div class="mt-4 grid grid-cols-2 gap-4 leading-relaxed">
+        <!-- Lewa podkolumna: Adres (11px) -->
+        <div class="space-y-0.5 text-[11px] text-slate-200">
+          <p class="font-bold text-white">GK Management Sp. z o.o.</p>
+          <p>ul. Chmielna 2/31</p>
+          <p>00-020 Warszawa</p>
+          <p>Poland</p>
+        </div>
+
+        <!-- Prawa podkolumna: Dane rejestrowe (10px) -->
+        <div class="space-y-0.5 text-[10px] tabular-nums text-slate-300">
+          <p>NIP 525 284 71 29</p>
+          <p>VAT UE PL 525 284 71 29</p>
+          <p>EORI PL 525284712900000</p>
+          <p>REGON 387806447</p>
+          <p>KRS 0000875928</p>
+        </div>
       </div>
     </div>
 
