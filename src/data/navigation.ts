@@ -21,6 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Linemods', href: '/partnerzy/linemods', partner: 'linemods' },
     ],
   },
+  { label: 'PRODUKTY', href: '/produkty' },
   {
     label: 'TECHNOLOGIE',
     href: '/technologie',

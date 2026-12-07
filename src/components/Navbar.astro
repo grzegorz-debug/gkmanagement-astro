@@ -25,9 +25,9 @@ const currentPath = Astro.url.pathname;
       />
     </a>
 
-    <!-- PRAWA STRONA: 6 klikalnych pozycji (Desktop) -->
+    <!-- PRAWA STRONA: 7 klikalnych pozycji (Desktop) -->
     <nav aria-label="Nawigacja główna" class="ml-auto hidden lg:block">
-      <ul class="flex items-center gap-1 xl:gap-2">
+      <ul class="flex items-center gap-1 xl:gap-1.5">
         {NAV_ITEMS.map((item) => {
           const isActive =
             item.href === "/"
@@ -40,7 +40,7 @@ const currentPath = Astro.url.pathname;
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 class:list={[
-                  "inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold tracking-wide transition",
+                  "inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-semibold tracking-wide transition",
                   isActive
                     ? "bg-slate-100 text-(--partner-accent,#0B2559)"
                     : "text-slate-700 hover:bg-slate-50 hover:text-(--partner-accent,#0B2559)",
