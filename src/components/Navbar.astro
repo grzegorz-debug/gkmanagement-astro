@@ -4,16 +4,25 @@ import { NAV_ITEMS } from "../data/navigation";
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur">
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <!-- LEWA STRONA: Zarezerwowany box na logo -->
+<header
+  id="main-navbar"
+  data-scrolled="false"
+  class="group/nav sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur transition-colors duration-300 data-[scrolled=true]:border-slate-300/90 data-[scrolled=true]:bg-white/98 data-[scrolled=true]:shadow-sm"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 transition-[height] duration-300 ease-out sm:px-6 lg:px-8 group-data-[scrolled=true]/nav:h-14">
+    <!-- LEWA STRONA: Logo z public/logo/GKM_logo.png (proporcjonalnie skalowane przy przewijaniu) -->
     <a
       href="/"
       aria-label="GK Management Sp. z o.o. — Strona główna"
-      class="flex h-12 w-48 shrink-0 items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50 text-xs font-semibold tracking-wider text-slate-500 transition hover:border-slate-400"
+      class="flex h-12 shrink-0 origin-left items-center transition-transform duration-300 ease-out group-data-[scrolled=true]/nav:scale-[0.8]"
     >
-      <!-- Podmień ten tekst na <img src="/logo-gk-management.webp" alt="GK Management Sp. z o.o." class="h-10 w-auto" /> -->
-      LOGO BOX (192×48)
+      <img
+        src="/logo/GKM_logo.png"
+        alt="GK Management Sp. z o.o."
+        class="h-10 w-auto object-contain sm:h-11"
+        loading="eager"
+        decoding="async"
+      />
     </a>
 
     <!-- PRAWA STRONA: 6 klikalnych pozycji (Desktop) -->
@@ -33,7 +42,7 @@ const currentPath = Astro.url.pathname;
                 class:list={[
                   "inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold tracking-wide transition",
                   isActive
-                    ? "text-(--partner-accent,#0B2559) bg-slate-100"
+                    ? "bg-slate-100 text-(--partner-accent,#0B2559)"
                     : "text-slate-700 hover:bg-slate-50 hover:text-(--partner-accent,#0B2559)",
                 ]}
               >
@@ -138,6 +147,30 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <script>
+  const navbar = document.getElementById("main-navbar");
+  const scrollThreshold = 48;
+  let ticking = false;
+
+  function updateNavbarState() {
+    if (!navbar) return;
+    const isScrolled = window.scrollY > scrollThreshold;
+    navbar.setAttribute("data-scrolled", String(isScrolled));
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateNavbarState);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+
+  updateNavbarState();
+
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
 
