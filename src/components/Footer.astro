@@ -4,25 +4,26 @@ import { NAV_ITEMS } from "../data/navigation";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-auto border-t border-slate-200 bg-slate-900 text-slate-300">
+<footer class="mt-auto border-t border-white/10 bg-[#0B2559] text-slate-300">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-    <!-- Kolumna 1: Marka -->
-    <div>
-      <p class="text-base font-bold tracking-wide text-white">
-        GK Management Sp. z o.o.
-      </p>
-      <p class="mt-2 text-sm leading-relaxed text-slate-400">
-        Doradztwo technologiczne i wdrożenia rozwiązań dla branży Print &amp;
-        Packaging.
-      </p>
-      <p class="mt-4 text-sm">
-        <a
-          href="mailto:biuro@gkmanagement.eu"
-          class="font-medium text-white underline decoration-slate-500 underline-offset-4 transition hover:text-slate-200"
-        >
-          biuro@gkmanagement.eu
-        </a>
-      </p>
+    <!-- Kolumna 1: Dane firmy podzielone na 2 równe kolumny (lewa 11px, prawa 10px) -->
+    <div class="grid grid-cols-2 gap-4 leading-relaxed">
+      <!-- Lewa podkolumna: Adres (11px) -->
+      <div class="space-y-0.5 text-[11px] text-slate-200">
+        <p class="font-bold text-white">GK Management Sp. z o.o.</p>
+        <p>ul. Chmielna 2/31</p>
+        <p>00-020 Warszawa</p>
+        <p>Poland</p>
+      </div>
+
+      <!-- Prawa podkolumna: Dane rejestrowe (10px) -->
+      <div class="space-y-0.5 text-[10px] tabular-nums text-slate-300">
+        <p>NIP 525 284 71 29</p>
+        <p>VAT UE PL 525 284 71 29</p>
+        <p>EORI PL 525284712900000</p>
+        <p>REGON 387806447</p>
+        <p>KRS 0000875928</p>
+      </div>
     </div>
 
     <!-- Kolumna 2: Nawigacja -->
@@ -58,20 +59,17 @@ const currentYear = new Date().getFullYear();
           </a>
         </li>
       </ul>
-      <p class="mt-4 text-xs text-slate-500">
+      <p class="mt-4 text-xs text-slate-400">
         Prezentowane technologie i rozwiązania stanowią wyłączną własność
         intelektualną odpowiednich Partnerów.
       </p>
     </div>
   </div>
 
-  <div class="border-t border-slate-800">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-      <p>
-        &copy; {currentYear} GK Management Sp. z o.o. Wszelkie prawa
-        zastrzeżone.
-      </p>
-      <p>gkmanagement.eu</p>
-    </div>
+  <!-- Dolny pasek: wyśrodkowany względem szerokości ekranu -->
+  <div class="w-full border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">
+    <p>
+      &copy; {currentYear} GK Management Sp. z o.o. Wszelkie prawa zastrzeżone.
+    </p>
   </div>
 </footer>
