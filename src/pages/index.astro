@@ -1,11 +1,19 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Strona główna"
+  description="GK Management Sp. z o.o. — doradztwo, technologie i rozwiązania dla branży Print & Packaging."
+  partner="default"
+>
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      GK Management Sp. z o.o.
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-slate-600">
+      Szkielet strony działa. Na górze widać belkę z 6 klikalnymi pozycjami i
+      okruszki, a na dole stopkę.
+    </p>
+  </section>
+</BaseLayout>

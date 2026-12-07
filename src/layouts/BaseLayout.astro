@@ -1,0 +1,79 @@
+---
+import "../styles/themes.css";
+import Navbar from "../components/Navbar.astro";
+import Breadcrumbs, {
+  type BreadcrumbItem,
+} from "../components/Breadcrumbs.astro";
+import Footer from "../components/Footer.astro";
+
+export type PartnerTheme = "default" | "wh-leary" | "linemods" | "partner-3";
+
+interface Props {
+  title: string;
+  description?: string;
+  partner?: PartnerTheme;
+  breadcrumbs?: BreadcrumbItem[];
+  showBreadcrumbsOnHome?: boolean;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "GK Management Sp. z o.o. — doradztwo, technologie i rozwiązania dla branży Print & Packaging.",
+  partner = "default",
+  breadcrumbs,
+  showBreadcrumbsOnHome = true,
+  canonical,
+  ogImage = "/og-default.jpg",
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const canonicalUrl = canonical || `${siteUrl}${Astro.url.pathname}`;
+const fullTitle = title.includes("GK Management")
+  ? title
+  : `${title} | GK Management Sp. z o.o.`;
+---
+
+<!doctype html>
+<html lang="pl" data-partner={partner}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="GK Management Sp. z o.o." />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+
+    <!-- Dodatkowe meta / JSON-LD wstrzykiwane z konkretnych podstron -->
+    <slot name="head" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
+    <Navbar />
+    <Breadcrumbs items={breadcrumbs} showOnHome={showBreadcrumbsOnHome} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

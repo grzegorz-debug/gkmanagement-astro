@@ -1,0 +1,41 @@
+@import "tailwindcss";
+/* Domyślna paleta GK Management Sp. z o.o. */
+:root,
+[data-partner="default"] {
+  --partner-accent: #0b2559;
+  --partner-accent-hover: #c8102e;
+  --partner-surface: #f8fafc;
+  --partner-border: #d5dfef;
+  --partner-badge-bg: #eef2ff;
+  --partner-badge-text: #0b2559;
+}
+
+/* Wariant 1: WH LEARY (bazowy niebieski z motywu — do doprecyzowania po ekstrakcji) */
+[data-partner="wh-leary"] {
+  --partner-accent: #0073e5;
+  --partner-accent-hover: #005bb5;
+  --partner-surface: #f4f8fc;
+  --partner-border: #cfe0f5;
+  --partner-badge-bg: #e6f1fc;
+  --partner-badge-text: #005bb5;
+}
+
+/* Wariant 2: Linemods (wartości robocze — do podmiany po dostarczeniu palety) */
+[data-partner="linemods"] {
+  --partner-accent: #1e293b;
+  --partner-accent-hover: #0f766e;
+  --partner-surface: #f6f8f7;
+  --partner-border: #cbd5e1;
+  --partner-badge-bg: #e2e8f0;
+  --partner-badge-text: #1e293b;
+}
+
+/* Wariant 3: Rezerwa pod trzeciego partnera */
+[data-partner="partner-3"] {
+  --partner-accent: #334155;
+  --partner-accent-hover: #0f172a;
+  --partner-surface: #f8fafc;
+  --partner-border: #cbd5e1;
+  --partner-badge-bg: #f1f5f9;
+  --partner-badge-text: #334155;
+}

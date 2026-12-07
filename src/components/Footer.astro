@@ -1,0 +1,77 @@
+---
+import { NAV_ITEMS } from "../data/navigation";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-slate-200 bg-slate-900 text-slate-300">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+    <!-- Kolumna 1: Marka -->
+    <div>
+      <p class="text-base font-bold tracking-wide text-white">
+        GK Management Sp. z o.o.
+      </p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-400">
+        Doradztwo technologiczne i wdrożenia rozwiązań dla branży Print &amp;
+        Packaging.
+      </p>
+      <p class="mt-4 text-sm">
+        <a
+          href="mailto:biuro@gkmanagement.eu"
+          class="font-medium text-white underline decoration-slate-500 underline-offset-4 transition hover:text-slate-200"
+        >
+          biuro@gkmanagement.eu
+        </a>
+      </p>
+    </div>
+
+    <!-- Kolumna 2: Nawigacja -->
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Nawigacja
+      </p>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a href={item.href} class="transition hover:text-white">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Kolumna 3: Strefy partnerów (IP) -->
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Partnerzy technologiczni
+      </p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li>
+          <a href="/partnerzy/wh-leary" class="transition hover:text-white">
+            WH LEARY
+          </a>
+        </li>
+        <li>
+          <a href="/partnerzy/linemods" class="transition hover:text-white">
+            Linemods
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-slate-500">
+        Prezentowane technologie i rozwiązania stanowią wyłączną własność
+        intelektualną odpowiednich Partnerów.
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p>
+        &copy; {currentYear} GK Management Sp. z o.o. Wszelkie prawa
+        zastrzeżone.
+      </p>
+      <p>gkmanagement.eu</p>
+    </div>
+  </div>
+</footer>
