@@ -1,3 +1,7 @@
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
 export interface NavSubItem {
   label: string;
   href: string;
@@ -21,12 +25,26 @@ export const NAV_ITEMS: NavItem[] = [
       { label: 'Linemods', href: '/partnerzy/linemods', partner: 'linemods' },
     ],
   },
-  { label: 'PRODUKTY', href: '/produkty' },
+  {
+    label: 'PRODUKTY',
+    href: '/produkty',
+    children: [
+      {
+        label: 'Sterowniki MAQ+',
+        href: '/produkty/sterowniki-maq-plus',
+        partner: 'wh-leary',
+      },
+    ],
+  },
   {
     label: 'TECHNOLOGIE',
     href: '/technologie',
     children: [
-      { label: 'Systemy klejenia i QA (WH LEARY)', href: '/technologie/wh-leary', partner: 'wh-leary' },
+      {
+        label: 'System Operacyjny Monet',
+        href: '/technologie/wh-leary/system-operacyjny-monet',
+        partner: 'wh-leary',
+      },
       { label: 'Technologie Linemods', href: '/technologie/linemods', partner: 'linemods' },
     ],
   },

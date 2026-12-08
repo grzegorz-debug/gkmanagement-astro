@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+interface Props {
+  title: string;
+  description?: string;
+  bannerImage?: string;
+  bannerAlt?: string;
+  bannerPosition?: string;
+  bannerHeightClass?: string;
+  showBanner?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description,
+  bannerImage,
+  bannerAlt = title,
+  bannerPosition = "object-center",
+  bannerHeightClass = "h-40 sm:h-52 lg:h-64",
+  showBanner = true,
+  breadcrumbs,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  partner="wh-leary"
+  breadcrumbs={breadcrumbs}
+>
+  <!-- BANNER FULL-WIDTH (tuż pod Navbar i Breadcrumbs) -->
+  {showBanner && (
+    <section class="w-full border-b border-(--partner-border) bg-slate-100">
+      {bannerImage ? (
+        <div
+          class:list={["relative w-full overflow-hidden", bannerHeightClass]}
+        >
+          <img
+            src={bannerImage}
+            alt={bannerAlt}
+            class:list={[
+              "h-full w-full object-cover transition-[object-position] duration-200",
+              bannerPosition,
+            ]}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      ) : (
+        <div
+          class:list={[
+            "flex w-full items-center justify-center bg-slate-200/70 px-4 text-center",
+            bannerHeightClass,
+          ]}
+        >
+          <div class="rounded-lg border border-dashed border-slate-400 bg-white/80 px-6 py-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-600">
+              Zarezerwowane miejsce na banner (100% szerokości ekranu)
+            </p>
+            <p class="mt-1 text-[11px] text-slate-500">
+              Przekaż prop{" "}
+              <code class="font-mono">
+                bannerImage="/banners/nazwa-pliku.webp"
+              </code>
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- Główna treść podstrony (pełna szerokość — sekcje same sterują swoim kontenerem) -->
+  <slot />
+</BaseLayout>
