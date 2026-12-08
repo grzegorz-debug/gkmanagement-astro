@@ -9,7 +9,7 @@ import Footer from "../components/Footer.astro";
 export type PartnerTheme = "default" | "wh-leary" | "linemods" | "partner-3";
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   partner?: PartnerTheme;
   breadcrumbs?: BreadcrumbItem[];
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const {
-  title,
+  title = "GK Management Sp. z o.o.",
   description = "GK Management Sp. z o.o. — doradztwo, technologie i rozwiązania dla branży Print & Packaging.",
   partner = "default",
   breadcrumbs,

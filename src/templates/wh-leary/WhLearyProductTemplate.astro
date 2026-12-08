@@ -1,152 +1,99 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import type { BreadcrumbItem } from "../../data/navigation";
-
-export interface ProductSpec {
-  label: string;
-  value: string;
-}
+import type { BreadcrumbItem } from "../../components/Breadcrumbs.astro";
 
 interface Props {
-  name: string;
-  category: string;
+  title: string;
   description?: string;
-  summary: string;
   bannerImage?: string;
   bannerAlt?: string;
   bannerPosition?: string;
   showBanner?: boolean;
-  image?: string;
-  imageAlt?: string;
-  highlights?: string[];
-  specs?: ProductSpec[];
   breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
-  name,
-  category,
+  title,
   description,
-  summary,
   bannerImage,
-  bannerAlt = `${name} — W.H. Leary`,
+  bannerAlt = `${title} — W.H. Leary`,
   bannerPosition = "object-center",
   showBanner = true,
-  image,
-  imageAlt = name,
-  highlights = [],
-  specs = [],
   breadcrumbs,
 } = Astro.props;
+
+const hasTopContent = Astro.slots.has("content-top");
 ---
 
 <BaseLayout
-  title={`${name} — W.H. Leary`}
-  description={description || summary}
+  title={title}
+  description={description}
   partner="wh-leary"
   breadcrumbs={breadcrumbs}
 >
-  <!-- Niższy banner produktowy (ok. 10–15% niższy niż na stronie ogólnej) -->
-  {showBanner && bannerImage && (
+  <!-- Niższy banner produktowy (ok. 10–15% niższy niż na stronie ogólnej), pełna szerokość -->
+  {showBanner && (
     <section class="w-full border-b border-(--partner-border) bg-slate-100">
-      <div class="relative h-36 w-full overflow-hidden sm:h-44 lg:h-56">
-        <img
-          src={bannerImage}
-          alt={bannerAlt}
-          class:list={[
-            "h-full w-full object-cover transition-[object-position] duration-200",
-            bannerPosition,
-          ]}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+      {bannerImage ? (
+        <div class="relative h-36 w-full overflow-hidden sm:h-44 lg:h-56">
+          <img
+            src={bannerImage}
+            alt={bannerAlt}
+            class:list={[
+              "h-full w-full object-cover transition-[object-position] duration-200",
+              bannerPosition,
+            ]}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      ) : (
+        <div class="flex h-36 w-full items-center justify-center bg-slate-200/70 px-4 text-center sm:h-44 lg:h-56">
+          <div class="rounded-lg border border-dashed border-slate-400 bg-white/85 px-5 py-3">
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-600">
+              Zarezerwowane miejsce na banner (100% szerokości ekranu)
+            </p>
+            <p class="mt-1 text-[11px] text-slate-500">
+              Przekaż prop{" "}
+              <code class="font-mono">
+                bannerImage="/banners/nazwa-pliku.webp"
+              </code>
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   )}
 
-  <!-- Nagłówek i górna sekcja karty produktu -->
-  <section class="border-b border-(--partner-border) bg-(--partner-surface)">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center rounded-full bg-(--partner-badge-bg) px-3 py-1 text-xs font-semibold text-(--partner-badge-text)">
-            W.H. LEARY
-          </span>
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            {category}
-          </span>
-        </div>
-
-        <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          {name}
-        </h1>
-
-        <p class="mt-4 text-base leading-relaxed text-slate-600">{summary}</p>
-
-        {highlights.length > 0 && (
-          <ul class="mt-6 space-y-2 text-sm text-slate-700">
-            {highlights.map((item) => (
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            href="/kontakt"
-            class="inline-flex items-center rounded-md bg-(--partner-accent) px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-(--partner-accent-hover)"
-          >
-            Zapytaj o specyfikację / wdrożenie
-          </a>
-        </div>
-      </div>
-
-      <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 shadow-xs">
-        {image ? (
-          <img
-            src={image}
-            alt={imageAlt}
-            class="h-72 w-full object-contain sm:h-80"
-            loading="eager"
-          />
+  <!-- Dynamiczne pole treści (100% szerokości kontenera) poniżej bannera -->
+  <section class:list={["w-full", hasTopContent ? "py-1" : "py-3"]}>
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        aria-label="Dynamiczne pole treści pod bannerem"
+        class:list={[
+          "h-auto w-full rounded-xl",
+          hasTopContent
+            ? "px-2 py-0.5"
+            : "flex min-h-14 flex-col items-center justify-center border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2 text-center",
+        ]}
+      >
+        {hasTopContent ? (
+          <slot name="content-top" />
         ) : (
-          <div class="flex h-72 w-full items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 text-center text-xs font-semibold tracking-wider text-slate-400 sm:h-80">
-            MIEJSCE NA ZDJĘCIE PRODUKTU
+          <div class="space-y-0.5">
+            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">
+              Zarezerwowane pole na treść (100% szerokości)
+            </p>
+            <p class="text-[11px] text-slate-400">
+              Wypełni się automatycznie po dodaniu treści do{" "}
+              <code class="font-mono">slot="content-top"</code>
+            </p>
           </div>
         )}
       </div>
     </div>
   </section>
 
-  <!-- Treść szczegółowa + tabela parametrów -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-3">
-      <div class="prose max-w-none text-slate-700 lg:col-span-2">
-        <slot />
-      </div>
-
-      {specs.length > 0 && (
-        <aside class="lg:col-span-1">
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">
-              Parametry techniczne
-            </h2>
-            <dl class="mt-4 divide-y divide-slate-200 text-sm">
-              {specs.map((spec) => (
-                <div class="flex justify-between gap-4 py-2.5">
-                  <dt class="text-slate-500">{spec.label}</dt>
-                  <dd class="text-right font-semibold text-slate-900">
-                    {spec.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </aside>
-      )}
-    </div>
-  </section>
+  <!-- Główna treść strony / produktu -->
+  <slot />
 </BaseLayout>

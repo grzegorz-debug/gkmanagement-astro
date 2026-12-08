@@ -1,0 +1,501 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../components/Breadcrumbs.astro";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "Sterowniki serii Maq+" },
+];
+
+const keySpecs = [
+  {
+    label: "Maksymalna liczba kanałów I/O",
+    value: "do 11 łącznie",
+  },
+  {
+    label: "Wyjścia aplikacji kleju (ekstruzja)",
+    value: "do 8 zaworów",
+  },
+  {
+    label: "Wejścia detekcji jakości",
+    value: "do 3 kanałów",
+  },
+  {
+    label: "Dostępne opcje detekcji",
+    value: "ponad 70 (m.in. obecność kleju, odczyt kodów kreskowych)",
+  },
+  {
+    label: "Warianty konfiguracji",
+    value: "aplikacja / detekcja / układ łączony",
+  },
+  {
+    label: "Reakcja na niezgodność",
+    value: "zatrzymanie maszyny lub sygnał odrzutu",
+  },
+  {
+    label: "Oprogramowanie sterujące",
+    value: "Monet (automatyczna konfiguracja wzorów, rotacyjne hasła)",
+  },
+  {
+    label: "Funkcje aplikacji",
+    value: "kompatybilność z regulacją kleju, technologia Tip Seal",
+  },
+  {
+    label: "Łączność i dane",
+    value: "gotowość do iQ Smart Services",
+  },
+];
+---
+
+<WhLearyProductTemplate
+  title="Sterowniki serii Maq+"
+  description="Sterowniki serii Maq+ — rozwiązania W.H. Leary dla branży Print & Packaging."
+  bannerImage="/banners/Controllers-banner.webp"
+  bannerAlt="Sterowniki serii Maq+ — W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Sterowniki serii Maq+
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Wprowadzenie (100% szerokości pola tekstowego) -->
+  <section class="w-full py-6 sm:py-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Wymagania współczesnej linii produkcyjnej rzadko stoją w miejscu.
+        Dzisiaj priorytetem bywa np. szybka i precyzyjna aplikacja kleju, a za
+        pół roku zdobycie zlecenia będzie np. wymagać pełnej kontroli jakości i
+        odrzutu wadliwych produktów bezpośrednio na linii produkcyjnej. Seria
+        <strong class="font-semibold text-slate-900">Maq+</strong> została
+        zaprojektowana tak, aby nie zmuszać Klientów do wymiany sterowników przy
+        każdym kolejnym etapie rozwoju. Jedna, skalowalna platforma bazowa
+        pozwala zacząć od dokładnie tego zakresu, którego potrzebuje linia
+        dzisiaj, i rozbudować układ w miarę wzrostu wymagań odbiorców.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Układ dwukolumnowy 60 / 40 -->
+  <section class="w-full pb-12 pt-2 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-5 lg:items-start lg:gap-12">
+        <!-- Lewa kolumna (60%): Zastosowania, logika pracy i ergonomia -->
+        <div class="space-y-8 lg:col-span-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Jedna platforma, trzy scenariusze wdrożenia
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              Sterownik Maq+ pracuje w oparciu o wspólną jednostkę bazową, którą
+              można skonfigurować dokładnie pod aktualne zadania produkcyjne:
+            </p>
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Wyłącznie detekcja
+                  </strong>{" "}
+                  — nadzór jakościowy z wbudowanymi przyłączami komponentów oraz
+                  możliwością zatrzymania maszyny lub wysterowania układu
+                  odrzutu.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Wyłącznie aplikacja kleju
+                  </strong>{" "}
+                  — obsługa modułu ekstruzji z możliwością regulacji ciśnienia
+                  kleju, technologią <em>Tip Seal</em> oraz otwartą ścieżką do
+                  późniejszego dołożenia inspekcji.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Układ łączony (klejenie + detekcja)
+                  </strong>{" "}
+                  — pełne spięcie dozowania i kontroli w jednym sterowniku,
+                  ukierunkowane na dostarczenie w 100% pełnowartościowego
+                  wyrobu.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Gdzie pracuje na hali
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              Architektura Maq+ sprawdza się wszędzie tam, gdzie liczy się
+              powtarzalność cyklu i szybkie dopasowanie do zmiennej produkcji:
+              np. składarko-sklejarki, falcerki, sztance, formierki tacek oraz
+              linie do produkcji toreb i kopert — w zakładach przetwarzających
+              karton, tekturę falistą, w introligatorniach oraz w produkcji
+              opakowań dla e-commerce, oraz wszędzie tam, gdzie możemy
+              wykorzystać otwartą architekturę układów sterowania
+              przystosowanych do użycia szerokiej gamy sensorów.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Ergonomia ustawień i kontrola w ruchu
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              Codzienną pracę na stanowisku porządkuje interfejs oprogramowania
+              <strong class="font-semibold text-slate-900">Monet</strong>.
+              Rozwiązanie skraca czas narządu dzięki automatycznej konfiguracji
+              położenia wzorów klejenia i przejrzystemu układowi ekranów, który
+              ogranicza czas wdrożenia operatora. Zastosowanie rotacyjnych haseł
+              dostępu chroni ustawienia procesu przed przypadkowymi zmianami
+              między zmianami, a kompatybilność z ekosystemem
+              <strong class="font-semibold text-slate-900">
+                iQ Smart Services
+              </strong>
+              otwiera drogę do diagnostyki i analizy pracy linii.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna (40%): Kluczowe parametry serii Maq+ -->
+        <aside class="lg:col-span-2 lg:sticky lg:top-24">
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6">
+            <h2 class="text-lg font-bold tracking-tight text-(--partner-accent) sm:text-xl">
+              Kluczowe parametry serii Maq+
+            </h2>
+            <dl class="mt-4 divide-y divide-slate-200/80">
+              {keySpecs.map((spec) => (
+                <div class="py-3 first:pt-0 last:pb-0">
+                  <dt class="text-xs font-medium text-slate-500">
+                    {spec.label}
+                  </dt>
+                  <dd class="mt-0.5 text-sm font-semibold leading-snug text-slate-900 tabular-nums">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Jeden wspólny boks (100% szerokości) — Miniatury po lewej + 2 boksy na PDF po prawej -->
+  <section class="w-full pb-12 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 rounded-xl border border-(--partner-border) bg-white p-5 sm:p-6 md:flex-row md:items-center md:gap-8">
+        <!-- Lewa strona: Kompaktowe miniatury (bez nadmiarowych ramek) -->
+        <div class="shrink-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Zdjęcia i wideo
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-4">
+            <!-- Miniatura 1: Zdjęcie 1 -->
+            <button
+              type="button"
+              data-lightbox-src="/pictures/w-leary/MAQ-3-400px.webp"
+              data-lightbox-alt="Sterownik W.H. Leary serii Maq+"
+              aria-label="Powiększ zdjęcie: Sterownik W.H. Leary serii Maq+"
+              class="group relative flex h-20 w-28 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg bg-slate-50/70 p-1.5 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-24 sm:w-32"
+            >
+              <img
+                src="/pictures/w-leary/MAQ-3-400px.webp"
+                alt="Sterownik W.H. Leary serii Maq+"
+                class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1 right-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/65 text-white opacity-75 transition group-hover:opacity-100"
+              >
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Miniatura 2: Zdjęcie 2 -->
+            <button
+              type="button"
+              data-lightbox-src="/pictures/w-leary/MaQplus-extrusion-Module-1878.webp"
+              data-lightbox-alt="Moduł ekstruzji W.H. Leary serii Maq+"
+              aria-label="Powiększ zdjęcie: Moduł ekstruzji W.H. Leary serii Maq+"
+              class="group relative flex h-20 w-28 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg bg-slate-50/70 p-1.5 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-24 sm:w-32"
+            >
+              <img
+                src="/pictures/w-leary/MaQplus-extrusion-Module-1878.webp"
+                alt="Moduł ekstruzji W.H. Leary serii Maq+"
+                class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-1 right-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/65 text-white opacity-75 transition group-hover:opacity-100"
+              >
+                <svg
+                  class="h-3.5 w-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Miniatura 3: Wideo -->
+            <button
+              type="button"
+              data-video-src="/video/wh-leary/MAQ-Combination-Controller_001_1080p.webm"
+              aria-label="Odtwórz film prezentujący sterownik W.H. Leary serii Maq+"
+              class="group relative flex h-20 w-28 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg bg-slate-900 p-2 text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-24 sm:w-32"
+            >
+              <span
+                aria-hidden="true"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-(--partner-accent) text-white shadow transition-transform duration-200 group-hover:scale-110"
+              >
+                <svg
+                  class="ml-0.5 h-4 w-4"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+              <span class="text-[11px] font-medium tracking-wide text-slate-200">
+                Wideo
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prawa strona: Dwa boksy na karty techniczne PDF -->
+        <div class="flex-1 border-t border-slate-200 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Karty techniczne (PDF)
+          </p>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <!-- Boks PDF 1 -->
+            <div class="flex min-h-20 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-center sm:min-h-24">
+              <p class="text-xs text-slate-400">Karta techniczna PDF #1</p>
+            </div>
+
+            <!-- Boks PDF 2 -->
+            <div class="flex min-h-20 items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-center sm:min-h-24">
+              <p class="text-xs text-slate-400">Karta techniczna PDF #2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie i zaproszenie do konsultacji (100% szerokości pola tekstowego) -->
+  <section class="w-full pb-16 sm:pb-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+        <div class="max-w-3xl">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź, jak Maq+ wpisuje się w architekturę Twojej linii.
+          </h2>
+          <p class="mt-2 text-base leading-relaxed text-slate-700">
+            Jeśli rozważasz rozbudowę istniejącej maszyny o dodatkową kontrolę
+            jakości lub zmianę sposobu sterowania aplikacją kleju, porozmawiajmy
+            o konkretnych parametrach procesu i doborze konfiguracji.
+          </p>
+        </div>
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-md bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+        >
+          Umów konsultację techniczną
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox dla zdjęć (natywny <dialog> — centrum ekranu) -->
+  <dialog
+    id="image-lightbox"
+    aria-label="Podgląd zdjęcia w pełnym rozmiarze"
+    class="m-auto max-h-[95dvh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-slate-950/85 backdrop:backdrop-blur-xs"
+  >
+    <div class="relative flex items-center justify-center p-2 sm:p-4">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Zamknij podgląd zdjęcia"
+        class="fixed right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[85dvh] max-w-[92vw] rounded-lg bg-white p-2 object-contain shadow-2xl"
+      />
+    </div>
+  </dialog>
+
+  <!-- Lightbox dla wideo (natywny <dialog> — centrum ekranu) -->
+  <dialog
+    id="video-lightbox"
+    aria-label="Odtwarzacz wideo — Sterownik serii Maq+"
+    class="m-auto max-h-[95dvh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-slate-950/85 backdrop:backdrop-blur-xs"
+  >
+    <div class="relative flex items-center justify-center p-2 sm:p-4">
+      <button
+        id="video-lightbox-close"
+        type="button"
+        aria-label="Zamknij okno wideo"
+        class="fixed right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+      <video
+        id="lightbox-video"
+        controls
+        playsinline
+        preload="none"
+        class="max-h-[85dvh] max-w-[92vw] rounded-lg bg-black shadow-2xl"
+      >
+        Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+      </video>
+    </div>
+  </dialog>
+</WhLearyProductTemplate>
+
+<script>
+  // Lightbox dla zdjęć
+  const imgDialog = document.getElementById(
+    "image-lightbox",
+  ) as HTMLDialogElement | null;
+  const dialogImg = document.getElementById(
+    "lightbox-img",
+  ) as HTMLImageElement | null;
+  const imgCloseBtn = document.getElementById("lightbox-close");
+  const imgTriggers = document.querySelectorAll<HTMLButtonElement>(
+    "[data-lightbox-src]",
+  );
+
+  imgTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!imgDialog || !dialogImg) return;
+      const src = btn.dataset.lightboxSrc;
+      const alt = btn.dataset.lightboxAlt || "";
+      if (!src) return;
+
+      dialogImg.src = src;
+      dialogImg.alt = alt;
+      document.body.classList.add("overflow-hidden");
+      imgDialog.showModal();
+    });
+  });
+
+  imgCloseBtn?.addEventListener("click", () => imgDialog?.close());
+
+  imgDialog?.addEventListener("click", (event) => {
+    if (event.target === imgDialog) imgDialog.close();
+  });
+
+  imgDialog?.addEventListener("close", () => {
+    document.body.classList.remove("overflow-hidden");
+    if (dialogImg) {
+      dialogImg.src = "";
+      dialogImg.alt = "";
+    }
+  });
+
+  // Lightbox dla wideo
+  const videoDialog = document.getElementById(
+    "video-lightbox",
+  ) as HTMLDialogElement | null;
+  const dialogVideo = document.getElementById(
+    "lightbox-video",
+  ) as HTMLVideoElement | null;
+  const videoCloseBtn = document.getElementById("video-lightbox-close");
+  const videoTriggers =
+    document.querySelectorAll<HTMLButtonElement>("[data-video-src]");
+
+  videoTriggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!videoDialog || !dialogVideo) return;
+      const src = btn.dataset.videoSrc;
+      if (!src) return;
+
+      dialogVideo.src = src;
+      document.body.classList.add("overflow-hidden");
+      videoDialog.showModal();
+      dialogVideo.play().catch(() => {});
+    });
+  });
+
+  videoCloseBtn?.addEventListener("click", () => videoDialog?.close());
+
+  videoDialog?.addEventListener("click", (event) => {
+    if (event.target === videoDialog) videoDialog.close();
+  });
+
+  videoDialog?.addEventListener("close", () => {
+    document.body.classList.remove("overflow-hidden");
+    if (dialogVideo) {
+      dialogVideo.pause();
+      dialogVideo.currentTime = 0;
+      dialogVideo.removeAttribute("src");
+      dialogVideo.load();
+    }
+  });
+</script>
