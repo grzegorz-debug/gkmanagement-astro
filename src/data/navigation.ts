@@ -35,6 +35,11 @@ export const NAV_ITEMS: NavItem[] = [
         href: '/produkty/sterowniki-maq-plus',
         partner: 'wh-leary',
       },
+      {
+        label: 'Wyrzutniki opakowań',
+        href: '/produkty/wyrzutniki',
+        partner: 'wh-leary',
+      },
     ],
   },
   {
