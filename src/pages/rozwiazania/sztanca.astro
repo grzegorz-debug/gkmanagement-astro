@@ -1,0 +1,285 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../components/Breadcrumbs.astro";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Rozwiązania", href: "/rozwiazania" },
+  { label: "Sztanca" },
+];
+
+const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
+---
+
+<WhLearyProductTemplate
+  title="Sztanca — rozwiązania dla linii sztancujących"
+  description="Ekonomiczny i niezawodny system kontroli jakości W.H. Leary na sztance — wczesne wykrywanie niezgodnych arkuszy."
+  bannerImage="/banners/die-cutter-banner.webp"
+  bannerAlt="Sztanca — W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Sztanca
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Układ dwukolumnowy 60 / 40 ponad grafiką -->
+  <section class="w-full py-6 sm:py-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-10">
+        <!-- Lewa kolumna (60%): główny opis -->
+        <div class="lg:col-span-3">
+          <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+            Ekonomiczny i niezawodny system kontroli jakości
+            <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+            przeznaczony bezpośrednio na sztance, który pozwala wyłapać błędy
+            już na wczesnym etapie obróbki arkusza — szczególnie tam, gdzie
+            zlecenie nie przechodzi później przez etap klejenia.
+          </p>
+
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+              <span>
+                <strong class="font-semibold text-slate-900">
+                  Wykrywane niezgodności:
+                </strong>
+                pomieszane arkusze (<em>mixed sheet</em>), czyste/niezadrukowane
+                arkusze (<em>blank sheet</em>), błędnie załadowane arkusze (
+                <em>wrong load</em>) oraz arkusze załadowane odwrotnie (
+                <em>reverse load</em>).
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+              <span>
+                <strong class="font-semibold text-slate-900">
+                  Natychmiastowa reakcja linii:
+                </strong>
+                w przypadku wykrycia niezgodnego arkusza system automatycznie
+                zatrzymuje maszynę, umożliwiając operatorowi jego szybkie i
+                bezproblemowe usunięcie.
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+              <span>
+                <strong class="font-semibold text-slate-900">
+                  Prosta obsługa i diagnostyka:
+                </strong>
+                intuicyjna konfiguracja w systemie operacyjnym
+                <strong class="font-semibold text-slate-900">Monet</strong>{" "}
+                skraca czas wdrożenia i narządu, a czytelne komunikaty opisujące
+                przyczynę błędu przyspieszają powrót do produkcji.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Prawa kolumna (40%): Odczyt kodów -->
+        <aside class="lg:col-span-2">
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6">
+            <h2 class="text-lg font-bold tracking-tight text-(--partner-accent) sm:text-xl">
+              Odczyt kodów
+            </h2>
+
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Precyzyjna detekcja przy prędkości do 11 000 arkuszy na
+                  godzinę
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Możliwość skanowania od góry lub od dołu arkusza — dla tektury
+                  litej oraz falistej
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Elastyczny montaż skanera dopasowany do konstrukcji maszyny
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Wielokrotny odczyt każdego kodu minimalizujący ryzyko
+                  fałszywych błędów (<em>false no-reads</em>)
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Dokładna weryfikacja wszystkich kodów kreskowych ANSI, w tym
+                  Code 39, Codabar, Code 128, I 2 of 5, Code 93 oraz UPC/EAN
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  Automatyczne zatrzymanie maszyny, alarm oraz sygnalizacja
+                  świetlna przy wykryciu wadliwego arkusza
+                </span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Grafika w boksie z przyciskiem Play otwierającym modal z filmem -->
+  <section class="w-full pb-12 pt-2 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
+        <div class="relative inline-block max-w-full">
+          <img
+            src="/pictures/w-leary/diecuter-sheet.webp"
+            alt="Kontrola jakości arkusza na sztancy — W.H. Leary"
+            class="block h-auto max-w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <!-- Interaktywny przycisk Play (bez tekstu): 50% wysokości, 18% szerokości od prawej -->
+          <button
+            type="button"
+            id="open-sztanca-video"
+            data-video-src={videoSrc}
+            aria-label="Odtwórz film prezentujący kontrolę jakości na sztancy"
+            title="Odtwórz film"
+            class="group absolute right-[18%] top-1/2 inline-flex h-12 w-12 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--partner-accent) text-white shadow-lg ring-4 ring-white/80 transition hover:scale-110 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-14 sm:w-14"
+          >
+            <svg
+              class="ml-1 h-6 w-6 sm:h-7 sm:w-7"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Domknięcie i zaproszenie do konsultacji (100% szerokości pola tekstowego) -->
+  <section class="w-full pb-16 sm:pb-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+        <div class="max-w-3xl">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź, jak kontrola jakości W.H. Leary wpisuje się w pracę Twojej
+            sztancy.
+          </h2>
+          <p class="mt-2 text-base leading-relaxed text-slate-700">
+            Jeśli chcesz wyeliminować pomieszane, puste lub błędnie załadowane
+            arkusze już na etapie sztancowania — szczególnie przy zleceniach
+            nieklejonych — porozmawiajmy o parametrach Twojej maszyny, doborze
+            miejsca montażu skanera i optymalnej konfiguracji systemu.
+          </p>
+        </div>
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-md bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+        >
+          Umów konsultację techniczną
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL WIDEO -->
+  <dialog
+    id="sztanca-video-modal"
+    aria-label="Odtwarzacz wideo — Sztanca W.H. Leary"
+    class="m-auto w-[92vw] max-w-4xl overflow-visible rounded-xl bg-transparent p-0 backdrop:bg-slate-900/80 backdrop:backdrop-blur-xs"
+  >
+    <div class="relative overflow-hidden rounded-xl bg-black shadow-2xl">
+      <button
+        type="button"
+        id="close-sztanca-video"
+        aria-label="Zamknij okno wideo"
+        class="absolute right-3 top-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-slate-900/75 text-white transition hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+
+      <video
+        id="sztanca-video-player"
+        class="block max-h-[85vh] w-full bg-black"
+        controls
+        playsinline
+        disablepictureinpicture
+        disableRemotePlayback
+        controlslist="nodownload"
+        preload="none"
+      >
+        Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+      </video>
+    </div>
+  </dialog>
+
+  <script>
+    const openBtn = document.getElementById("open-sztanca-video");
+    const closeBtn = document.getElementById("close-sztanca-video");
+    const modal = document.getElementById(
+      "sztanca-video-modal",
+    ) as HTMLDialogElement | null;
+    const player = document.getElementById(
+      "sztanca-video-player",
+    ) as HTMLVideoElement | null;
+
+    function closeModal() {
+      if (!modal || !player) return;
+      player.pause();
+      player.currentTime = 0;
+      modal.close();
+      document.body.style.overflow = "";
+    }
+
+    openBtn?.addEventListener("click", () => {
+      if (!modal || !player) return;
+      const src = openBtn.getAttribute("data-video-src");
+      if (src && player.getAttribute("src") !== src) {
+        player.setAttribute("src", src);
+      }
+      document.body.style.overflow = "hidden";
+      modal.showModal();
+      player.play().catch(() => {});
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    modal?.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+  </script>
+</WhLearyProductTemplate>

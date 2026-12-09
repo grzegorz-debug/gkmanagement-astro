@@ -2,6 +2,7 @@ export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
+
 export interface NavSubItem {
   label: string;
   href: string;
@@ -52,6 +53,8 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'ROZWIĄZANIA',
     href: '/rozwiazania',
     children: [
+      { label: 'Sztanca', href: '/rozwiazania/sztanca' },
+      { label: 'Worki dwuwarstwowe', href: '/rozwiazania/worki-dwuwarstwowe' },
       { label: 'Opakowania kartonowe i tekturowe (WH LEARY)', href: '/rozwiazania/wh-leary', partner: 'wh-leary' },
       { label: 'Wdrożenia Linemods', href: '/rozwiazania/linemods', partner: 'linemods' },
     ],

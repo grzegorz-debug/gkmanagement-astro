@@ -1,0 +1,134 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Rozwiązania", href: "/rozwiazania" },
+  { label: "Worki dwuwarstwowe" },
+];
+---
+
+<WhLearyProductTemplate
+  title="Worki dwuwarstwowe — rozwiązania W.H. Leary"
+  description="Systemy klejenia i kontroli jakości W.H. Leary dla produkcji toreb oraz worków wielowarstwowych."
+  bannerImage="/banners/multi-wall-bag-banner.webp"
+  bannerAlt="Worki dwuwarstwowe — W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Worki dwuwarstwowe
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Wprowadzenie (100% szerokości pola tekstowego) -->
+  <section class="w-full py-6 sm:py-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+        <p>
+          <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+          opracowało i wprowadziło do branży produkcji toreb i worków systemy
+          klejenia oraz kontroli jakości, które zostały zaprojektowane z myślą o
+          dostarczaniu w pełni sprawdzonych wyrobów finalnych i realnych
+          oszczędności kosztowych. Rozwiązania te przystosowane są do integracji
+          z torebkarkami oraz maszynami do produkcji worków wielowarstwowych,
+          podnosząc jakość na każdym etapie produkcji.
+        </p>
+
+        <p>
+          Wyróżnikiem systemów
+          <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+          jest możliwość kontroli kluczowych obszarów procesu produkcyjnego,
+          których wady najczęściej prowadzą do reklamacji oraz wysokich strat
+          materiałowych. Inspekcja obejmuje m.in. przekoszenie worka, aplikację
+          kleju na gorąco i na zimno oraz kontrolę otwarcia worka. Systemy te
+          można wdrożyć na już pracujących liniach, zyskując pewność, że do
+          odbiorcy trafiają wyłącznie pełnowartościowe wyroby.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe korzyści w 2 kolumnach -->
+  <section class="w-full pb-8 pt-2 sm:pb-10">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-10 lg:gap-x-12">
+        <!-- Lewa kolumna -->
+        <ul class="space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Gwarancja jakości wyrobu dzięki prostej i niezawodnej inspekcji
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>Ograniczenie odpadów produkcyjnych</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Precyzyjna aplikacja kleju na zimno zapewniająca oszczędność
+              spoiwa
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Proste, intuicyjne oprogramowanie z interfejsem obrazkowym
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Łatwa integracja z istniejącymi układami aplikacji kleju
+            </span>
+          </li>
+        </ul>
+
+        <!-- Prawa kolumna -->
+        <ul class="space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Kontrola jakości przekładająca się na wymierne oszczędności
+              kosztowe
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>Automatyczny odrzut pojedynczych wadliwych worków</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>Prosta integracja sprzętowa z każdą dnowarką</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+            <span>
+              Minimalizacja przestojów dzięki zautomatyzowanemu oprogramowaniu
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Grafika w boksie (100% szerokości pola tekstowego) -->
+  <section class="w-full pb-12 pt-2 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
+        <img
+          src="/pictures/w-leary/multiwall_bag.webp"
+          alt="Systemy klejenia i kontroli jakości dla produkcji worków wielowarstwowych — W.H. Leary"
+          class="block h-auto max-w-full object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>
