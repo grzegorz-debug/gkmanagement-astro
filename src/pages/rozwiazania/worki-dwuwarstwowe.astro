@@ -7,6 +7,138 @@ const breadcrumbs: BreadcrumbItem[] = [
   { label: "Rozwiązania", href: "/rozwiazania" },
   { label: "Worki dwuwarstwowe" },
 ];
+
+interface HotspotItem {
+  id: string;
+  badge: string;
+  x: string; // pozycja od lewej krawędzi grafiki (np. "40%")
+  y: string; // pozycja od górnej krawędzi grafiki (np. "10%")
+  title: string;
+  description?: string;
+  bullets?: string[];
+  image?: string;
+  imageAlt?: string;
+}
+
+const hotspots: HotspotItem[] = [
+  {
+    id: "punkt-1",
+    badge: "1",
+    x: "40%",
+    y: "10%",
+    title: "Aplikacja kleju",
+    bullets: [
+      "Sterowanie istniejącymi pistoletami klejowymi na gorąco (hot-melt) z poziomu sterownika W.H. Leary",
+      "Połączenie aplikacji kleju na zimno z klejem na gorąco dla realnych oszczędności.",
+      "Pełna integracja z istniejącym ukadem regulacji ciśnienia - sterowanie pompą",
+    ],
+    image: "/pictures/w-leary/Modale/multi-wall-bag-modal1.webp",
+    imageAlt: "Aplikacja kleju — W.H. Leary",
+  },
+  {
+    id: "punkt-2",
+    badge: "2",
+    x: "45%",
+    y: "10%",
+    title: "Detekcja kleju",
+    bullets: [
+      "Monitorowanie braku, obecności, położenia oraz objętości ścieżki klejowej",
+      "Precyzyjny pomiar górnej i dolnej strony worka — zarówno od strony klienta, jak i od strony fabrycznej",
+      "Bieżący podgląd i monitorowanie parametrów na ekranie w oprogramowaniu Monet",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal2.webp",
+    imageAlt: "Detekcja kleju — W.H. Leary",
+  },
+  {
+    id: "punkt-3",
+    badge: "3",
+    x: "60%",
+    y: "10%",
+    title: "Kontrola otwarcia i wykończenia worka",
+    description:
+      "Weryfikacja prawidłowego uformowania oraz zamknięcia dna i wlotu worka gwarantuje, że do odbiorcy trafiają wyłącznie szczelne, pełnowartościowe wyroby.",
+    bullets: [
+      "Eliminacja reklamacji związanych z nieprawidłowym otwarciem lub niedoklejeniem",
+      "Czytelna wizualizacja błędów w oprogramowaniu z interfejsem obrazkowym",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal3.webp",
+    imageAlt: "Kontrola otwarcia i wykończenia worka — W.H. Leary",
+  },
+  {
+    id: "punkt-4",
+    badge: "4",
+    x: "48%",
+    y: "50%",
+    title: "Kontrola przekoszenia worka",
+    bullets: [
+      "Wykrywanie przekoszonych worków przechodzących przez dnowarkę, które mogą spowodować zacięcie lub zatrzymanie maszyny",
+      "Dwustronna kontrola — od strony fabrycznej oraz od strony klienta — zwiększająca dokładność pomiaru",
+      "Identyfikacja odchyleń i przekoszeń jeszcze przed etapem aplikacji kleju, co zapobiega jego błędnemu nałożeniu",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal4.webp",
+    imageAlt: "Kontrola przekoszenia worka — W.H. Leary",
+  },
+  {
+    id: "punkt-5",
+    badge: "5",
+    x: "52%",
+    y: "50%",
+    title: "Integracja sterownika aplikacji kleju",
+    bullets: [
+      "Modernizacja przestarzałych sterowników w celu poprawy precyzji aplikacji kleju na gorąco (hot-melt)",
+      "Wykorzystanie istniejących pistoletów klejowych hot-melt z możliwością późniejszej rozbudowy o detekcję kleju",
+      "Pełna integracja z istniejącym układem regulacji ciśnienia pompy",
+      "Szeroki wybór opcji detekcji rozszerzających możliwości kontroli jakości",
+      "Odrzut wadliwych wyrobów z wykorzystaniem istniejącego wyrzutnika lub innego rozwiązania np In-Line Diverter.",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal5.webp",
+    imageAlt: "Integracja sterownika aplikacji kleju — W.H. Leary",
+  },
+  {
+    id: "punkt-6",
+    badge: "6",
+    x: "65%",
+    y: "65%",
+    title: "Odrzut wadliwych wyrobów",
+    bullets: [
+      "Sterowanie i aktywacja istniejącego wyrzutnika OEM na maszynie",
+      "Precyzyjne usuwanie pojedynczych wadliwych worków z linii",
+      "Weryfikacja odrzutu potwierdzająca skuteczne usunięcie wadliwego wyrobu",
+      "Możliwość doposażenia linii w moduł In-Line Diverter",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal6.webp",
+    imageAlt: "Odrzut wadliwych wyrobów — W.H. Leary",
+  },
+  {
+    id: "punkt-7",
+    badge: "7",
+    x: "40%",
+    y: "90%",
+    title: "Finalna aplikacja kleju",
+    bullets: [
+      "Sterowanie istniejącymi pistoletami klejowymi na gorąco (hot-melt) z poziomu sterownika W.H. Leary",
+      "Połączenie aplikacji kleju na zimno z klejem na gorąco w celu uzyskania realnych oszczędności spoiwa",
+      "Pełna integracja z istniejącym układem regulacji ciśnienia - sterowanie pracą pompy",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal7.webp",
+    imageAlt: "Finalna aplikacja kleju — W.H. Leary",
+  },
+  {
+    id: "punkt-8",
+    badge: "8",
+    x: "45%",
+    y: "90%",
+    title: "Detekcja kleju na gorąco (hot-melt) - finalne klejenie",
+    bullets: [
+      "Monitorowanie braku, obecności, położenia oraz objętości ścieżki klejowej",
+      "Precyzyjny pomiar górnej i dolnej strony worka — z obydwu stron",
+      "Bieżący podgląd i monitorowanie parametrów na ekranie sterownika z systemem operacyjnym Monet",
+    ],
+    image: "/pictures/w-leary/Modale/multiwall_bag-modal8.webp",
+    imageAlt:
+      "Detekcja kleju na gorąco (hot-melt) - finalne klejenie — W.H. Leary",
+  },
+];
 ---
 
 <WhLearyProductTemplate
@@ -117,18 +249,393 @@ const breadcrumbs: BreadcrumbItem[] = [
     </div>
   </section>
 
-  <!-- SEKCJA 3: Grafika w boksie (100% szerokości pola tekstowego) -->
+  <!-- SEKCJA 3: Grafika w boksie z interaktywnymi kółkami-przyciskami -->
   <section class="w-full pb-12 pt-2 sm:pb-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
-        <img
-          src="/pictures/w-leary/multiwall_bag.webp"
-          alt="Systemy klejenia i kontroli jakości dla produkcji worków wielowarstwowych — W.H. Leary"
-          class="block h-auto max-w-full object-contain"
-          loading="lazy"
-          decoding="async"
-        />
+      <div class="flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
+        <div class="relative inline-block max-w-full">
+          <img
+            src="/pictures/w-leary/multiwall_bag.webp"
+            alt="Systemy klejenia i kontroli jakości dla produkcji worków wielowarstwowych — W.H. Leary"
+            class="block h-auto max-w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+
+          {hotspots.map((spot) => (
+            <button
+              type="button"
+              data-hotspot-badge={spot.badge}
+              data-hotspot-title={spot.title}
+              data-hotspot-desc={spot.description ?? ""}
+              data-hotspot-bullets={JSON.stringify(spot.bullets ?? [])}
+              data-hotspot-image={spot.image ?? ""}
+              data-hotspot-image-alt={spot.imageAlt ?? spot.title}
+              aria-label={`Pokaż szczegóły: ${spot.title}`}
+              title={spot.title}
+              style={`left: ${spot.x}; top: ${spot.y};`}
+              class="hotspot-btn group absolute inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--partner-accent) text-xs font-bold text-white shadow-lg ring-4 ring-white/90 transition duration-200 hover:scale-115 hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-10 sm:w-10 sm:text-sm"
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 animate-ping rounded-full bg-(--partner-accent) opacity-25 group-hover:animate-none"
+              />
+              <span class="relative">{spot.badge}</span>
+            </button>
+          ))}
+        </div>
+
+        <p class="mt-4 text-center text-xs text-slate-500">
+          Kliknij oznaczone punkty na schemacie, aby wyświetlić szczegóły
+          kontroli jakości.
+        </p>
       </div>
     </div>
   </section>
+
+  <!-- SEKCJA 4: Boks full-bleed pod grafiką — nagłówek bez zmiany, poniżej układ 40 / 60 na jednolitym tle bg-slate-50 -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Nagłówek sekcji (bez zmiany) -->
+      <div class="space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Worki otwarte (LSI Open Bag) · W.H. Leary
+        </p>
+
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Integracja oprogramowania — system operacyjny Monet
+        </h2>
+      </div>
+
+      <!-- Układ 40 / 60 poniżej nagłówka -->
+      <div class="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (40%): grafika lsi-open-bag-24.png bezpośrednio na tle bg-slate-50 -->
+        <div class="flex items-center justify-center md:col-span-2">
+          <img
+            src="/pictures/w-leary/lsi-open-bag-24.png"
+            alt="Worki otwarte (LSI Open Bag) — system operacyjny Monet W.H. Leary"
+            class="block h-auto max-w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Prawa kolumna (60%): cały tekst -->
+        <div class="md:col-span-3">
+          <p class="text-base leading-relaxed text-slate-700 sm:text-lg">
+            Układy sterowania
+            <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+            wykorzystują autorski system operacyjny
+            <strong class="font-semibold text-slate-900">Monet</strong> —
+            przyjazny dla użytkownika, prosty w nauce i intuicyjnie
+            automatyzujący proces produkcji worków, co ogranicza konieczność
+            ręcznej ingerencji operatora w kontrolę jakości. Rozwiązania Leary
+            usprawniają proces produkcyjny przy prędkościach sięgających
+            <strong class="font-semibold text-slate-900">
+              450 m/min (1500 stóp/min)
+            </strong>
+            , zapewniając wysoką jakość wyrobów oraz skuteczne wykrywanie lub
+            odrzucanie z linii pojedynczych wadliwych worków.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 5: Domknięcie inżynierskie i zaproszenie do konsultacji technicznej -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź, jak systemy W.H. Leary wpisują się w architekturę Twojej
+            linii produkcji worków.
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Jeśli rozważasz modernizację sterowania aplikacją kleju na zimno i
+            na gorąco, wdrożenie kontroli przekoszenia worka lub automatyzację
+            odrzutu wadliwych wyrobów na istniejącej dnowarce, porozmawiajmy o
+            konkretnych parametrach procesu i doborze konfiguracji.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Umów konsultację techniczną
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL INFORMACYJNY DLA PUNKTÓW NA GRAFICE (z pionowym suwakiem przy wyższej treści) -->
+  <dialog
+    id="hotspot-info-modal"
+    aria-labelledby="hotspot-modal-title"
+    class="m-auto max-h-[90vh] w-fit max-w-[95vw] overflow-hidden rounded-2xl bg-transparent p-0 transition-all duration-200 backdrop:bg-slate-900/75 backdrop:backdrop-blur-xs"
+  >
+    <div
+      id="hotspot-modal-scroll"
+      class="relative max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl border border-(--partner-border) bg-white px-6 pb-6 pt-4 shadow-2xl sm:px-8 sm:pb-8 sm:pt-5"
+    >
+      <!-- Zakotwiczony przycisk zamknięcia widoczny także podczas przewijania w dół -->
+      <div class="pointer-events-none sticky top-0 z-20 flex justify-end pb-1">
+        <button
+          type="button"
+          id="close-hotspot-modal"
+          aria-label="Zamknij okno informacji"
+          class="pointer-events-auto inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-slate-100/95 text-slate-600 shadow-xs backdrop-blur-xs transition hover:bg-slate-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Wspólny kontener osi pionowej dla tekstu i grafiki -->
+      <div
+        id="hotspot-modal-content"
+        class="mx-auto flex w-[min(85vw,32rem)] max-w-full flex-col items-center transition-all duration-200"
+      >
+        <!-- Pole tekstowe (poszerza się i reformatuje razem z grafiką w tej samej osi) -->
+        <div id="hotspot-modal-text-box" class="w-full px-3">
+          <div class="flex items-center justify-center gap-3 text-center">
+            <span
+              id="hotspot-modal-badge"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--partner-accent) text-sm font-bold text-white"
+            >
+              1
+            </span>
+            <h2
+              id="hotspot-modal-title"
+              class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl"
+            >
+              Aplikacja kleju
+            </h2>
+          </div>
+
+          <p
+            id="hotspot-modal-desc"
+            class="mt-4 hidden text-center text-base leading-relaxed text-slate-700"
+          ></p>
+
+          <ul
+            id="hotspot-modal-bullets"
+            class="mt-5 space-y-3 text-left text-sm leading-relaxed text-slate-700 sm:text-base"
+          ></ul>
+        </div>
+
+        <!-- Grafika pod tekstem w modalu: startowo 25% oryginału, po kliknięciu 100% -->
+        <div
+          id="hotspot-modal-image-wrap"
+          class="mt-5 hidden w-full flex-col items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3"
+        >
+          <img
+            id="hotspot-modal-image"
+            src=""
+            alt=""
+            title="Kliknij, aby powiększyć do 100% lub zmniejszyć do 25%"
+            class="mx-auto block h-auto max-w-full cursor-zoom-in object-contain transition-all duration-200"
+          />
+          <span
+            id="hotspot-modal-image-hint"
+            class="mt-2 text-center text-[11px] text-slate-500"
+          >
+            Rozmiar 25% — kliknij grafikę, aby wyświetlić 100% oryginału
+          </span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const modal = document.getElementById(
+      "hotspot-info-modal",
+    ) as HTMLDialogElement | null;
+    const modalScrollEl = document.getElementById(
+      "hotspot-modal-scroll",
+    ) as HTMLDivElement | null;
+    const closeBtn = document.getElementById("close-hotspot-modal");
+    const contentEl = document.getElementById(
+      "hotspot-modal-content",
+    ) as HTMLDivElement | null;
+    const badgeEl = document.getElementById("hotspot-modal-badge");
+    const titleEl = document.getElementById("hotspot-modal-title");
+    const descEl = document.getElementById("hotspot-modal-desc");
+    const bulletsEl = document.getElementById("hotspot-modal-bullets");
+    const imgWrapEl = document.getElementById("hotspot-modal-image-wrap");
+    const imgEl = document.getElementById(
+      "hotspot-modal-image",
+    ) as HTMLImageElement | null;
+    const imgHintEl = document.getElementById("hotspot-modal-image-hint");
+    const hotspotBtns =
+      document.querySelectorAll<HTMLButtonElement>(".hotspot-btn");
+
+    let isImageFullSize = false;
+
+    function applyImageZoom() {
+      if (!contentEl || !imgEl || !imgHintEl) return;
+      const naturalW = imgEl.naturalWidth;
+
+      if (isImageFullSize) {
+        const targetImgW = naturalW > 0 ? naturalW : 640;
+        imgEl.style.width = naturalW > 0 ? `${targetImgW}px` : "100%";
+        contentEl.style.width = `${Math.max(targetImgW + 24, 320)}px`;
+        imgEl.classList.remove("cursor-zoom-in");
+        imgEl.classList.add("cursor-zoom-out");
+        imgHintEl.textContent =
+          "Rozmiar 100% oryginału — kliknij grafikę, aby zmniejszyć do 25%";
+      } else {
+        const targetImgW = naturalW > 0 ? Math.round(naturalW * 0.25) : 240;
+        imgEl.style.width = naturalW > 0 ? `${targetImgW}px` : "25%";
+        contentEl.style.width = `${Math.max(targetImgW + 24, 320)}px`;
+        imgEl.classList.remove("cursor-zoom-out");
+        imgEl.classList.add("cursor-zoom-in");
+        imgHintEl.textContent =
+          "Rozmiar 25% — kliknij grafikę, aby wyświetlić 100% oryginału";
+      }
+    }
+
+    imgEl?.addEventListener("load", () => {
+      applyImageZoom();
+    });
+
+    imgEl?.addEventListener("click", () => {
+      isImageFullSize = !isImageFullSize;
+      applyImageZoom();
+    });
+
+    function closeHotspotModal() {
+      if (!modal) return;
+      modal.close();
+      document.body.style.overflow = "";
+      isImageFullSize = false;
+      if (modalScrollEl) {
+        modalScrollEl.scrollTop = 0;
+      }
+      if (contentEl) {
+        contentEl.style.width = "";
+      }
+      if (imgEl) {
+        imgEl.src = "";
+        imgEl.alt = "";
+        imgEl.style.width = "";
+      }
+      imgWrapEl?.classList.add("hidden");
+      imgWrapEl?.classList.remove("flex");
+    }
+
+    hotspotBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (
+          !modal ||
+          !contentEl ||
+          !badgeEl ||
+          !titleEl ||
+          !descEl ||
+          !bulletsEl ||
+          !imgWrapEl ||
+          !imgEl
+        ) {
+          return;
+        }
+
+        badgeEl.textContent = btn.getAttribute("data-hotspot-badge") || "";
+        titleEl.textContent = btn.getAttribute("data-hotspot-title") || "";
+
+        const desc = (btn.getAttribute("data-hotspot-desc") || "").trim();
+        if (desc) {
+          descEl.textContent = desc;
+          descEl.classList.remove("hidden");
+        } else {
+          descEl.textContent = "";
+          descEl.classList.add("hidden");
+        }
+
+        const rawBullets = btn.getAttribute("data-hotspot-bullets");
+        let bullets: string[] = [];
+        try {
+          bullets = rawBullets ? JSON.parse(rawBullets) : [];
+        } catch {
+          bullets = [];
+        }
+
+        bulletsEl.innerHTML = "";
+        if (bullets.length > 0) {
+          bullets.forEach((text) => {
+            const li = document.createElement("li");
+            li.className = "flex items-start gap-2.5";
+
+            const dot = document.createElement("span");
+            dot.className =
+              "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)";
+
+            const span = document.createElement("span");
+            span.textContent = text;
+
+            li.append(dot, span);
+            bulletsEl.appendChild(li);
+          });
+
+          bulletsEl.classList.toggle("border-t", Boolean(desc));
+          bulletsEl.classList.toggle("border-slate-100", Boolean(desc));
+          bulletsEl.classList.toggle("pt-4", Boolean(desc));
+          bulletsEl.classList.remove("hidden");
+        } else {
+          bulletsEl.classList.add("hidden");
+        }
+
+        isImageFullSize = false;
+        const imgSrc = (btn.getAttribute("data-hotspot-image") || "").trim();
+        const imgAlt = (
+          btn.getAttribute("data-hotspot-image-alt") || ""
+        ).trim();
+
+        if (imgSrc) {
+          imgEl.alt = imgAlt || titleEl.textContent || "";
+          imgEl.src = imgSrc;
+          imgWrapEl.classList.remove("hidden");
+          imgWrapEl.classList.add("flex");
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            applyImageZoom();
+          }
+        } else {
+          contentEl.style.width = "";
+          imgEl.src = "";
+          imgEl.alt = "";
+          imgEl.style.width = "";
+          imgWrapEl.classList.add("hidden");
+          imgWrapEl.classList.remove("flex");
+        }
+
+        if (modalScrollEl) {
+          modalScrollEl.scrollTop = 0;
+        }
+        document.body.style.overflow = "hidden";
+        modal.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeHotspotModal);
+
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeHotspotModal();
+    });
+
+    modal?.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeHotspotModal();
+    });
+  </script>
 </WhLearyProductTemplate>

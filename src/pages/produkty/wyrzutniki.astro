@@ -7,13 +7,178 @@ const breadcrumbs: BreadcrumbItem[] = [
   { label: "Produkty", href: "/produkty" },
   { label: "Wyrzutniki opakowań" },
 ];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/wyrzutniki`;
+const bannerImage = "/banners/rejection-banner.webp";
+
+interface SpecItem {
+  label: string;
+  value: string;
+}
+
+const keySpecs: SpecItem[] = [
+  {
+    label: "Zakres działania",
+    value:
+      "Automatyczne śledzenie i identyfikacja lub usuwanie wyrobów niezgodnych",
+  },
+  {
+    label: "Ciągłość pracy linii",
+    value: "Odrzut bez zatrzymywania maszyny i bez spadku wydajności",
+  },
+  {
+    label: "Dostępne metody odrzutu",
+    value:
+      "Pełne automatyczne usunięcie, przekierowanie (re-routing), znakowanie widoczne lub niewidoczne, zakładkowanie (tabbing)",
+  },
+  {
+    label: "Modernizacja (upgrade)",
+    value: "Sprawdzone na rynku zestawy modernizacyjne dla istniejących linii",
+  },
+  {
+    label: "Integracja z maszynami OEM",
+    value:
+      "Współpraca z fabrycznymi urządzeniami odrzucającymi nowoczesnych maszyn",
+  },
+  {
+    label: "Sterowanie procesem",
+    value:
+      "Autorskie technologie odrzutu zintegrowane w systemie operacyjnym Monet",
+  },
+  {
+    label: "Rezultat jakościowy",
+    value: "100% zweryfikowanych produktów trafiających do odbiorcy",
+  },
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Wyrzutniki opakowań — systemy automatycznego odrzutu W.H. Leary",
+      description:
+        "Systemy automatycznego śledzenia i odrzutu opakowań W.H. Leary. Sprawdzone na rynku modernizacje (upgrade), integracja z wyrzutnikami OEM i sterowanie w systemie Monet.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${bannerImage}`,
+      },
+      breadcrumb: {
+        "@id": `${pageUrl}#breadcrumb`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteUrl}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Produkty",
+          item: `${siteUrl}/produkty`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Wyrzutniki opakowań",
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: "Systemy automatycznego odrzutu opakowań W.H. Leary",
+      alternateName: "Automatic Product Rejection Systems",
+      category: "Automatyczne systemy odrzutu i kontroli jakości opakowań",
+      image: `${siteUrl}${bannerImage}`,
+      description:
+        "Automatyczne systemy śledzenia i odrzutu produktów W.H. Leary umożliwiają identyfikację lub usunięcie wyrobów niezgodnych bez zatrzymywania linii produkcyjnej. Obejmują pełny automatyczny odrzut, przekierowanie, znakowanie widoczne lub niewidoczne oraz zakładkowanie, z integracją w systemie operacyjnym Monet oraz współpracą z fabrycznymi urządzeniami odrzucającymi OEM.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isRelatedTo: {
+        "@type": "SoftwareApplication",
+        name: "System Operacyjny Monet",
+        url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
+      },
+      additionalProperty: keySpecs.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.value,
+      })),
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#upgrade-service`,
+      name: "Modernizacja (upgrade) i integracja układów odrzutu opakowań W.H. Leary",
+      serviceType:
+        "Modernizacja i integracja automatycznych systemów odrzutu na liniach produkcyjnych",
+      description:
+        "Dobór, sprawdzona na rynku modernizacja (upgrade) oraz integracja automatycznych systemów odrzutu W.H. Leary z pracującymi maszynami i fabrycznymi wyrzutnikami OEM.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+  ],
+};
 ---
 
 <WhLearyProductTemplate
-  title="Wyrzutniki opakowań — rozwiązania W.H. Leary"
-  description="Wyrzutniki opakowań W.H. Leary — precyzyjne i niezawodne usuwanie wadliwych wyrobów z linii produkcyjnej."
+  title="Wyrzutniki opakowań — systemy automatycznego odrzutu W.H. Leary"
+  description="Automatyczne systemy śledzenia i odrzutu produktów W.H. Leary bez zatrzymywania linii. Sprawdzone na rynku modernizacje (upgrade), integracja z wyrzutnikami OEM i sterowanie w systemie Monet."
+  bannerImage={bannerImage}
+  bannerAlt="Wyrzutniki opakowań — systemy automatycznego odrzutu W.H. Leary"
   breadcrumbs={breadcrumbs}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
   <Fragment slot="content-top">
     <div class="w-full text-center">
       <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
@@ -22,12 +187,159 @@ const breadcrumbs: BreadcrumbItem[] = [
     </div>
   </Fragment>
 
-  <!-- Miejsce na kolejne sekcje treści dla strony Wyrzutniki opakowań -->
-  <section class="w-full py-8 sm:py-10">
+  <!-- SEKCJA 1: Zwarty lead (100% szerokości pola tekstowego) -->
+  <section class="w-full py-6 sm:py-8">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-sm text-slate-500">
-        Baza strony Wyrzutniki opakowań oparta na WhLearyProductTemplate —
-        gotowa na wprowadzenie treści i sekcji.
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Automatyczne systemy śledzenia i odrzutu
+        <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+        identyfikują lub usuwają niezgodne produkty z linii bez zatrzymywania
+        maszyny — pozwalając dostarczać odbiorcy w 100% zweryfikowane wyroby bez
+        utraty wydajności. Jako jedyni na rynku oferujemy sprawdzone w warunkach
+        przemysłowych modernizacje (upgrade’y) układów odrzutu, wdrażane
+        bezpośrednio na pracujących maszynach oraz w integracji z fabrycznymi
+        urządzeniami odrzucającymi OEM.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Układ dwukolumnowy 60 / 40 -->
+  <section class="w-full pb-12 pt-2 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%): Metody odrzutu, modernizacje OEM i Monet OS -->
+        <div class="space-y-8 lg:col-span-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Dobór metody odrzutu pod maszynę i opakowanie
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              Sposób oddzielenia wadliwego egzemplarza wynika bezpośrednio z
+              konstrukcji maszyny oraz charakteru produktu. Systemy W.H. Leary
+              obejmują niemal każdy scenariusz spotykany na produkcji:
+            </p>
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Pełne, automatyczne usunięcie produktu
+                  </strong>
+                  — fizyczny wyrzut wadliwego egzemplarza w trakcie biegu linii.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Przekierowanie (<em>re-routing</em>)
+                  </strong>
+                  — płynna zmiana toru niezgodnego wyrobu na wydzielony odbiór.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Znakowanie produktu
+                  </strong>
+                  — widoczne lub niewidoczne oznaczenie sztuki wymagającej
+                  wycofania z dalszego procesu.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                <span>
+                  <strong class="font-semibold text-slate-900">
+                    Zakładkowanie (<em>tabbing</em>)
+                  </strong>
+                  — precyzyjne oznaczenie miejsca wystąpienia wady w stosie lub
+                  pakiecie.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Sprawdzone modernizacje (upgrade) i integracja z OEM
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              W przypadku maszyn pracujących już na hali wdrażamy sprawdzone na
+              rynku zestawy modernizacyjne, dopasowane mechanicznie i
+              elektrycznie do istniejącej linii. Dla wielu współczesnych maszyn
+              wyposażonych we własne urządzenia odrzucające dostępne są również
+              opcje bezpośredniej integracji z fabrycznym wyrzutnikiem OEM — tak
+              aby wykorzystać najlepszy dostępny wariant odrzutu bez zbędnej
+              ingerencji w konstrukcję maszyny.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              Precyzyjne śledzenie i odrzut w systemie Monet
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-700">
+              Autorskie technologie odrzutu są zintegrowane bezpośrednio w{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                systemie operacyjnym Monet
+              </a>
+              . Ciągłe śledzenie pozycji każdego produktu na linii gwarantuje
+              skuteczne i pewne usunięcie dokładnie tej sztuki, w której wykryto
+              niezgodność — bez ryzyka wybijania dobrych użytków.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna (40%): Zestawienie techniczne 1:1 ze Schema.org -->
+        <aside class="lg:sticky lg:top-24 lg:col-span-2">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-6">
+            <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe założenia systemu odrzutu
+            </h2>
+
+            <dl class="mt-5 divide-y divide-slate-200 text-sm sm:text-base">
+              {keySpecs.map((spec) => (
+                <div class="py-3 first:pt-0 last:pb-0">
+                  <dt class="font-semibold text-slate-900">{spec.label}</dt>
+                  <dd class="mt-1 leading-relaxed text-slate-700">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Domknięcie inżynierskie zachęcające do kontaktu -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź wariant modernizacji lub integracji odrzutu dla swojej
+            maszyny.
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj model maszyny, rodzaj produkowanego opakowania oraz
+            informację, czy linia posiada już fabryczny wyrzutnik OEM. Ocenimy
+            możliwość wdrożenia sprawdzonego upgrade’u W.H. Leary i dobierzemy
+            właściwą metodę odrzutu dla Twojego procesu.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj modernizację linii
+        </a>
       </div>
     </div>
   </section>
