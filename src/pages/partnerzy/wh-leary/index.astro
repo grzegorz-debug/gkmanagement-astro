@@ -1,33 +1,226 @@
 ---
 import WhLearyPageTemplate from "../../../templates/wh-leary/WhLearyPageTemplate.astro";
+import type { BreadcrumbItem } from "../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Partnerzy", href: "/partnerzy" },
+  { label: "W.H. Leary" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/partnerzy/wh-leary`;
+const bannerImage = "/banners/Leary-HQ-banner.webp";
+const demoCenterImage =
+  "/pictures/w-leary/demonstration-and-training-center-equipment.jpg.webp";
+const videoSrc = "/video/wh-leary/We-are-W-H-Leary-Company.webm";
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface RelatedPageCard {
+  category: string;
+  title: string;
+  description: string;
+  href: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Tradycja przemysłowa",
+    value: "95+ lat",
+    note: "nieprzerwanej działalności od 1928 roku",
+  },
+  {
+    label: "Ciągłość zarządzania",
+    value: "3. pokolenie",
+    note: "niezależna firma rodzinna",
+  },
+  {
+    label: "Centrum demo i szkoleń",
+    value: "ok. 930 m²",
+    note: "10 000 stóp kw. z realnymi maszynami",
+  },
+  {
+    label: "Zasięg wsparcia",
+    value: "60+ krajów",
+    note: "zaplecze w Ameryce Płn., Europie i LATAM",
+  },
+];
+
+const relatedPages: RelatedPageCard[] = [
+  {
+    category: "Produkty",
+    title: "Sterowniki serii MAQ+",
+    description:
+      "Modułowe sterowanie aplikacją kleju na zimno i hot-melt oraz kontrolą jakości na liniach pakujących.",
+    href: "/produkty/sterowniki-maq-plus",
+  },
+  {
+    category: "Produkty",
+    title: "Wyrzutniki opakowań",
+    description:
+      "Precyzyjne, automatyczne usuwanie wadliwych wyrobów z linii bez spowalniania produkcji.",
+    href: "/produkty/wyrzutniki",
+  },
+  {
+    category: "Technologie",
+    title: "System Operacyjny Monet",
+    description:
+      "Obrazkowy interfejs przyspieszający przezbrojenia, diagnostykę błędów i wdrożenie operatorów.",
+    href: "/technologie/wh-leary/system-operacyjny-monet",
+  },
+  {
+    category: "Rozwiązania",
+    title: "Sztanca",
+    description:
+      "Odczyt kodów kreskowych ANSI do 11 000 arkuszy/godz. i wczesna detekcja błędów arkusza.",
+    href: "/rozwiazania/sztanca",
+  },
+  {
+    category: "Rozwiązania",
+    title: "Worki dwu- i wielowarstwowe",
+    description:
+      "Aplikacja kleju, kontrola przekoszenia i odrzut pojedynczych worków przy prędkości do 450 m/min.",
+    href: "/rozwiazania/worki-dwuwarstwowe",
+  },
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "W.H. Leary — dlaczego? Partner technologiczny GK Management Sp. z o.o.",
+      description:
+        "Poznaj W.H. Leary — rodzinną firmę z ponad 95-letnią historią, otwartą architekturą systemów klejenia i kontroli jakości, centrum demonstracyjno-szkoleniowym ok. 930 m² i wsparciem w ponad 60 krajach.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${demoCenterImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#manufacturer`,
+      },
+      video: {
+        "@id": `${pageUrl}#video`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${pageUrl}#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+      foundingDate: "1928",
+      description:
+        "Rodzinny producent systemów aplikacji kleju na zimno i na gorąco (hot-melt), kontroli jakości (QA), systemu operacyjnego Monet oraz automatyzacji dla branży opakowań kartonowych, tekturowych, worków wielowarstwowych i procesów end-of-line.",
+      image: `${siteUrl}${bannerImage}`,
+      areaServed: [
+        "Ameryka Północna",
+        "Europa",
+        "Ameryka Łacińska",
+        "Ponad 60 krajów na świecie",
+      ],
+      knowsAbout: [
+        "Systemy aplikacji kleju na zimno i hot-melt",
+        "Kontrola jakości opakowań kartonowych i tekturowych",
+        "System Operacyjny Monet",
+        "Automatyzacja end-of-line i odrzut wadliwych wyrobów",
+      ],
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#video`,
+      name: "We Are W.H. Leary",
+      description:
+        "Film wizerunkowy W.H. Leary prezentujący otwartą architekturę systemów klejenia i kontroli jakości, obsługiwane gałęzie przemysłu opakowaniowego oraz podejście do niezawodności linii produkcyjnych.",
+      thumbnailUrl: `${siteUrl}${demoCenterImage}`,
+      contentUrl: `${siteUrl}${videoSrc}`,
+      encodingFormat: "video/webm",
+      duration: "PT2M13S",
+      uploadDate: "2021-03-31",
+      inLanguage: "en",
+      publisher: {
+        "@id": `${pageUrl}#manufacturer`,
+      },
+    },
+  ],
+};
 ---
 
 <WhLearyPageTemplate
   title="W.H. Leary — dlaczego?"
-  description="W.H. Leary — partner technologiczny GK Management Sp. z o.o. w zakresie systemów aplikacji kleju i kontroli jakości."
-  bannerImage="/banners/Leary-HQ-banner.webp"
+  description="Poznaj W.H. Leary — partnera technologicznego GK Management Sp. z o.o. Ponad 95 lat rodzinnej tradycji, systemy aplikacji kleju i kontroli jakości, centrum demonstracyjno-szkoleniowe ok. 930 m² oraz wsparcie w ponad 60 krajach."
+  ogImage={demoCenterImage}
+  bannerImage={bannerImage}
   bannerAlt="Siedziba główna W.H. Leary"
+  breadcrumbs={breadcrumbs}
 >
-  <h1 class="text-center text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-    W.H. Leary - dlaczego?
-  </h1>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
 
-  <!-- SEGMENTY 1 i 2 -->
-  <div class="mx-auto mt-10 max-w-4xl space-y-10">
-    <!-- SEGMENT 1: Historia i ciągłość w rękach Rodziny -->
+  <!-- NAGŁÓWEK STRONY -->
+  <section class="w-full px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+    <div class="mx-auto max-w-4xl text-center">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        W.H. Leary — dlaczego?
+      </h1>
+    </div>
+  </section>
+
+  <!-- SEGMENTY 1 i 2 + METRYKI KPI -->
+  <div class="mx-auto mt-8 max-w-4xl space-y-10 px-4 sm:mt-10 sm:px-6 lg:px-8">
+    <!-- Kluczowe liczby (KPI) -->
+    <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {keyMetrics.map((metric) => (
+        <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-4 py-4">
+          <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            {metric.label}
+          </dt>
+          <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent)">
+            {metric.value}
+          </dd>
+          <p class="mt-0.5 text-xs leading-snug text-slate-600">
+            {metric.note}
+          </p>
+        </div>
+      ))}
+    </dl>
+
+    <!-- SEGMENT 1: Historia i ciągłość w rękach rodziny -->
     <section>
       <h2 class="text-xl font-bold text-(--partner-accent) sm:text-2xl">
-        Historia i ciągłość w rękach Rodziny
+        Historia i ciągłość w rękach rodziny
       </h2>
       <p class="mt-3 text-base leading-relaxed text-slate-700">
         Dla zakładów produkujących opakowania kartonowe, drukarń oraz obszarów
         end-of-line czas, ciągłość pracy i powtarzalna jakość to konkretne
-        zobowiązania wobec odbiorców. W. H. Leary od ponad dziewięćdziesięciu
-        pięciu lat działa w branży opakowaniowej i pozostaje nieprzerwanie firmą
-        rodzinną — dziś już w trzecim pokoleniu. Taka ciągłość daje coś, czego
-        nie da się zbudować z dnia na dzień: spokojne podejście do rozwoju,
-        odpowiedzialność za każdą dostawę oraz dobrą znajomość codziennych
-        realiów na hali.
+        zobowiązania wobec odbiorców.{" "}
+        <strong class="font-semibold text-slate-900">W.H. Leary</strong> od
+        ponad 95 lat tworzy rozwiązania inżynieryjne — z czego od ponad czterech
+        dekad specjalizuje się w branży opakowaniowej — i pozostaje
+        nieprzerwanie firmą rodzinną, dziś już w 3. pokoleniu. Taka ciągłość
+        daje coś, czego nie da się zbudować z dnia na dzień: spokojne podejście
+        do rozwoju, odpowiedzialność za każdą dostawę oraz dobrą znajomość
+        codziennych realiów na hali.
       </p>
     </section>
 
@@ -39,13 +232,14 @@ import WhLearyPageTemplate from "../../../templates/wh-leary/WhLearyPageTemplate
       <div class="mt-3 space-y-4 text-base leading-relaxed text-slate-700">
         <p>
           W branży opakowaniowej prawdziwy zwrot nastąpił po 1985 roku, gdy
-          lokalny producent poprosił W. H. Leary o pomoc w rozwiązaniu poważnego
-          problemu jakościowego: odbiorcy dostawali wymieszane opakowania, choć
-          pakowanie ręczne odbywało się z dużą starannością. Odpowiedzią było
-          pierwsze autorskie rozwiązanie wyłapujące błędy w oznakowaniu, które
-          zamknęło ten kłopot i otworzyło drogę do kolejnych wdrożeń na
-          wymagającym rynku produkcji opakowań — obszarze rzadziej eksponowanym
-          niż klasyczne drukarstwo.
+          lokalny producent poprosił{" "}
+          <strong class="font-semibold text-slate-900">W.H. Leary</strong> o
+          pomoc w rozwiązaniu poważnego problemu jakościowego: odbiorcy
+          dostawali wymieszane opakowania, choć pakowanie ręczne odbywało się z
+          dużą starannością. Odpowiedzią było pierwsze autorskie rozwiązanie
+          wyłapujące błędy w oznakowaniu, które zamknęło ten kłopot i otworzyło
+          drogę do kolejnych wdrożeń na wymagającym rynku produkcji opakowań —
+          obszarze rzadziej eksponowanym niż klasyczne drukarstwo.
         </p>
         <p>
           Od prostych układów wychwytujących pojedyncze pomyłki firma przeszła
@@ -60,81 +254,90 @@ import WhLearyPageTemplate from "../../../templates/wh-leary/WhLearyPageTemplate
     </section>
   </div>
 
-  <!-- SEGMENT 3: Full-bleed granatowy pas (100% szerokości ekranu) + boks 60/40 -->
-  <section class="relative left-1/2 mt-14 w-screen -translate-x-1/2 bg-[#0B2559] py-14 text-white">
+  <!-- SEGMENT 3: Full-width granatowy pas W.H. Leary + boks 60/40 z wideo -->
+  <section class="mt-14 w-full bg-(--partner-dark,#004b87) py-14 text-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 bg-transparent md:grid-cols-5">
-        <!-- Lewa kolumna (60%): tekst bez nagłówka -->
-        <div class="text-base leading-relaxed text-slate-100 md:col-span-3">
-          <p>
-            Na przestrzeni lat W. H. Leary konsekwentnie wchodziło w kolejne
+      <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-5">
+        <!-- Lewa kolumna (60%) -->
+        <div class="space-y-3 md:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Otwarta architektura w wielu gałęziach przemysłu
+          </h2>
+          <p class="text-base leading-relaxed text-slate-100">
+            Na przestrzeni lat W.H. Leary konsekwentnie wchodziło w kolejne
             gałęzie przemysłu — od opakowań z kartonu i tektury po
             introligatornię, tacki, koperty, napełnianie płynów czy wysyłkę
-            e-commerce. W tym samym duchu prowadzi film „We Are W. H. Leary”:
-            gdy rośnie tempo i automatyzacja produkcji, liczy się sprzęt o
-            otwartej architekturze, dzięki któremu do odbiorcy trafia wyrób w
-            pełni zdatny do użycia, spada ilość odpadów, a linia pracuje płynnie
-            bez zbędnych przestojów.
+            e-commerce. W tym samym duchu prowadzi film „We Are W.H. Leary”: gdy
+            rośnie tempo i automatyzacja produkcji, liczy się sprzęt o otwartej
+            architekturze, dzięki któremu do odbiorcy trafia wyrób w pełni
+            zdatny do użycia, spada ilość odpadów, a linia pracuje płynnie bez
+            zbędnych przestojów.
           </p>
         </div>
 
         <!-- Prawa kolumna (40%): wideo skalowane proporcjonalnie -->
-        <div class="overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-lg md:col-span-2">
-          <video
-            class="block h-auto w-full"
-            controls
-            disablepictureinpicture
-            disableRemotePlayback
-            controlslist="nodownload"
-            preload="metadata"
-            playsinline
-            aria-label="Film We Are W. H. Leary"
-          >
-            <source
-              src="/video/wh-leary/We-are-W-H-Leary-Company.webm"
-              type="video/webm"
-            />
-            Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
-          </video>
-        </div>
+        <figure class="md:col-span-2">
+          <div class="overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-lg">
+            <video
+              class="block h-auto w-full"
+              controls
+              disablepictureinpicture
+              disableRemotePlayback
+              controlslist="nodownload"
+              preload="metadata"
+              playsinline
+              aria-label="Film We Are W.H. Leary (język angielski)"
+            >
+              <source src={videoSrc} type="video/webm" />
+              Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+            </video>
+          </div>
+          <figcaption class="mt-2.5 text-center text-xs text-slate-300">
+            Film „We Are W.H. Leary” (język angielski · 2:13)
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- SEGMENT 4: Full-bleed białe tło + wyśrodkowany tekst ze złotym cudzysłowem Leary na początku i na końcu -->
-  <section class="relative left-1/2 w-screen -translate-x-1/2 bg-white py-8 text-slate-800 sm:py-10">
+  <!-- SEGMENT 4: Full-width białe tło + wyśrodkowany cytat ze złotymi cudzysłowami -->
+  <section class="w-full bg-white py-8 text-slate-800 sm:py-10">
     <figure class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
       <blockquote class="leary-quote text-lg font-medium leading-relaxed text-slate-800 sm:text-xl">
         Długa rodzinna historia uczy jednego: najlepsze rozwiązania nie muszą
-        brzmieć skomplikowanie, żeby dawać spokój na zmianie. Zobacz, jak od
-        prostych początków powstały systemy, które można najpierw sprawdzić na
-        najszybszych i najwydajniejszych maszynach.
+        brzmieć skomplikowanie, żeby dawać spokój na zmianie. Przed wdrożeniem
+        można je najpierw sprawdzić na najszybszych i najwydajniejszych
+        maszynach.
       </blockquote>
     </figure>
   </section>
 
-  <!-- SEGMENT 5: Full-bleed granatowy pas (100% szerokości ekranu) + boks 40/60 -->
-  <section class="relative left-1/2 w-screen -translate-x-1/2 bg-[#0B2559] py-14 text-white">
+  <!-- SEGMENT 5: Full-width granatowy pas W.H. Leary + boks 40/60 (centrum demo) -->
+  <section class="w-full bg-(--partner-dark,#004b87) py-14 text-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-center gap-10 bg-transparent md:grid-cols-5">
+      <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-5">
         <!-- Lewa kolumna (40%): zdjęcie wyposażenia centrum demonstracyjno-szkoleniowego -->
         <div class="overflow-hidden rounded-xl border border-white/15 bg-black/30 shadow-lg md:col-span-2">
           <img
-            src="/pictures/w-leary/demonstration-and-training-center-equipment.jpg.webp"
-            alt="Wyposażenie centrum demonstracyjno-szkoleniowego W. H. Leary"
+            src={demoCenterImage}
+            alt="Wyposażenie centrum demonstracyjno-szkoleniowego W.H. Leary z maszyną składająco-sklejającą Bobst"
             class="block h-auto w-full"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
-        <!-- Prawa kolumna (60%): tekst o centrum demonstracyjno-szkoleniowym -->
-        <div class="text-base leading-relaxed text-slate-100 md:col-span-3">
-          <p>
+        <!-- Prawa kolumna (60%): opis centrum demonstracyjno-szkoleniowego -->
+        <div class="space-y-3 md:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Centrum demonstracyjno-szkoleniowe
+          </h2>
+          <p class="text-base leading-relaxed text-slate-100">
             Zanim jakiekolwiek rozwiązanie trafi na stałe do zakładu, można je
             sprawdzić na własne oczy. W centrum demonstracyjno-szkoleniowym o
-            powierzchni dziesięciu tysięcy stóp kwadratowych — wyposażonym w
+            powierzchni ok. 930 m² (10 000 stóp kwadratowych) — wyposażonym w
             maszyny różnych producentów, między innymi takich marek jak AIM,
-            Bobst, B&amp;R Moll, Gietz, Heidelberg czy IPBM — zespół sprawdza
+            Bobst, B&amp;R Moll, Gietz, Heidelberg czy IPBM — zespół testuje
             działanie układów na realnym sprzęcie, dopasowuje je do konkretnego
             zadania i szkoli operatorów z dala od bieżącego pośpiechu na hali.
             Dzięki temu kierownik produkcji i technolog widzą na żywo, jak
@@ -146,27 +349,109 @@ import WhLearyPageTemplate from "../../../templates/wh-leary/WhLearyPageTemplate
     </div>
   </section>
 
-  <!-- SEGMENT 6: Skala działania i wsparcie na co dzień — domknięcie strony -->
-  <div class="mx-auto max-w-4xl py-12">
+  <!-- SEGMENT 6: Skala działania i wsparcie -->
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
     <section>
       <h2 class="text-xl font-bold text-(--partner-accent) sm:text-2xl">
         Skala działania i wsparcie na co dzień
       </h2>
       <p class="mt-3 text-base leading-relaxed text-slate-700">
-        Razem z zapleczem w Ameryce Północnej, Europie i Ameryce Łacińskiej oraz
-        siecią obsługi w ponad sześćdziesięciu krajach tworzy to zaplecze, na
-        którym kierownik produkcji czy technolog może po prostu polegać na co
-        dzień — niezależnie od tego, w której części świata pracuje linia.
+        Razem z ośrodkami w Ameryce Północnej, Europie i Ameryce Łacińskiej oraz
+        siecią obsługi w ponad 60 krajach tworzy to stabilne zaplecze, na którym
+        kierownik produkcji i technolog mogą po prostu polegać w codziennej
+        pracy — niezależnie od tego, w której części świata pracuje linia.
       </p>
     </section>
   </div>
+
+  <!-- SEKCJA 7: Przejście do gotowych produktów, technologii i rozwiązań W.H. Leary -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Oferta technologiczna · W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Poznaj rozwiązania W.H. Leary
+        </h2>
+        <p class="mt-2 text-base text-slate-600">
+          Przejdź do wybranych systemów aplikacji kleju, kontroli jakości,
+          oprogramowania i wdrożeń na konkretnych maszynach.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedPages.map((card) => (
+          <a
+            href={card.href}
+            class="group flex flex-col justify-between rounded-xl border border-(--partner-border) bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-(--partner-accent) hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+          >
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-(--partner-accent)">
+                {card.category}
+              </p>
+              <h3 class="mt-1.5 text-lg font-bold tracking-tight text-slate-900 transition group-hover:text-(--partner-accent)">
+                {card.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                {card.description}
+              </p>
+            </div>
+
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-(--partner-accent)">
+              <span>Zobacz szczegóły</span>
+              <svg
+                class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 8: Domknięcie inżynierskie zachęcające do kontaktu -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź, które rozwiązania W.H. Leary sprawdzą się w Twoim
+            zakładzie.
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Niezależnie od tego, czy planujesz modernizację aplikacji kleju,
+            wdrożenie kontroli jakości na składarko-sklejarce, sztancy lub
+            dnowarce, czy chcesz omówić testy procesowe — porozmawiajmy o
+            parametrach Twoich linii.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Umów konsultację techniczną
+        </a>
+      </div>
+    </div>
+  </section>
 </WhLearyPageTemplate>
 
 <style>
   .leary-quote::before,
   .leary-quote::after {
     display: block;
-    color: var(--leary-gold, #c59b27);
+    color: var(--partner-secondary, #a28e2a);
     font-family: Georgia, Cambria, "Times New Roman", Times, serif;
     font-size: 3rem;
     font-weight: 700;
@@ -175,12 +460,12 @@ import WhLearyPageTemplate from "../../../templates/wh-leary/WhLearyPageTemplate
   }
 
   .leary-quote::before {
-    content: "\201C"; /* „ */
+    content: "\201E";
     margin-bottom: 0.25rem;
   }
 
   .leary-quote::after {
-    content: "\201D"; /* ” */
+    content: "\201D";
     margin-top: 0.25rem;
   }
 

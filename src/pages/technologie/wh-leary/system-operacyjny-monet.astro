@@ -1,6 +1,6 @@
 ---
 import WhLearyProductTemplate from "../../../templates/wh-leary/WhLearyProductTemplate.astro";
-import type { BreadcrumbItem } from "../../../components/Breadcrumbs.astro";
+import type { BreadcrumbItem } from "../../../data/navigation";
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: "Home", href: "/" },
@@ -8,76 +8,199 @@ const breadcrumbs: BreadcrumbItem[] = [
   { label: "System Operacyjny Monet" },
 ];
 
-interface FeatureBox {
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`;
+const bannerImage = "/banners/Array-22in-Monet-3.2-Web-header.webp";
+
+interface MonetModule {
+  id: string;
   title: string;
-  src?: string;
-  alt: string;
+  schemaLabel: string;
   description: string;
+  src: string;
+  alt: string;
 }
 
-const rowOneBoxes: FeatureBox[] = [
+const monetModules: MonetModule[] = [
   {
+    id: "simple-setup",
     title: "Prosta konfiguracja",
+    schemaLabel:
+      "Prosta konfiguracja (Simple Setup) — wszystkie parametry klejenia i inspekcji w jednym widoku",
+    description:
+      "Szybki dostęp do wszystkich parametrów aplikacji kleju w jednym widoku przy dowolnej prędkości pracy, z identyczną i intuicyjną obsługą kontroli kodów kreskowych oraz innych opcji.",
     src: "/pictures/w-leary/monet-simple-setup.png",
     alt: "System Operacyjny Monet — Prosta konfiguracja",
-    description:
-      "Szybki dostęp do wszystkich parametrów aplikacji kleju w jednym widoku przy dowolnej prędkości pracy, z identyczną i intuicyjną obsługą kontroli kodów kreskowych oraz innych opcji",
   },
   {
+    id: "intuitive-make-ready",
     title: "Intuicyjne programowanie",
-    src: "/pictures/w-leary/monet-intuitive-make-ready.png",
-    alt: "System Operacyjny Monet — Intuicyjne programowanie",
+    schemaLabel:
+      "Intuicyjne programowanie (Intuitive Make-Ready) — automatyczny narząd i dynamiczne skalowanie kartonu",
     description:
       "Szybkie sczytanie wymiarów kartonu podczas narządu oraz automatyczne zaprogramowanie punktów startu i końca klejenia, wsparte dynamicznym podglądem skalowanym do kartonu.",
+    src: "/pictures/w-leary/monet-intuitive-make-ready.png",
+    alt: "System Operacyjny Monet — Intuicyjne programowanie",
   },
   {
+    id: "sequre-id",
     title: "SeQure ID odciskiem palca",
-    src: "/pictures/w-leary/monet-sequire-id-fingerprint-link.png",
-    alt: "System Operacyjny Monet — SeQure ID odciskiem palca",
+    schemaLabel:
+      "SeQure ID odciskiem palca — biometryczna kontrola dostępu i dziennik zmian w iQ",
     description:
       "Zabezpieczenie powtarzalności produkcji poprzez biometryczny dostęp do krytycznych ustawień, rejestrowanie każdej ingerencji w system ze znacznikiem czasu oraz podgląd dziennika zmian w iQ.",
+    src: "/pictures/w-leary/monet-sequire-id-fingerprint-link.png",
+    alt: "System Operacyjny Monet — SeQure ID odciskiem palca",
   },
   {
+    id: "volume-detection",
     title: "Detekcja objętości",
-    src: "/pictures/w-leary/monet-volume-detection.png",
-    alt: "System Operacyjny Monet — Detekcja objętości",
+    schemaLabel:
+      "Detekcja objętości (Volume Detection) — kontrola obecności, położenia i objętości kleju",
     description:
       "Rozszerzenie kontroli kleju o jednoczesne monitorowanie jego obecności, położenia oraz objętości, co ogranicza zużycie spoiwa i zapobiega nadmiernemu wypływaniu kleju oraz sklejaniu się użytków.",
+    src: "/pictures/w-leary/monet-volume-detection.png",
+    alt: "System Operacyjny Monet — Detekcja objętości",
+  },
+  {
+    id: "surescan",
+    title: "SureScan",
+    schemaLabel:
+      "SureScan — śledzenie produktu na wszystkich stacjach klejenia i kontroli jakości",
+    description:
+      "Gwarancja sprawnego działania każdej stacji klejenia oraz kontroli jakości. Pełne śledzenie produktów na linii oraz automatyczny ich odrzut, wtedy gdy nie przeszły pozytywnie wszystkich etapów detekcji.",
+    src: "/pictures/w-leary/monet-surescan.png",
+    alt: "System Operacyjny Monet — SureScan",
+  },
+  {
+    id: "fail-safe-rejection",
+    title: "Wyrzutnik/wybijak",
+    schemaLabel:
+      "Wyrzutnik/wybijak (Fail-Safe Rejection) — pewny odrzut i automatyczne opróżnianie linii po postoju",
+    description:
+      "Śledzenie wadliwego produktu aż do wyrzutnika/wybijaka oraz automatyczne opróżnianie linii produkcyjnej po postoju dłuższym niż zaprogramowany czas. Możliwość wyboru oddzielnego zatrzymania podajnika lub całej maszyny pozwala utrzymać jakość bez zbędnego blokowania produkcji.",
+    src: "/pictures/w-leary/monet-fail-safe-rejection.png",
+    alt: "System Operacyjny Monet — Wyrzutnik/wybijak",
+  },
+  {
+    id: "vision-integration",
+    title: "Integracja z kamerą",
+    schemaLabel:
+      "Integracja z kamerą — obsługa wizyjnej kontroli jakości w Monet od wersji 3.0",
+    description:
+      "Płynna integracja systemu Monet od wersji 3.0 z kompatybilnymi kamerami pozwala łączyć aplikację kleju oraz wizyjną kontrolę jakości w jednym czytelnym interfejsie.",
+    src: "/pictures/w-leary/Monet3.0-vision.png",
+    alt: "System Operacyjny Monet — Integracja z kamerą",
   },
 ];
 
-const rowTwoBoxes: FeatureBox[] = [
-  {
-    title: "Surescan",
-    src: "/pictures/w-leary/monet-surescan.png",
-    alt: "System Operacyjny Monet — Surescan",
-    description:
-      "Gwarancja sprawnego działania każdej stacji klejenia oraz kontroli jakości. Pełne śledzenie produktów na linii oraz automatyczny ich odrzut, wtedy gdy nie przeszły pozytywnie wszystkich etapów detekcji.",
-  },
-  {
-    title: "Wyrzutnik/wybijak",
-    src: "/pictures/w-leary/monet-fail-safe-rejection.png",
-    alt: "System Operacyjny Monet — Wyrzutnik/wybijak",
-    description:
-      "Śledzenie wadliwego produktu aż do wyrzutnika/wybijaka oraz automatyczne opróżnianie linii produkcyjnej po postoju dłuższym niż zaprogramowany czas. Możliwość wyboru oddzielnego zatrzymania podajnika lub całej maszyny pozwala utrzymać jakość bez zbędnego blokowania produkcji.",
-  },
-  {
-    title: "Integracja z kamerą",
-    src: "/pictures/w-leary/Monet3.0-vision.png",
-    alt: "System Operacyjny Monet — Integracja z kamerą",
-    description:
-      "Płynna integracja systemu Monet od wersji 3.0 z kompatybilnymi kamerami pozwala łączyć aplikację kleju oraz wizyjną kontrolę jakości w jednym czytelnym interfejsie.",
-  },
-];
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "System Operacyjny Monet — sterowanie aplikacją kleju i kontrolą jakości W.H. Leary",
+      description:
+        "Obrazkowy System Operacyjny Monet W.H. Leary dla sterowników Array i Maq+. Szybki narząd, kontrola objętości kleju, SureScan, pewny odrzut i integracja z kamerami.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${bannerImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "System Operacyjny Monet",
+      alternateName: "Monet Operating System",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Przemysłowe oprogramowanie do sterowania aplikacją kleju i kontroli jakości opakowań",
+      operatingSystem: "Sterowniki przemysłowe W.H. Leary (serie Array, Maq+)",
+      softwareVersion: "3.0+",
+      image: `${siteUrl}${bannerImage}`,
+      description:
+        "Obrazkowy, intuicyjny system operacyjny W.H. Leary łączący konfigurację aplikacji kleju, inspekcję jakościową, pewny odrzut wadliwych wyrobów oraz integrację z kamerami i ekosystemem iQ Smart Services.",
+      author: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      creator: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      featureList: [
+        ...monetModules.map((mod) => mod.schemaLabel),
+        "Jednolity standard obsługi na sterownikach serii Array i Maq+ (z możliwością aktualizacji)",
+        "Kompatybilność z ekosystemem iQ Smart Services",
+      ],
+      screenshot: monetModules.map((mod) => ({
+        "@type": "ImageObject",
+        name: mod.title,
+        url: `${siteUrl}${mod.src}`,
+      })),
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Konsultacja, konfiguracja i aktualizacja Systemu Operacyjnego Monet",
+      serviceType:
+        "Dobór, integracja i aktualizacja oprogramowania sterowników na liniach opakowaniowych",
+      description:
+        "Kompleksowe wsparcie w doborze konfiguracji, integracji na linii oraz aktualizacji Systemu Operacyjnego Monet na sterownikach W.H. Leary.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
 ---
 
 <WhLearyProductTemplate
-  title="System Operacyjny Monet"
-  description="System operacyjny Monet — rozwiązanie W.H. Leary dla branży Print & Packaging."
-  bannerImage="/banners/Array-22in-Monet-3.2-Web-header.webp"
+  title="System Operacyjny Monet — sterowanie aplikacją kleju i kontrolą jakości W.H. Leary"
+  description="Obrazkowy System Operacyjny Monet W.H. Leary dla sterowników Array i Maq+. Szybki narząd, kontrola objętości kleju, SureScan, pewny odrzut i integracja z kamerami."
+  bannerImage={bannerImage}
   bannerAlt="System Operacyjny Monet — W.H. Leary"
   breadcrumbs={breadcrumbs}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
   <Fragment slot="content-top">
     <div class="w-full text-center">
       <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
@@ -86,17 +209,17 @@ const rowTwoBoxes: FeatureBox[] = [
     </div>
   </Fragment>
 
-  <!-- SEKCJA 1: Wprowadzenie (100% szerokości pola tekstowego) -->
+  <!-- SEKCJA 1: Lead (100% szerokości pola tekstowego) -->
   <section class="w-full py-6 sm:py-8">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
         Na linii produkcyjnej, podczas stabilnej pracy maszyny, rzadko kiedy
         generowane są zarówno straty materiałowe, jak i straty czasu. Powstają
         one podczas przezbrojeń linii, korekt parametrów, pomiędzy zmianami, a
-        zwłaszcza podczas wdrażania nowych Pracowników.
+        zwłaszcza podczas wdrażania nowych pracowników.{" "}
         <strong class="font-semibold text-slate-900">
           System Operacyjny Monet
-        </strong>
+        </strong>{" "}
         uwalnia obsługę od skomplikowanej procedury wieloetapowego programowania
         parametrów pracy i pozwala skupić pełną uwagę na samym procesie
         produkcyjnym. Obrazkowy interfejs to pełna czytelność i intuicyjna
@@ -105,120 +228,66 @@ const rowTwoBoxes: FeatureBox[] = [
     </div>
   </section>
 
-  <!-- SEKCJA 2: Układ dwukolumnowy 50 / 50 z listą punktowaną -->
-  <section class="w-full pb-12 pt-2 sm:pb-16">
+  <!-- SEKCJA 2: Odchudzony poziom hali i wdrożenia (bez dublowania 7 modułów z Sekcji 3) -->
+  <section class="w-full pb-10 pt-2 sm:pb-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="monet-two-col">
-        <!-- Kolumna lewa: Ergonomia stanowiska i szybki narząd -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+        <!-- Kolumna lewa: Standard na hali -->
         <div>
           <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
-            Ergonomia stanowiska i szybki narząd
+            Jednolity standard na hali produkcyjnej
           </h2>
           <ul class="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
             <li class="flex items-start gap-3">
               <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
               <span>
                 <strong class="font-semibold text-slate-900">
-                  Konfiguracja na jednym ekranie (<em>Simple Setup</em>)
+                  Wspólna obsługa serii Array i Maq+
                 </strong>{" "}
-                — wszystkie kluczowe ustawienia aplikacji kleju oraz funkcji
-                kontroli jakości (m.in. kody kreskowe, wkładki, klapy) są
-                dostępne z jednego, przejrzystego widoku, niezależnie od
-                prędkości pracy maszyny.
+                — jeden, niezależny od języka interfejs skraca czas szkolenia
+                załogi i ułatwia rotację operatorów między maszynami.
               </span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
               <span>
                 <strong class="font-semibold text-slate-900">
-                  Intuicyjny narząd (<em>Intuitive Make-Ready</em>)
+                  Aktualizacja pracujących linii
                 </strong>{" "}
-                — system uczy się wymiarów opakowania w trakcie narządu i
-                automatycznie programuje punkty startu oraz zakończenia
-                klejenia, skracając czas przezbrojenia przed uruchomieniem
-                właściwego nakładu.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-              <span>
-                <strong class="font-semibold text-slate-900">
-                  Jednolity standard na hali
-                </strong>{" "}
-                — obrazkowy interfejs niezależny od języka skraca czas szkolenia
-                załogi i zapewnia identyczną obsługę na sterownikach serii{" "}
-                <strong class="font-semibold text-slate-900">Array</strong>
-                oraz <strong class="font-semibold text-slate-900">Maq+</strong>
-                (z możliwością aktualizacji oprogramowania na już pracujących
-                sterownikach W.H. Leary).
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-              <span>
-                <strong class="font-semibold text-slate-900">
-                  Kontrola dostępu (<em>SeQure ID Fingerprint</em>)
-                </strong>{" "}
-                — dostęp do krytycznych ustawień procesu mają wyłącznie
-                uprawnione osoby, a każda zmiana parametrów jest rejestrowana ze
-                znacznikiem czasu i możliwa do wglądu w dzienniku zmian.
+                — system Monet można wdrożyć również w ramach modernizacji
+                oprogramowania na już zainstalowanych sterownikach W.H. Leary.
               </span>
             </li>
           </ul>
         </div>
 
-        <!-- Kolumna prawa: Kontrola jakości, odrzut i integracja z linią -->
+        <!-- Kolumna prawa: Jedno środowisko i rozwój -->
         <div>
           <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
-            Kontrola jakości, odrzut i integracja z linią
+            Jedno środowisko sterowania i danych
           </h2>
           <ul class="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
             <li class="flex items-start gap-3">
               <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
               <span>
                 <strong class="font-semibold text-slate-900">
-                  Kontrola objętości kleju (<em>Volume Detection</em>)
+                  Klejenie, inspekcja i odrzut na jednym ekranie
                 </strong>{" "}
-                — rozszerzenie standardowej detekcji obecności i położenia
-                ścieżki o pomiar ilości kleju, co ogranicza jego zużycie oraz
-                eliminuje wypływki i sklejanie się użytków.
+                — spójna kontrola całego procesu przekłada się na powtarzalną
+                produkcję, krótsze narządy i niższy poziom odpadów.
               </span>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
               <span>
                 <strong class="font-semibold text-slate-900">
-                  Nadzór wszystkich stacji (<em>SureScan</em>)
+                  Gotowość na wizję i iQ Smart Services
                 </strong>{" "}
-                — ciągłe śledzenie każdego opakowania przez kolejne punkty
-                kontroli; jeśli wyrób nie uzyska pozytywnego potwierdzenia na
-                każdej aktywnej stacji, zostaje automatycznie skierowany do
-                odrzutu.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-              <span>
-                <strong class="font-semibold text-slate-900">
-                  Pewny odrzut (<em>Fail-Safe Rejection</em>)
-                </strong>{" "}
-                — śledzenie wadliwego produktu aż do układu wyrzutnika,
-                automatyczne oczyszczanie maszyny po zatrzymaniu oraz możliwość
-                rozdzielenia zatrzymania samego podajnika od zatrzymania całej
-                maszyny.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-              <span>
-                <strong class="font-semibold text-slate-900">
-                  Gotowość na wizję i dane procesowe
-                </strong>{" "}
-                — płynna integracja z systemami kamerowymi (w wersjach Monet
-                3.0+) oraz pełna kompatybilność z ekosystemem
+                — otwartość na systemy kamerowe (Monet 3.0+) oraz pełna
+                kompatybilność z ekosystemem{" "}
                 <strong class="font-semibold text-slate-900">
                   iQ Smart Services
-                </strong>
+                </strong>{" "}
                 do gromadzenia i analizy danych produkcyjnych.
               </span>
             </li>
@@ -228,92 +297,41 @@ const rowTwoBoxes: FeatureBox[] = [
     </div>
   </section>
 
-  <!-- SEKCJA 3: Podsumowanie (100% szerokości pola tekstowego) -->
-  <section class="w-full pb-10 sm:pb-12">
+  <!-- SEKCJA 3: Przegląd 7 funkcjonalności — 4 + 3 wycentrowane, bez ciężkich ramek -->
+  <section class="w-full pb-12 sm:pb-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
-        <strong class="font-semibold text-slate-900">Monet</strong> spina w
-        jednym środowisku aplikację kleju, inspekcję jakościową i pewny odrzut
-        wadliwych wyrobów — dzięki czemu linia produkuje powtarzalnie, z
-        mniejszą liczbą przestojów i niższym poziomem odpadu. Jednolity
-        interfejs ułatwia rotację operatorów między maszynami, a otwartość na
-        aktualizacje, systemy kamerowe i narzędzia analityczne pozwala rozwijać
-        możliwości stanowiska wraz ze wzrostem wymagań odbiorców.
-      </p>
-    </div>
-  </section>
-
-  <!-- SEKCJA 4: Boks nagłówkowy bez ramki (100% szerokości pola tekstowego, tekst do lewej) -->
-  <section class="w-full pb-8 sm:pb-10">
-    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="w-full bg-(--partner-surface) px-6 py-4 text-left sm:px-8 sm:py-5">
+      <div class="mb-8 w-full rounded-xl bg-(--partner-surface) px-6 py-4 text-left sm:px-8 sm:py-5">
         <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
-          System operacyjny Monet - przegląd funkcjonalności
+          System Operacyjny Monet — przegląd funkcjonalności
         </h2>
       </div>
-    </div>
-  </section>
 
-  <!-- SEKCJA 5: Przegląd funkcjonalności bez ramek — układ 4-kolumnowy -->
-  <section class="w-full pb-12 sm:pb-16">
-    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-      <!-- Wiersz 1: 4 pola w układzie 4-kolumnowym -->
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {rowOneBoxes.map((box) => (
-          <article class="flex flex-col bg-white p-4">
-            <h3 class="text-center text-base font-bold leading-snug text-slate-900 sm:text-lg">
-              {box.title}
+      <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-8">
+        {monetModules.map((mod, index) => (
+          <article
+            class:list={[
+              "flex flex-col bg-white lg:col-span-2",
+              index === 4 && "lg:col-start-2",
+              index === 5 && "lg:col-start-4",
+              index === 6 && "lg:col-start-6",
+            ]}
+          >
+            <h3 class="text-center text-base font-bold leading-snug tracking-tight text-slate-900">
+              {mod.title}
             </h3>
 
-            <div class="mt-3 flex aspect-4/3 w-full items-center justify-center overflow-hidden bg-slate-50 p-2">
-              {box.src ? (
-                <img
-                  src={box.src}
-                  alt={box.alt}
-                  class="h-auto max-h-full w-auto max-w-full object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <div class="flex h-full w-full items-center justify-center px-3 text-center text-xs text-slate-400">
-                  Miejsce na zdjęcie
-                </div>
-              )}
+            <div class="mt-3 flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-2.5">
+              <img
+                src={mod.src}
+                alt={mod.alt}
+                class="h-auto max-h-full w-auto max-w-full object-contain"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
-            <p class="mx-auto mt-3 w-[calc(100%-5mm)] text-left text-base leading-relaxed text-slate-600 sm:text-lg">
-              {box.description}
-            </p>
-          </article>
-        ))}
-      </div>
-
-      <!-- Wiersz 2: 3 pola w układzie 4-kolumnowym -->
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {rowTwoBoxes.map((box) => (
-          <article class="flex flex-col bg-white p-4">
-            <h3 class="text-center text-base font-bold leading-snug text-slate-900 sm:text-lg">
-              {box.title}
-            </h3>
-
-            <div class="mt-3 flex aspect-4/3 w-full items-center justify-center overflow-hidden bg-slate-50 p-2">
-              {box.src ? (
-                <img
-                  src={box.src}
-                  alt={box.alt}
-                  class="h-auto max-h-full w-auto max-w-full object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <div class="flex h-full w-full items-center justify-center px-3 text-center text-xs text-slate-400">
-                  Miejsce na zdjęcie
-                </div>
-              )}
-            </div>
-
-            <p class="mx-auto mt-3 w-[calc(100%-5mm)] text-left text-base leading-relaxed text-slate-600 sm:text-lg">
-              {box.description}
+            <p class="mt-3.5 px-1 text-left text-sm leading-relaxed text-slate-600">
+              {mod.description}
             </p>
           </article>
         ))}
@@ -321,46 +339,29 @@ const rowTwoBoxes: FeatureBox[] = [
     </div>
   </section>
 
-  <!-- SEKCJA 6: Domknięcie / Konsultacja techniczna (100% szerokości pola tekstowego) -->
-  <section class="w-full pb-16 sm:pb-20">
+  <!-- SEKCJA 4: Domknięcie inżynierskie zachęcające do kontaktu -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="w-full rounded-xl bg-(--partner-surface) p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-        <div class="max-w-3xl">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
           <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             Sprawdź, jak System Operacyjny Monet usprawni pracę na Twojej linii.
           </h2>
-          <p class="mt-2.5 text-base leading-relaxed text-slate-700">
+          <p class="text-base leading-relaxed text-slate-700">
             Jeśli chcesz skrócić czas narządu i przezbrojeń, ułatwić wdrożenie
             nowych operatorów lub połączyć aplikację kleju z kontrolą jakości w
-            jednym czytelnym interfejsie, porozmawiajmy o możliwościach
+            jednym czytelnym interfejsie, porozmawiajmy o kompleksowej
             konfiguracji oraz aktualizacji oprogramowania na Twoich maszynach.
           </p>
         </div>
 
-        <div class="mt-6 shrink-0 lg:mt-0">
-          <a
-            href="/kontakt"
-            class="inline-flex items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
-          >
-            Umów konsultację techniczną
-          </a>
-        </div>
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Umów konsultację techniczną
+        </a>
       </div>
     </div>
   </section>
 </WhLearyProductTemplate>
-
-<style>
-  .monet-two-col {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .monet-two-col {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3rem;
-    }
-  }
-</style>

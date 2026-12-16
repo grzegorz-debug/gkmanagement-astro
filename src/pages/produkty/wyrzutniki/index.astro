@@ -23,7 +23,8 @@ interface SpecItem {
 interface RejectionTile {
   id: string;
   title: string;
-  subtitle: string;
+  summary: string;
+  cta: string;
   href: string;
   src: string;
   alt: string;
@@ -68,7 +69,9 @@ const rejectionTiles: RejectionTile[] = [
   {
     id: "batch-reject-kicker",
     title: "Wybijak pneumatyczny",
-    subtitle: "Zobacz rozwiązanie",
+    summary:
+      "Szybkie wybijanie kartonów od 75 mm i oznaczanie partii w stosie.",
+    cta: "Szczegóły",
     href: "/produkty/wyrzutniki/wybijak",
     src: "/pictures/w-leary/Batch-reject-kicker.webp",
     alt: "Wybijak pneumatyczny (Batch Reject Kicker) — W.H. Leary",
@@ -76,7 +79,9 @@ const rejectionTiles: RejectionTile[] = [
   {
     id: "batch-reject-spray",
     title: "Znakowanie sprayem",
-    subtitle: "Zobacz rozwiązanie",
+    summary:
+      "Precyzyjne znakowanie natryskowe (barwnik lub UV) bez mechanicznego wyrzutu.",
+    cta: "Szczegóły",
     href: "/produkty/wyrzutniki/spray",
     src: "/pictures/w-leary/Batch_Reject_spray.webp",
     alt: "Znakowanie sprayem (Batch Reject Spray) — W.H. Leary",
@@ -84,7 +89,9 @@ const rejectionTiles: RejectionTile[] = [
   {
     id: "in-line-diverter",
     title: "In-Line Diverter",
-    subtitle: "Zobacz rozwiązanie",
+    summary:
+      "Płynne przekierowanie wadliwego opakowania na osobny tor odbioru.",
+    cta: "Szczegóły",
     href: "#",
     src: "/pictures/w-leary/In-line-diverter.webp",
     alt: "In-Line Diverter — rozdzielacz liniowy W.H. Leary",
@@ -92,7 +99,8 @@ const rejectionTiles: RejectionTile[] = [
   {
     id: "rotary-ejector",
     title: "Rotary Ejector",
-    subtitle: "Zobacz rozwiązanie",
+    summary: "Wysokowydajny odrzut obrotowy bez spadku prędkości linii.",
+    cta: "Szczegóły",
     href: "#",
     src: "/pictures/w-leary/Rotary-ejector.webp",
     alt: "Rotary Ejector — wyrzutnik obrotowy W.H. Leary",
@@ -100,7 +108,8 @@ const rejectionTiles: RejectionTile[] = [
   {
     id: "bobst-flipper",
     title: "Bobst Flipper",
-    subtitle: "Zobacz rozwiązanie",
+    summary: "Sprawdzona modernizacja układu odrzutu na maszynach Bobst.",
+    cta: "Szczegóły",
     href: "#",
     src: "/pictures/w-leary/bobst-flipper_whleary.webp",
     alt: "Bobst Flipper — modernizacja wyrzutnika W.H. Leary",
@@ -125,36 +134,9 @@ const schemaGraph = {
         "@type": "ImageObject",
         url: `${siteUrl}${bannerImage}`,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
       mainEntity: {
         "@id": `${pageUrl}#product`,
       },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Produkty",
-          item: `${siteUrl}/produkty`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Wyrzutniki opakowań",
-          item: pageUrl,
-        },
-      ],
     },
     {
       "@type": "Organization",
@@ -186,6 +168,7 @@ const schemaGraph = {
       },
       isRelatedTo: {
         "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/system-operacyjny-monet#software`,
         name: "System Operacyjny Monet",
         url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
       },
@@ -243,8 +226,8 @@ const schemaGraph = {
   <section class="w-full py-6 sm:py-8">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
-        Automatyczne systemy śledzenia i odrzutu
-        <strong class="font-semibold text-slate-900">W.H. Leary</strong>
+        Automatyczne systemy śledzenia i odrzutu{" "}
+        <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
         identyfikują lub usuwają niezgodne produkty z linii bez zatrzymywania
         maszyny — pozwalając dostarczać odbiorcy w 100% zweryfikowane wyroby bez
         utraty wydajności. Jako jedyni na rynku oferujemy sprawdzone w warunkach
@@ -276,7 +259,7 @@ const schemaGraph = {
                 <span>
                   <strong class="font-semibold text-slate-900">
                     Pełne, automatyczne usunięcie produktu
-                  </strong>
+                  </strong>{" "}
                   — fizyczny wyrzut wadliwego egzemplarza w trakcie biegu linii.
                 </span>
               </li>
@@ -285,7 +268,7 @@ const schemaGraph = {
                 <span>
                   <strong class="font-semibold text-slate-900">
                     Przekierowanie (<em>re-routing</em>)
-                  </strong>
+                  </strong>{" "}
                   — płynna zmiana toru niezgodnego wyrobu na wydzielony odbiór.
                 </span>
               </li>
@@ -294,7 +277,7 @@ const schemaGraph = {
                 <span>
                   <strong class="font-semibold text-slate-900">
                     Znakowanie produktu
-                  </strong>
+                  </strong>{" "}
                   — widoczne lub niewidoczne oznaczenie sztuki wymagającej
                   wycofania z dalszego procesu.
                 </span>
@@ -304,7 +287,7 @@ const schemaGraph = {
                 <span>
                   <strong class="font-semibold text-slate-900">
                     Zakładkowanie (<em>tabbing</em>)
-                  </strong>
+                  </strong>{" "}
                   — precyzyjne oznaczenie miejsca wystąpienia wady w stosie lub
                   pakiecie.
                 </span>
@@ -369,44 +352,55 @@ const schemaGraph = {
     </div>
   </section>
 
-  <!-- SEKCJA 3: Pięć sztywnych kwadratów (3 + 2 wycentrowane, odstępy 54px = gap-13.5) -->
+  <!-- SEKCJA 3: Lekki pas 5 kolumn w 1 wierszu — czyste zdjęcia bez nakładek + zwięzłe opisy -->
   <section class="w-full pb-12 sm:pb-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-6 sm:gap-13.5">
-        {rejectionTiles.map((tile, index) => (
-          <article
-            class:list={[
-              "relative aspect-square w-full overflow-hidden rounded-xl sm:col-span-2",
-              index === 3 && "sm:col-start-2",
-              index === 4 && "sm:col-start-4",
-            ]}
+      <div class="mb-6 flex flex-col gap-1 sm:mb-8">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          Urządzenia i moduły odrzutu W.H. Leary
+        </h2>
+        <p class="text-sm text-slate-600 sm:text-base">
+          Wybierz rozwiązanie dopasowane do konstrukcji maszyny i rodzaju
+          opakowania.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {rejectionTiles.map((tile) => (
+          <a
+            href={tile.href}
+            class="group flex h-full flex-col overflow-hidden rounded-xl border border-(--partner-border) bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-(--partner-accent) hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
           >
-            <!-- Warstwa dolna: nieklikalna grafika wypełniająca 100% rozmiaru i kształtu kafelka -->
-            <div class="pointer-events-none absolute inset-0 select-none">
+            <!-- Czyste, niezasłonięte zdjęcie urządzenia -->
+            <div class="aspect-square w-full overflow-hidden bg-slate-100">
               <img
                 src={tile.src}
                 alt={tile.alt}
-                draggable="false"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 loading="lazy"
                 decoding="async"
               />
             </div>
 
-            <!-- Warstwa górna: jedyny klikalny boks tekstowy o tym samym rozmiarze i kształcie (60% krycia) -->
-            <a
-              href={tile.href}
-              class="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center bg-[#0B2559]/60 p-6 text-center text-white transition-colors duration-200 hover:bg-[#0B2559]/75 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
-            >
-              <span class="text-lg font-bold leading-snug tracking-tight drop-shadow-xs sm:text-xl">
+            <!-- Treść karty: tytuł, zwięzły 1-zdaniowy opis i link -->
+            <div class="flex flex-1 flex-col p-4">
+              <h3 class="text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-(--partner-accent)">
                 {tile.title}
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                {tile.summary}
+              </p>
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-(--partner-accent)">
+                {tile.cta}
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  &rarr;
+                </span>
               </span>
-              <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-100 drop-shadow-xs">
-                {tile.subtitle}
-                <span aria-hidden="true">&rarr;</span>
-              </span>
-            </a>
-          </article>
+            </div>
+          </a>
         ))}
       </div>
     </div>

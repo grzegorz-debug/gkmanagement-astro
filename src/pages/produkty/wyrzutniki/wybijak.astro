@@ -18,15 +18,31 @@ const bannerImage = "/banners/rejection-banner.webp";
 const productImage = "/pictures/w-leary/Batch-reject-kicker.webp";
 const videoSrc = "/video/wh-leary/kicker.webm";
 
-const leftFeatures: string[] = [
-  "Wytrzymała, kompaktowa konstrukcja",
-  "Krótki czas cyklu roboczego",
-  "Elastyczne możliwości montażu na maszynie",
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Minimalny wymiar produktu",
+    value: "od 75 mm",
+    note: "(3 cale)",
+  },
+  {
+    label: "Wydajność linii",
+    value: "> 150 000 szt./godz.",
+    note: "stabilna praca przy wysokich prędkościach",
+  },
 ];
 
-const rightFeatures: string[] = [
+const features: string[] = [
+  "Wytrzymała, kompaktowa konstrukcja",
   "Pełna kompatybilność ze wszystkimi sterownikami W.H. Leary",
+  "Krótki czas cyklu roboczego",
   "Przycisk testu ręcznego",
+  "Elastyczne możliwości montażu na maszynie",
 ];
 
 const schemaGraph = {
@@ -47,45 +63,12 @@ const schemaGraph = {
         "@type": "ImageObject",
         url: `${siteUrl}${productImage}`,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
       mainEntity: {
         "@id": `${pageUrl}#product`,
       },
       video: {
         "@id": `${pageUrl}#video`,
       },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Produkty",
-          item: `${siteUrl}/produkty`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Wyrzutniki opakowań",
-          item: `${siteUrl}/produkty/wyrzutniki`,
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          name: "Wybijak pneumatyczny",
-          item: pageUrl,
-        },
-      ],
     },
     {
       "@type": "Organization",
@@ -129,7 +112,7 @@ const schemaGraph = {
           name: "Wydajność pracy",
           value: "powyżej 150 000 sztuk na godzinę",
         },
-        ...[...leftFeatures, ...rightFeatures].map((feature) => ({
+        ...features.map((feature) => ({
           "@type": "PropertyValue",
           name: "Cecha konstrukcyjna",
           value: feature,
@@ -145,6 +128,8 @@ const schemaGraph = {
       thumbnailUrl: `${siteUrl}${productImage}`,
       contentUrl: `${siteUrl}${videoSrc}`,
       encodingFormat: "video/webm",
+      duration: "PT10S",
+      uploadDate: "2026-12-16",
       inLanguage: "pl-PL",
     },
   ],
@@ -156,6 +141,7 @@ const schemaGraph = {
   description="Wybijak pneumatyczny W.H. Leary (Batch/Reject Kicker) — oznaczanie partii w stosie i wybijanie wadliwych kartonów od 75 mm przy wydajności powyżej 150 000 szt./godz."
   bannerImage={bannerImage}
   bannerAlt="Wybijak pneumatyczny — wyrzutniki opakowań W.H. Leary"
+  ogImage={productImage}
   breadcrumbs={breadcrumbs}
 >
   <Fragment slot="head">
@@ -170,8 +156,8 @@ const schemaGraph = {
     </div>
   </Fragment>
 
-  <!-- SEKCJA 1: Lewa przestrzeń (opis w 1 kolumnie + cechy w 2 kolumnach pod spodem) obok grafiki po prawej -->
-  <section class="w-full pb-8 pt-8 sm:pb-10 sm:pt-12">
+  <!-- SEKCJA 1: Opis + metryki + jedna 2-kolumnowa lista cech obok czystego zdjęcia urządzenia -->
+  <section class="w-full pb-8 pt-8 sm:pb-12 sm:pt-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
         <!-- Przestrzeń na lewo od grafiki (60%) -->
@@ -198,19 +184,29 @@ const schemaGraph = {
             </p>
           </div>
 
-          <!-- Dolna część na lewo od grafiki: podział na dwie kolumny -->
-          <div class="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 sm:gap-x-8">
-            <ul class="space-y-3.5 text-base leading-relaxed text-slate-700">
-              {leftFeatures.map((item) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <!-- Kluczowe parametry (KPI) -->
+          <dl class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {keyMetrics.map((metric) => (
+              <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {metric.label}
+                </dt>
+                <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+                  {metric.value}
+                </dd>
+                <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+              </div>
+            ))}
+          </dl>
 
-            <ul class="space-y-3.5 text-base leading-relaxed text-slate-700">
-              {rightFeatures.map((item) => (
+          <!-- Dolna część: jedna semantyczna lista w dwóch kolumnach -->
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Najważniejsze cechy
+            </h2>
+
+            <ul class="mt-4 grid grid-cols-1 gap-x-8 gap-y-3.5 text-base leading-relaxed text-slate-700 sm:grid-cols-2">
+              {features.map((item) => (
                 <li class="flex items-start gap-3">
                   <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
                   <span>{item}</span>
@@ -220,14 +216,15 @@ const schemaGraph = {
           </div>
         </div>
 
-        <!-- Prawa kolumna (40%): grafika urządzenia -->
+        <!-- Prawa kolumna (40%): czyste zdjęcie bez białego obramowania -->
         <div class="lg:col-span-2">
-          <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4">
+          <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-100 shadow-xs">
             <img
               src={productImage}
               alt="Wybijak pneumatyczny (Batch/Reject Kicker) — W.H. Leary"
-              class="mx-auto aspect-square w-full max-w-sm object-contain"
+              class="aspect-square w-full object-cover"
               loading="eager"
+              decoding="async"
             />
           </div>
         </div>
@@ -238,20 +235,28 @@ const schemaGraph = {
   <!-- SEKCJA 2: Odtwarzacz wideo pod sekcją główną -->
   <section class="w-full pb-12 sm:pb-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-(--partner-border) bg-slate-950 shadow-xs">
-        <video
-          class="block max-h-[75vh] w-full"
-          controls
-          disablepictureinpicture
-          disableRemotePlayback
-          controlslist="nodownload"
-          preload="metadata"
-          playsinline
-          aria-label="Prezentacja wideo: Wybijak pneumatyczny W.H. Leary"
-        >
-          <source src={videoSrc} type="video/webm" />
-          Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
-        </video>
+      <div class="mx-auto w-full max-w-4xl">
+        <h2 class="mb-4 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Wybijak pneumatyczny w pracy
+        </h2>
+
+        <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-950 shadow-xs">
+          <video
+            class="block max-h-[75vh] w-full"
+            controls
+            loop
+            poster={productImage}
+            disablepictureinpicture
+            disableRemotePlayback
+            controlslist="nodownload"
+            preload="metadata"
+            playsinline
+            aria-label="Prezentacja wideo: Wybijak pneumatyczny W.H. Leary"
+          >
+            <source src={videoSrc} type="video/webm" />
+            Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+          </video>
+        </div>
       </div>
     </div>
   </section>

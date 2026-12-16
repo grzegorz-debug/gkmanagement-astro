@@ -5,6 +5,7 @@ import type { BreadcrumbItem } from "../../data/navigation";
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
   bannerImage?: string;
   bannerAlt?: string;
   bannerPosition?: string;
@@ -16,6 +17,7 @@ interface Props {
 const {
   title,
   description,
+  ogImage,
   bannerImage,
   bannerAlt = title,
   bannerPosition = "object-center",
@@ -28,9 +30,12 @@ const {
 <BaseLayout
   title={title}
   description={description}
+  ogImage={ogImage}
   partner="wh-leary"
   breadcrumbs={breadcrumbs}
 >
+  <slot name="head" slot="head" />
+
   <!-- BANNER FULL-WIDTH (tuż pod Navbar i Breadcrumbs) -->
   {showBanner && (
     <section class="w-full border-b border-(--partner-border) bg-slate-100">

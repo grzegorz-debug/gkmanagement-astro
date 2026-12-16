@@ -1,13 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import type { BreadcrumbItem } from "../../components/Breadcrumbs.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
 
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
   bannerImage?: string;
   bannerAlt?: string;
   bannerPosition?: string;
+  bannerHeightClass?: string;
   showBanner?: boolean;
   breadcrumbs?: BreadcrumbItem[];
 }
@@ -15,27 +17,32 @@ interface Props {
 const {
   title,
   description,
+  ogImage,
   bannerImage,
-  bannerAlt = `${title} — W.H. Leary`,
+  bannerAlt = title,
   bannerPosition = "object-center",
+  bannerHeightClass = "h-40 sm:h-52 lg:h-64",
   showBanner = true,
   breadcrumbs,
 } = Astro.props;
-
-const hasTopContent = Astro.slots.has("content-top");
 ---
 
 <BaseLayout
   title={title}
   description={description}
+  ogImage={ogImage}
   partner="wh-leary"
   breadcrumbs={breadcrumbs}
 >
-  <!-- Niższy banner produktowy (ok. 10–15% niższy niż na stronie ogólnej), pełna szerokość -->
+  <slot name="head" slot="head" />
+
+  <!-- BANNER FULL-WIDTH (tuż pod Navbar i Breadcrumbs) -->
   {showBanner && (
     <section class="w-full border-b border-(--partner-border) bg-slate-100">
       {bannerImage ? (
-        <div class="relative h-36 w-full overflow-hidden sm:h-44 lg:h-56">
+        <div
+          class:list={["relative w-full overflow-hidden", bannerHeightClass]}
+        >
           <img
             src={bannerImage}
             alt={bannerAlt}
@@ -48,8 +55,13 @@ const hasTopContent = Astro.slots.has("content-top");
           />
         </div>
       ) : (
-        <div class="flex h-36 w-full items-center justify-center bg-slate-200/70 px-4 text-center sm:h-44 lg:h-56">
-          <div class="rounded-lg border border-dashed border-slate-400 bg-white/85 px-5 py-3">
+        <div
+          class:list={[
+            "flex w-full items-center justify-center bg-slate-200/70 px-4 text-center",
+            bannerHeightClass,
+          ]}
+        >
+          <div class="rounded-lg border border-dashed border-slate-400 bg-white/80 px-6 py-4">
             <p class="text-xs font-bold uppercase tracking-widest text-slate-600">
               Zarezerwowane miejsce na banner (100% szerokości ekranu)
             </p>
@@ -65,35 +77,6 @@ const hasTopContent = Astro.slots.has("content-top");
     </section>
   )}
 
-  <!-- Dynamiczne pole treści (100% szerokości kontenera) poniżej bannera -->
-  <section class:list={["w-full", hasTopContent ? "py-1" : "py-3"]}>
-    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div
-        aria-label="Dynamiczne pole treści pod bannerem"
-        class:list={[
-          "h-auto w-full rounded-xl",
-          hasTopContent
-            ? "px-2 py-0.5"
-            : "flex min-h-14 flex-col items-center justify-center border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2 text-center",
-        ]}
-      >
-        {hasTopContent ? (
-          <slot name="content-top" />
-        ) : (
-          <div class="space-y-0.5">
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-500">
-              Zarezerwowane pole na treść (100% szerokości)
-            </p>
-            <p class="text-[11px] text-slate-400">
-              Wypełni się automatycznie po dodaniu treści do{" "}
-              <code class="font-mono">slot="content-top"</code>
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
-  </section>
-
-  <!-- Główna treść strony / produktu -->
+  <!-- Główna treść podstrony (pełna szerokość — sekcje same sterują swoim kontenerem) -->
   <slot />
 </BaseLayout>

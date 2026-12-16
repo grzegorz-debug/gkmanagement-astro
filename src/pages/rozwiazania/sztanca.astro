@@ -1,6 +1,6 @@
 ---
 import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
-import type { BreadcrumbItem } from "../../components/Breadcrumbs.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: "Home", href: "/" },
@@ -8,16 +8,183 @@ const breadcrumbs: BreadcrumbItem[] = [
   { label: "Sztanca" },
 ];
 
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/rozwiazania/sztanca`;
+const bannerImage = "/banners/die-cutter-banner.webp";
+const sheetImage = "/pictures/w-leary/diecuter-sheet.webp";
 const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Maksymalna prędkość",
+    value: "do 11 000 ark./godz.",
+    note: "precyzyjna detekcja w pełnym biegu sztancy",
+  },
+  {
+    label: "Zakres skanowania",
+    value: "Góra / dół arkusza",
+    note: "tektura lita oraz falista",
+  },
+];
+
+const codeReadFeatures: string[] = [
+  "Precyzyjna detekcja przy prędkości do 11 000 arkuszy na godzinę",
+  "Możliwość skanowania od góry lub od dołu arkusza — dla tektury litej oraz falistej",
+  "Elastyczny montaż skanera dopasowany do konstrukcji maszyny",
+  "Wielokrotny odczyt każdego kodu minimalizujący ryzyko fałszywych błędów (false no-reads)",
+  "Dokładna weryfikacja wszystkich kodów kreskowych ANSI, w tym Code 39, Codabar, Code 128, I 2 of 5, Code 93 oraz UPC/EAN",
+  "Automatyczne zatrzymanie maszyny, alarm oraz sygnalizacja świetlna przy wykryciu wadliwego arkusza",
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Sztanca — kontrola jakości i odczyt kodów W.H. Leary",
+      description:
+        "System kontroli jakości W.H. Leary na sztancę — odczyt kodów kreskowych ANSI do 11 000 arkuszy/godz., tektura lita i falista, wykrywanie pomieszanych i pustych arkuszy w systemie Monet.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${sheetImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#system`,
+      },
+      video: {
+        "@id": `${pageUrl}#video`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#system`,
+      name: "System kontroli jakości W.H. Leary na sztancę",
+      alternateName: "Die-Cutter Quality Inspection & Code Reading System",
+      category:
+        "Systemy kontroli jakości i odczytu kodów dla linii sztancujących",
+      image: `${siteUrl}${sheetImage}`,
+      description:
+        "Ekonomiczny i niezawodny system kontroli jakości W.H. Leary przeznaczony bezpośrednio na sztancę. Wykrywa pomieszane, czyste, błędnie lub odwrotnie załadowane arkusze z prędkością do 11 000 arkuszy na godzinę dla tektury litej i falistej, ze sterowaniem w systemie operacyjnym Monet.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isRelatedTo: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/system-operacyjny-monet#software`,
+        name: "System Operacyjny Monet",
+        url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
+      },
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Maksymalna prędkość detekcji",
+          value: "do 11 000 arkuszy na godzinę",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Kierunek skanowania i surowiec",
+          value: "Od góry lub od dołu arkusza — tektura lita oraz falista",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Obsługiwane kody kreskowe",
+          value:
+            "Wszystkie kody ANSI: Code 39, Codabar, Code 128, I 2 of 5, Code 93, UPC/EAN",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Wykrywane niezgodności",
+          value:
+            "Pomieszane arkusze (mixed sheet), czyste/niezadrukowane arkusze (blank sheet), błędnie załadowane arkusze (wrong load), arkusze załadowane odwrotnie (reverse load)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Reakcja na niezgodność",
+          value:
+            "Automatyczne zatrzymanie maszyny, alarm oraz sygnalizacja świetlna",
+        },
+      ],
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#video`,
+      name: "Kontrola jakości i odczyt kodów na sztancy — W.H. Leary",
+      description:
+        "Prezentacja działania systemu detekcji i kontroli jakości arkuszy W.H. Leary na maszynie sztancującej.",
+      thumbnailUrl: `${siteUrl}${sheetImage}`,
+      contentUrl: `${siteUrl}${videoSrc}`,
+      encodingFormat: "video/webm",
+      uploadDate: "2026-12-16",
+      inLanguage: "pl-PL",
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Dobór, montaż i integracja systemu kontroli jakości na sztancy",
+      serviceType:
+        "Doradztwo techniczne i integracja systemów detekcji na liniach sztancujących",
+      description:
+        "Kompleksowe wsparcie w doborze konfiguracji systemu kontroli jakości W.H. Leary, wyborze miejsca montażu skanera i integracji ze sztancą.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#system`,
+      },
+    },
+  ],
+};
 ---
 
 <WhLearyProductTemplate
-  title="Sztanca — rozwiązania dla linii sztancujących"
-  description="Ekonomiczny i niezawodny system kontroli jakości W.H. Leary na sztance — wczesne wykrywanie niezgodnych arkuszy."
-  bannerImage="/banners/die-cutter-banner.webp"
-  bannerAlt="Sztanca — W.H. Leary"
+  title="Sztanca — kontrola jakości i odczyt kodów W.H. Leary"
+  description="System kontroli jakości W.H. Leary na sztancę — odczyt kodów kreskowych ANSI do 11 000 arkuszy/godz., tektura lita i falista, wykrywanie pomieszanych i pustych arkuszy w systemie Monet."
+  bannerImage={bannerImage}
+  bannerAlt="Sztanca — system kontroli jakości W.H. Leary"
+  ogImage={sheetImage}
   breadcrumbs={breadcrumbs}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
   <Fragment slot="content-top">
     <div class="w-full text-center">
       <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
@@ -26,27 +193,46 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
     </div>
   </Fragment>
 
-  <!-- SEKCJA 1: Układ dwukolumnowy 60 / 40 ponad grafiką -->
+  <!-- SEKCJA 1: Opis wdrożenia + metryki KPI (60%) oraz specyfikacja Odczyt kodów (40%) -->
   <section class="w-full py-6 sm:py-8">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-10">
-        <!-- Lewa kolumna (60%): główny opis -->
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%): główny opis, kluczowe metryki i cechy procesu -->
         <div class="lg:col-span-3">
-          <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
-            Ekonomiczny i niezawodny system kontroli jakości
-            <strong class="font-semibold text-slate-900">W.H. Leary</strong>
-            przeznaczony bezpośrednio na sztance, który pozwala wyłapać błędy
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Kontrola arkusza na etapie sztancowania
+          </h2>
+
+          <p class="mt-3 w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+            Ekonomiczny i niezawodny system kontroli jakości{" "}
+            <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+            przeznaczony bezpośrednio na sztancę, który pozwala wyłapać błędy
             już na wczesnym etapie obróbki arkusza — szczególnie tam, gdzie
             zlecenie nie przechodzi później przez etap klejenia.
           </p>
 
-          <ul class="mt-6 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <!-- Kluczowe parametry (KPI) -->
+          <dl class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {keyMetrics.map((metric) => (
+              <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {metric.label}
+                </dt>
+                <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+                  {metric.value}
+                </dd>
+                <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+              </div>
+            ))}
+          </dl>
+
+          <ul class="mt-7 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg">
             <li class="flex items-start gap-3">
               <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
               <span>
                 <strong class="font-semibold text-slate-900">
                   Wykrywane niezgodności:
-                </strong>
+                </strong>{" "}
                 pomieszane arkusze (<em>mixed sheet</em>), czyste/niezadrukowane
                 arkusze (<em>blank sheet</em>), błędnie załadowane arkusze (
                 <em>wrong load</em>) oraz arkusze załadowane odwrotnie (
@@ -59,7 +245,7 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
               <span>
                 <strong class="font-semibold text-slate-900">
                   Natychmiastowa reakcja linii:
-                </strong>
+                </strong>{" "}
                 w przypadku wykrycia niezgodnego arkusza system automatycznie
                 zatrzymuje maszynę, umożliwiając operatorowi jego szybkie i
                 bezproblemowe usunięcie.
@@ -71,9 +257,14 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
               <span>
                 <strong class="font-semibold text-slate-900">
                   Prosta obsługa i diagnostyka:
-                </strong>
-                intuicyjna konfiguracja w systemie operacyjnym
-                <strong class="font-semibold text-slate-900">Monet</strong>{" "}
+                </strong>{" "}
+                intuicyjna konfiguracja w systemie operacyjnym{" "}
+                <a
+                  href="/technologie/wh-leary/system-operacyjny-monet"
+                  class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+                >
+                  Monet
+                </a>{" "}
                 skraca czas wdrożenia i narządu, a czytelne komunikaty opisujące
                 przyczynę błędu przyspieszają powrót do produkcji.
               </span>
@@ -82,54 +273,19 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
         </div>
 
         <!-- Prawa kolumna (40%): Odczyt kodów -->
-        <aside class="lg:col-span-2">
+        <aside class="lg:sticky lg:top-24 lg:col-span-2">
           <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6">
             <h2 class="text-lg font-bold tracking-tight text-(--partner-accent) sm:text-xl">
               Odczyt kodów
             </h2>
 
             <ul class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Precyzyjna detekcja przy prędkości do 11 000 arkuszy na
-                  godzinę
-                </span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Możliwość skanowania od góry lub od dołu arkusza — dla tektury
-                  litej oraz falistej
-                </span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Elastyczny montaż skanera dopasowany do konstrukcji maszyny
-                </span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Wielokrotny odczyt każdego kodu minimalizujący ryzyko
-                  fałszywych błędów (<em>false no-reads</em>)
-                </span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Dokładna weryfikacja wszystkich kodów kreskowych ANSI, w tym
-                  Code 39, Codabar, Code 128, I 2 of 5, Code 93 oraz UPC/EAN
-                </span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
-                <span>
-                  Automatyczne zatrzymanie maszyny, alarm oraz sygnalizacja
-                  świetlna przy wykryciu wadliwego arkusza
-                </span>
-              </li>
+              {codeReadFeatures.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </aside>
@@ -137,13 +293,23 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
     </div>
   </section>
 
-  <!-- SEKCJA 2: Grafika w boksie z przyciskiem Play otwierającym modal z filmem -->
-  <section class="w-full pb-12 pt-2 sm:pb-16">
+  <!-- SEKCJA 2: Schemat arkusza z przyciskiem Play otwierającym modal z filmem -->
+  <section class="w-full pb-12 pt-4 sm:pb-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
+      <div class="mb-4 flex flex-col gap-1 sm:mb-6">
+        <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          Kontrola arkusza i prezentacja wideo
+        </h2>
+        <p class="text-sm text-slate-600 sm:text-base">
+          Kliknij przycisk odtwarzania na schemacie arkusza, aby zobaczyć pracę
+          systemu detekcji na sztancy.
+        </p>
+      </div>
+
+      <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 shadow-xs sm:p-6">
         <div class="relative inline-block max-w-full">
           <img
-            src="/pictures/w-leary/diecuter-sheet.webp"
+            src={sheetImage}
             alt="Kontrola jakości arkusza na sztancy — W.H. Leary"
             class="block h-auto max-w-full object-contain"
             loading="lazy"
@@ -157,7 +323,7 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
             data-video-src={videoSrc}
             aria-label="Odtwórz film prezentujący kontrolę jakości na sztancy"
             title="Odtwórz film"
-            class="group absolute right-[18%] top-1/2 inline-flex h-12 w-12 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--partner-accent) text-white shadow-lg ring-4 ring-white/80 transition hover:scale-110 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-14 sm:w-14"
+            class="group absolute right-[18%] top-1/2 inline-flex h-12 w-12 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-(--partner-accent) text-white shadow-lg ring-4 ring-white/80 transition hover:scale-110 hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:h-14 sm:w-14"
           >
             <svg
               class="ml-1 h-6 w-6 sm:h-7 sm:w-7"
@@ -173,25 +339,26 @@ const videoSrc = "/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm";
     </div>
   </section>
 
-  <!-- SEKCJA 3: Domknięcie i zaproszenie do konsultacji (100% szerokości pola tekstowego) -->
-  <section class="w-full pb-16 sm:pb-20">
+  <!-- SEKCJA 3: Domknięcie inżynierskie zachęcające do kontaktu -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col items-start justify-between gap-6 rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
-        <div class="max-w-3xl">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
           <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             Sprawdź, jak kontrola jakości W.H. Leary wpisuje się w pracę Twojej
             sztancy.
           </h2>
-          <p class="mt-2 text-base leading-relaxed text-slate-700">
+          <p class="text-base leading-relaxed text-slate-700">
             Jeśli chcesz wyeliminować pomieszane, puste lub błędnie załadowane
             arkusze już na etapie sztancowania — szczególnie przy zleceniach
             nieklejonych — porozmawiajmy o parametrach Twojej maszyny, doborze
             miejsca montażu skanera i optymalnej konfiguracji systemu.
           </p>
         </div>
+
         <a
           href="/kontakt"
-          class="inline-flex shrink-0 items-center justify-center rounded-md bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
         >
           Umów konsultację techniczną
         </a>
