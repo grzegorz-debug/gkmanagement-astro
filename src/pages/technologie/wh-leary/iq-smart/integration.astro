@@ -1,0 +1,410 @@
+---
+import WhLearyProductTemplate from "../../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "iQ Smart Services", href: "/technologie/wh-leary/iq-smart" },
+  { label: "iQ Integration" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/iq-smart/integration`;
+const bannerImage = "/banners/iQ-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKĘ I KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const heroImage = ""; // np. "/pictures/w-leary/iQ-integration-artwork.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/IQ_SMART_SERVICES.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface IntegrationStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Interfejsy danych",
+    value: "SQL + programowalne API",
+    note: "pełny dostęp do bazy SQL i interfejsów programistycznych dla działu IT",
+  },
+  {
+    label: "Dostępność danych",
+    value: "Czas rzeczywisty + raw data",
+    note: "bieżący strumień danych procesowych oraz dostęp do danych surowych",
+  },
+  {
+    label: "Automatyzacja zleceń",
+    value: "Auto-load prac z RCP",
+    note: "opcjonalne automatyczne wczytywanie zapisanych zleceń na linię",
+  },
+];
+
+const features: string[] = [
+  "Integracja danych ze sterownika W.H. Leary z zakładowym systemem ERP",
+  "Bezpośredni dostęp do surowych danych produkcyjnych i procesowych (raw data)",
+  "Pełny dostęp do danych SQL wraz z programowalnymi interfejsami API",
+  "Dostęp do danych w czasie rzeczywistym w trakcie trwającej produkcji",
+  "Opcjonalne automatyczne ładowanie zapisanych zleceń z wykorzystaniem RCP",
+];
+
+const integrationSteps: IntegrationStep[] = [
+  {
+    number: "01",
+    title: "Dane ze sterownika w chmurze iQ",
+    text: "Dane ze sterownika na hali oraz parametry procesu trafiają na bezpieczny serwer chmurowy iQ, tworząc ujednolicone źródło informacji niezależnie od marki i wieku maszyny.",
+  },
+  {
+    number: "02",
+    title: "Połączenie SQL / API z systemem ERP",
+    text: "Dział IT zakładu lub dostawca ERP pobiera dane w czasie rzeczywistym przez pełny dostęp SQL oraz programowalne API — bez ręcznego przepisywania raportów zmianowych.",
+  },
+  {
+    number: "03",
+    title: "Opcjonalne auto-ładowanie zleceń (RCP)",
+    text: "W rozbudowanej konfiguracji możliwe jest automatyczne wczytywanie zapisanych zleceń na sterownik przy użyciu RCP, co dodatkowo skraca czas przezbrojeń i ogranicza błędy ludzkie.",
+  },
+];
+
+const effectiveOgImage = heroImage || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "iQ Integration — strumieniowanie danych produkcyjnych do systemów ERP W.H. Leary",
+      description:
+        "Moduł iQ Integration W.H. Leary umożliwia integrację danych ze sterownika na hali z systemami ERP firm trzecich. Pełny dostęp SQL, programowalne API, dane surowe w czasie rzeczywistym oraz opcjonalny auto-load zleceń z RCP.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "iQ Integration",
+      alternateName: "W.H. Leary iQ Integration for ERP Solutions",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Strumieniowanie danych produkcyjnych ze sterowników na hali do systemów ERP (SQL / API)",
+      operatingSystem:
+        "Chmura W.H. Leary / Interfejsy SQL i API dla zewnętrznych systemów ERP",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "Moduł iQ Integration platformy iQ Smart Services udostępnia dane ze sterowników i dane procesowe przechowywane na serwerze chmurowym do łatwej integracji z zewnętrznymi systemami ERP. Zapewnia dostęp do danych surowych, pełny dostęp SQL z programowalnymi API, odczyt w czasie rzeczywistym podczas produkcji oraz opcjonalne automatyczne ładowanie zapisanych zleceń z RCP.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isPartOf: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/iq-smart#software`,
+        name: "iQ Smart Services",
+        url: `${siteUrl}/technologie/wh-leary/iq-smart`,
+      },
+      featureList: features,
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Wdrożenie iQ Integration i wsparcie integracji danych z ERP w Polsce",
+      serviceType:
+        "Udostępnienie modułu iQ Integration, konfiguracja dostępu SQL/API i wsparcie w połączeniu hali produkcyjnej z ERP",
+      description:
+        "Zapewnienie dostępu do modułu iQ Integration W.H. Leary oraz wsparcie techniczne we wdrożeniu wymiany danych ze sterowników na hali do systemów ERP zakładów w Polsce.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="iQ Integration — integracja danych produkcyjnych z ERP W.H. Leary"
+  description="Moduł iQ Integration W.H. Leary — strumieniowanie danych ze sterownika na hali do zewnętrznych systemów ERP. Pełny dostęp SQL, programowalne API, dane w czasie rzeczywistym i opcjonalny auto-load zleceń z RCP."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="iQ Integration — strumieniowanie danych produkcyjnych do systemów ERP W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        iQ Integration
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Moduł{" "}
+        <strong class="font-semibold text-slate-900">iQ Integration</strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        umożliwia płynne strumieniowanie danych ze sterowników i danych
+        procesowych — przechowywanych na serwerze chmurowym iQ — bezpośrednio do
+        zewnętrznych systemów ERP. Dzięki temu dane z hali produkcyjnej stają
+        się realnym narzędziem wspierającym planowanie, rozliczanie zleceń oraz
+        realizację celów wydajnościowych całego zakładu.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis i możliwości po lewej, rezerwacja grafiki po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Strumieniowanie danych ze sterowników do systemów ERP
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              W zakładach korzystających z własnych systemów ERP lub narzędzi BI
+              kluczowe jest uniknięcie ręcznego przepisywania wyników z końca
+              zmiany.{" "}
+              <strong class="font-semibold text-slate-900">
+                iQ Integration
+              </strong>{" "}
+              otwiera bezpośredni dostęp do danych procesowych ze{" "}
+              <a
+                href="/produkty/sterowniki-maq-plus"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                sterowników W.H. Leary
+              </a>{" "}
+              (pracujących pod kontrolą{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Systemu Operacyjnego Monet
+              </a>
+              ) za pośrednictwem pełnego dostępu SQL oraz programowalnych
+              interfejsów API — na bieżąco, w trakcie trwania produkcji.
+            </p>
+
+            <p>
+              Poza odczytem danych surowych i raportowych rozwiązanie oferuje
+              opcjonalne automatyczne wczytywanie zapisanych zleceń z
+              wykorzystaniem{" "}
+              <strong class="font-semibold text-slate-900">RCP</strong>. Jako
+              integrator{" "}
+              <strong class="font-semibold text-slate-900">
+                GK Management Sp. z o.o.
+              </strong>{" "}
+              wspieramy zakłady w Polsce w uruchomieniu dostępu w ramach{" "}
+              <a
+                href="/technologie/wh-leary/iq-smart"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                iQ Smart Services
+              </a>{" "}
+              oraz w uzgodnieniu wymagań integracyjnych z zespołem IT i dostawcą
+              ERP.
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe możliwości iQ Integration
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {features.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {brochurePdf && (
+            <div class="mt-8">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Broszura iQ Smart Services (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%): Rezerwacja grafiki -->
+        <figure class="lg:sticky lg:top-24 lg:col-span-2">
+          {heroImage ? (
+            <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-100 shadow-xs">
+              <img
+                src={heroImage}
+                alt="iQ Integration — strumieniowanie danych ze sterowników W.H. Leary do ERP"
+                class="block aspect-square w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-square w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+              <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                Rezerwacja grafiki (1:1)
+              </span>
+              <p class="mt-3 text-sm font-semibold text-slate-700">
+                iQ Integration — ERP / SQL / API
+              </p>
+              <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                Wpisz ścieżkę w <code class="font-mono">heroImage</code> u góry
+                pliku (np.{" "}
+                <code class="font-mono">
+                  /pictures/w-leary/iQ-integration-artwork.webp
+                </code>
+                ).
+              </p>
+            </div>
+          )}
+          <figcaption class="mt-2.5 text-center text-xs text-slate-500">
+            Integracja danych ze sterowników na hali z zakładowym systemem ERP
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Jak przebiega integracja danych krok po kroku -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Architektura wymiany danych · iQ Integration
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Od sterownika na maszynie do systemu ERP
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {integrationSteps.map((step) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <span class="inline-flex rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold tracking-wider text-(--partner-badge-text)">
+              {step.number}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {step.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA) + powrót do iQ Smart Services -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Planujesz połączyć dane ze sterowników W.H. Leary z systemem ERP?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj nazwę wykorzystywanego systemu ERP, liczbę sterowników na hali
+            oraz zakres potrzebnych danych (SQL, API lub auto-load RCP).
+            Przygotujemy ścieżkę wdrożenia we współpracy z Twoim działem IT.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Zapytaj o iQ Integration
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/technologie/wh-leary/iq-smart"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu iQ Smart Services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

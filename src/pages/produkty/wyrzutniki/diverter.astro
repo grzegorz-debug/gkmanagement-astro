@@ -1,0 +1,304 @@
+---
+import WhLearyProductTemplate from "../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "Wyrzutniki opakowań", href: "/produkty/wyrzutniki" },
+  { label: "In-Line Diverter" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/wyrzutniki/diverter`;
+const bannerImage = "/banners/rejection-banner.webp";
+const productImage = "/pictures/w-leary/In-line-diverter.webp";
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Czas reakcji",
+    value: "< 25 ms",
+    note: "szybkie i powtarzalne wyzwolenie odrzutu",
+  },
+  {
+    label: "Prędkość znamionowa",
+    value: "do 650 m/min",
+    note: "(2 130 stóp/min)",
+  },
+];
+
+const leftFeatures: string[] = [
+  "Wytrzymała konstrukcja",
+  "Eliminacja długiego czasu przezbrajania",
+  "Wyrzut najszerszego zakresu kształtów i rozmiarów produktów",
+];
+
+const rightFeatures: string[] = [
+  "Osłona bezpieczeństwa elementów ruchomych",
+  "Kompatybilność z większością składarko-sklejarek oraz sterownikami W.H. Leary",
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "In-Line Diverter — wyrzutnik liniowy do modernizacji składarko-sklejarek | W.H. Leary",
+      description:
+        "Liniowy układ odrzutu In-Line Diverter W.H. Leary do modernizacji (retrofit) składarko-sklejarek. Czas reakcji poniżej 25 ms, prędkość do 650 m/min (2 130 ft/min) oraz obsługa Monet Rejection.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${productImage}`,
+      },
+      breadcrumb: {
+        "@id": `${pageUrl}#breadcrumb`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteUrl}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Produkty",
+          item: `${siteUrl}/produkty`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Wyrzutniki opakowań",
+          item: `${siteUrl}/produkty/wyrzutniki`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "In-Line Diverter",
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: "In-Line Diverter W.H. Leary",
+      category: "Wyrzutniki opakowań i automatyczne systemy odrzutu",
+      image: `${siteUrl}${productImage}`,
+      description:
+        "Liniowy wyrzutnik In-Line Diverter W.H. Leary montowany w sekcji trombone składarko-sklejarki. Wypycha produkty w dół z linii, ogranicza czas narządu, obsługuje wielokrotny odrzut i funkcje machine clear bez dodatkowego obciążania pasów maszyny, z automatyczną kompensacją czasu aktywacji względem rozmiaru kartonu, odstępu i prędkości linii.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isRelatedTo: {
+        "@id": `${siteUrl}/produkty/wyrzutniki#product`,
+      },
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Czas reakcji",
+          value: "poniżej 25 ms",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Prędkość znamionowa",
+          value: "do 650 m/min (2 130 stóp/min)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Miejsce montażu",
+          value:
+            "sekcja trombone składarko-sklejarki (retrofit do większości modeli)",
+        },
+        ...[...leftFeatures, ...rightFeatures].map((feature) => ({
+          "@type": "PropertyValue",
+          name: "Cecha konstrukcyjna",
+          value: feature,
+        })),
+      ],
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="In-Line Diverter — wyrzutniki opakowań W.H. Leary"
+  description="In-Line Diverter W.H. Leary — liniowy wyrzutnik do modernizacji składarko-sklejarek, czas reakcji < 25 ms, do 650 m/min (2 130 stóp/min) i integracja z Monet."
+  bannerImage={bannerImage}
+  bannerAlt="In-Line Diverter — wyrzutniki opakowań W.H. Leary"
+  ogImage={productImage}
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        In-Line Diverter
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Zwarty lead (100% szerokości pola tekstowego) -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        <strong class="font-semibold text-slate-900">In-Line Diverter</strong>{" "}
+        od <strong class="font-semibold text-slate-900">W.H. Leary</strong> to
+        liniowe rozwiązanie odrzutu przystosowane do doposażenia (
+        <em>retrofit</em>) pracujących składarko-sklejarek. Urządzenie wypycha
+        opakowania w dół z linii, usuwając ograniczenia wynikające z fasonu lub
+        rozmiaru kartonu, minimalizując czas narządu przy nowych zleceniach oraz
+        przenosząc wielokrotny odrzut i czyszczenie linii (
+        <em>machine clear</em>) bez dodatkowego obciążania i ściągania pasów
+        składarko-sklejarki typowego przy odrzucie bocznym.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Opis w 1 kolumnie + KPI + 2-kolumnowa lista cech obok zdjęcia po prawej -->
+  <section class="w-full pb-10 pt-8 sm:pb-12 sm:pt-10">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Przestrzeń na lewo od grafiki (60%) -->
+        <div class="lg:col-span-3">
+          <!-- Górna część: opis w jednej kolumnie -->
+          <div class="space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              Wyrzutnik{" "}
+              <strong class="font-semibold text-slate-900">
+                In-Line Diverter
+              </strong>{" "}
+              montowany jest w sekcji <em>trombone</em> składarko-sklejarki i
+              sprawdza się przy wszystkich fasonach kartonów. Współpracuje ze
+              wszystkimi sterownikami{" "}
+              <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+              oraz posiada funkcję kompensacji, która automatycznie dopasowuje
+              czas aktywacji do rozmiaru kartonu, odstępu (<em>gap</em>) i
+              prędkości maszyny.
+            </p>
+
+            <p>
+              W połączeniu z technologią odrzutu w oprogramowaniu{" "}
+              <strong class="font-semibold text-slate-900">Monet</strong> system
+              śledzi oznaczony wadliwy wyrób na podstawie wejść odległościowych
+              maszyny aż do punktu usunięcia, a opcje <em>machine clear</em>{" "}
+              (przy zatrzymaniu maszyny lub podajnika) pozwalają usunąć sztuki,
+              które nie przeszły wszystkich wymaganych kontroli jakości.
+            </p>
+          </div>
+
+          <!-- Kluczowe parametry (KPI) -->
+          <dl class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {keyMetrics.map((metric) => (
+              <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {metric.label}
+                </dt>
+                <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+                  {metric.value}
+                </dd>
+                <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+              </div>
+            ))}
+          </dl>
+
+          <!-- Dolna część na lewo od grafiki: podział na dwie kolumny -->
+          <div class="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2 sm:gap-x-8">
+            <ul class="space-y-3.5 text-base leading-relaxed text-slate-700">
+              {leftFeatures.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <ul class="space-y-3.5 text-base leading-relaxed text-slate-700">
+              {rightFeatures.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna (40%): grafika urządzenia -->
+        <div class="lg:col-span-2">
+          <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4">
+            <img
+              src={productImage}
+              alt="In-Line Diverter — W.H. Leary"
+              class="mx-auto aspect-square w-full max-w-sm object-contain"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Domknięcie z powrotem do kategorii oraz kontaktem -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-10 sm:py-14">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <a
+        href="/produkty/wyrzutniki"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+      >
+        <span aria-hidden="true">&larr;</span>
+        Wróć do przeglądu wyrzutników opakowań
+      </a>
+
+      <a
+        href="/kontakt"
+        class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+      >
+        Skonsultuj dobór wyrzutnika
+      </a>
+    </div>
+  </section>
+</WhLearyProductTemplate>

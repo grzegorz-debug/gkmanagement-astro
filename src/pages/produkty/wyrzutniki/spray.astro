@@ -17,6 +17,63 @@ const pageUrl = `${siteUrl}/produkty/wyrzutniki/spray`;
 const bannerImage = "/banners/rejection-banner.webp";
 const productImage = "/pictures/w-leary/Batch_Reject_spray.webp";
 
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface ProcessStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Zastosowanie",
+    value: "Ograniczona przestrzeń",
+    note: "tam, gdzie brakuje miejsca na mechaniczny odrzut",
+  },
+  {
+    label: "Medium znakujące",
+    value: "Barwnik lub UV",
+    note: "ślad widzialny lub widoczny wyłącznie pod lampą UV",
+  },
+  {
+    label: "Integracja",
+    value: "Otwarta architektura",
+    note: "nowa głowica lub posiadany układ na maszynie",
+  },
+];
+
+const features: string[] = [
+  "Pewne oznaczanie wadliwych sztuk tam, gdzie brakuje miejsca na mechaniczny odrzut",
+  "Punktowe znakowanie sprayem w ściśle wyznaczonym miejscu opakowania, bez zatrzymywania produkcji",
+  "Wybór medium: woda z barwnikiem widzialnym lub znacznikiem UV (widocznym wyłącznie pod lampą UV)",
+  "Precyzyjna regulacja dawki, ciśnienia i wilgotności mgiełki (przy głowicy, zbiorniku ciśnieniowym i bloku FRL)",
+  "Otwartość integracyjna — dobór nowej głowicy lub podłączenie istniejącego na maszynie układu znakowania sprayem",
+  "Pełna współpraca ze sterownikami W.H. Leary i śledzeniem produktu w systemie operacyjnym Monet",
+];
+
+const integrationSteps: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Detekcja i śledzenie sztuki",
+    text: "Sterownik W.H. Leary śledzi każde opakowanie na linii i precyzyjnie wyznacza moment przejścia wadliwej sztuki pod punktem znakowania.",
+  },
+  {
+    number: "02",
+    title: "Punktowy ślad bez przestoju",
+    text: "Głowica nanosi powtarzalny punkt barwnika widzialnego lub znacznika UV bez zwalniania maszyny, a operator bezbłędnie odkłada oznaczone sztuki na wykładaniu.",
+  },
+  {
+    number: "03",
+    title: "Integracja nowego lub posiadanego osprzętu",
+    text: "Układ pozwala wpiąć zarówno nową głowicę dobraną pod prędkość i podłoże, jak i działające już na maszynie zawory, zbiorniki ciśnieniowe oraz bloki FRL.",
+  },
+];
+
 const schemaGraph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -24,9 +81,9 @@ const schemaGraph = {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
-      name: "Znakowanie sprayem (Batch Reject Spray) — W.H. Leary",
+      name: "Znakowanie sprayem — oznaczanie wadliwych opakowań W.H. Leary",
       description:
-        "System znakowania sprayem W.H. Leary (Batch Reject Spray) do oznaczania partii oraz wadliwych opakowań na liniach produkcyjnych.",
+        "Znakowanie sprayem ze sterowaniem W.H. Leary i systemem Monet. Punktowe oznaczanie wadliwych opakowań barwnikiem lub znacznikiem UV oraz integracja z posiadanymi układami na maszynie.",
       inLanguage: "pl-PL",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
@@ -35,42 +92,9 @@ const schemaGraph = {
         "@type": "ImageObject",
         url: `${siteUrl}${productImage}`,
       },
-      breadcrumb: {
-        "@id": `${pageUrl}#breadcrumb`,
-      },
       mainEntity: {
         "@id": `${pageUrl}#product`,
       },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Produkty",
-          item: `${siteUrl}/produkty`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Wyrzutniki opakowań",
-          item: `${siteUrl}/produkty/wyrzutniki`,
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          name: "Znakowanie sprayem",
-          item: pageUrl,
-        },
-      ],
     },
     {
       "@type": "Organization",
@@ -87,12 +111,11 @@ const schemaGraph = {
     {
       "@type": "Product",
       "@id": `${pageUrl}#product`,
-      name: "Znakowanie sprayem W.H. Leary",
-      alternateName: "Batch Reject Spray",
-      category: "Wyrzutniki opakowań i automatyczne systemy odrzutu",
+      name: "Znakowanie sprayem — system oznaczania wadliwych opakowań W.H. Leary",
+      category: "Systemy kontroli jakości i oznaczania wadliwych opakowań",
       image: `${siteUrl}${productImage}`,
       description:
-        "System znakowania sprayem W.H. Leary (Batch Reject Spray) — automatyczne oznaczanie wadliwych wyrobów lub partii na linii produkcyjnej.",
+        "System znakowania sprayem wyzwalany przez sterowniki W.H. Leary i system operacyjny Monet. Umożliwia punktowe oznaczanie niezgodnych opakowań barwnikiem widzialnym lub znacznikiem UV w miejscach o ograniczonej przestrzeni montażowej, bez zatrzymywania maszyny.",
       brand: {
         "@type": "Brand",
         name: "W.H. Leary",
@@ -100,8 +123,59 @@ const schemaGraph = {
       manufacturer: {
         "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
       },
+      isRelatedTo: [
+        {
+          "@type": "Product",
+          "@id": `${siteUrl}/produkty/wyrzutniki#product`,
+          name: "Systemy automatycznego odrzutu i znakowania opakowań W.H. Leary",
+          url: `${siteUrl}/produkty/wyrzutniki`,
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${siteUrl}/technologie/wh-leary/system-operacyjny-monet#software`,
+          name: "System Operacyjny Monet",
+          url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
+        },
+      ],
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Medium znakujące",
+          value: "Woda z barwnikiem widzialnym lub znacznikiem UV",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Regulacja parametrów",
+          value:
+            "Głowica, zbiornik ciśnieniowy oraz zespół przygotowania powietrza (FRL)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Kompatybilność sprzętowa",
+          value:
+            "Dedykowane głowice lub integracja z posiadanymi układami znakowania na maszynie",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Integracja znakowania sprayem na liniach opakowaniowych",
+      serviceType:
+        "Dobór głowic znakujących oraz integracja istniejących układów znakowania sprayem ze sterowaniem W.H. Leary",
+      description:
+        "Wsparcie inżynierskie w doborze i wdrożeniu znakowania sprayem oraz integracji posiadanych w zakładzie zaworów, zbiorników ciśnieniowych i pneumatyki z systemem kontroli jakości W.H. Leary.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
       isRelatedTo: {
-        "@id": `${siteUrl}/produkty/wyrzutniki#product`,
+        "@id": `${pageUrl}#product`,
       },
     },
   ],
@@ -109,10 +183,11 @@ const schemaGraph = {
 ---
 
 <WhLearyProductTemplate
-  title="Znakowanie sprayem — wyrzutniki opakowań W.H. Leary"
-  description="System znakowania sprayem W.H. Leary (Batch Reject Spray) — automatyczne oznaczanie wadliwych opakowań i partii na linii produkcyjnej."
+  title="Znakowanie sprayem — W.H. Leary"
+  description="Znakowanie sprayem ze sterowaniem W.H. Leary i systemem Monet. Punktowe oznaczanie wadliwych opakowań barwnikiem widzialnym lub znacznikiem UV — dobór nowej głowicy albo integracja posiadanego układu na maszynie."
+  ogImage={productImage}
   bannerImage={bannerImage}
-  bannerAlt="Znakowanie sprayem — wyrzutniki opakowań W.H. Leary"
+  bannerAlt="Znakowanie sprayem — systemy oznaczania wadliwych opakowań W.H. Leary"
   breadcrumbs={breadcrumbs}
 >
   <Fragment slot="head">
@@ -127,51 +202,185 @@ const schemaGraph = {
     </div>
   </Fragment>
 
-  <!-- SEKCJA GŁÓWNA: miejsce na opis i parametry urządzenia -->
-  <section class="w-full py-8 sm:py-12">
+  <!-- SEKCJA 1: Układ 60 / 40 (opis merytoryczny + czysty kadr zdjęcia) + metryki KPI -->
+  <section class="w-full py-6 sm:py-10">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
-        <div class="space-y-6 lg:col-span-3">
-          <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-6 text-sm text-slate-500">
-            Miejsce na opis i specyfikację rozwiązania{" "}
-            <strong class="font-semibold text-slate-700">
-              Znakowanie sprayem (Batch Reject Spray)
-            </strong>
-            .
+        <!-- Lewa kolumna (60%): opis rozwiązania -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Precyzyjne oznaczanie wadliwych sztuk bez mechanicznego odrzutu
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              Nie na każdej maszynie jest wystarczająco dużo miejsca na zabudowę
+              mechanicznego układu odrzutu — a przy części formatów, delikatnych
+              podłoży lub zwartej sekcji wykładania fizyczne usuwanie wadliwych
+              sztuk z linii bywa technicznie niemożliwe. W takich zastosowaniach
+              sprawdzonym rozwiązaniem jest{" "}
+              <strong class="font-semibold text-slate-900">
+                znakowanie sprayem
+              </strong>
+              , które pozwala jednoznacznie oznaczyć niezgodne opakowania bez
+              zatrzymywania maszyny i bez utraty wydajności.
+            </p>
+
+            <p>
+              System kontroli jakości śledzi każdy wyrób na linii i w momencie
+              wykrycia błędu uruchamia głowicę sprayową, nanosząc punktowy znak
+              w ściśle określonym miejscu opakowania. Oznaczone sztuki trafiają
+              płynnie na wykładanie, gdzie operator od razu je rozpoznaje i
+              ręcznie odkłada ze stosu. W zależności od rodzaju zlecenia oraz
+              wymagań odbiorcy w zbiorniku ciśnieniowym stosuje się wodę z
+              barwnikiem widzialnym gołym okiem albo ze znacznikiem UV,
+              widocznym dopiero pod lampą UV. Regulacja parametrów na samej
+              głowicy, zbiorniku ciśnieniowym oraz zespole przygotowania
+              powietrza (FRL) pozwala precyzyjnie dopasować wielkość znaku,
+              ciśnienie i stopień zawilgocenia mgiełki do podłoża oraz prędkości
+              maszyny.
+            </p>
+
+            <p>
+              Jako integrator nie ograniczamy znakowania sprayem do jednego
+              modelu głowicy. Sterowniki i układy detekcji{" "}
+              <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+              (pracujące w środowisku{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Monet
+              </a>
+              ) mogą wyzwalać zarówno dedykowane zawory dobierane pod konkretną
+              aplikację, jak i posiadane już w zakładzie układy znakujące.
+              Dzięki temu można wykorzystać istniejącą infrastrukturę na
+              maszynie — zamontowane zawory, zbiorniki czy pneumatykę — i wpiąć
+              ją w jeden, powtarzalny system kontroli jakości.
+            </p>
           </div>
         </div>
 
-        <div class="lg:col-span-2">
-          <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4">
+        <!-- Prawa kolumna (40%): pełny kwadratowy kadr bez białej ramki -->
+        <figure class="lg:sticky lg:top-24 lg:col-span-2">
+          <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-100 shadow-xs">
             <img
               src={productImage}
-              alt="Znakowanie sprayem (Batch Reject Spray) — W.H. Leary"
-              class="mx-auto aspect-square w-full max-w-sm object-contain"
+              alt="Przykładowa głowica do znakowania sprayem W.H. Leary zamontowana na linii pakującej"
+              class="block aspect-square w-full object-cover"
               loading="eager"
+              decoding="async"
             />
           </div>
-        </div>
+          <figcaption class="mt-2.5 text-center text-xs text-slate-500">
+            Przykładowa zabudowa głowicy znakującej W.H. Leary nad torem
+            transportowym opakowań
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Kluczowe parametry (KPI) -->
+      <dl class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe cechy rozwiązania (jedna lista 2-kolumnowa) -->
+  <section class="w-full pb-12 pt-2 sm:pb-14">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="border-t border-slate-200 pt-6">
+        <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Kluczowe cechy znakowania sprayem
+        </h2>
+
+        <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-3.5 text-base leading-relaxed text-slate-700 sm:grid-cols-2 lg:gap-x-12">
+          {features.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-(--partner-accent)" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Domknięcie z powrotem do kategorii oraz kontaktem -->
-  <section class="w-full border-t border-slate-200 bg-slate-50 py-10 sm:py-14">
-    <div class="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-      <a
-        href="/produkty/wyrzutniki"
-        class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
-      >
-        <span aria-hidden="true">&larr;</span>
-        Wróć do przeglądu wyrzutników opakowań
-      </a>
+  <!-- SEKCJA 3: Przebieg procesu i podejście integracyjne -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Podejście integracyjne · W.H. Leary &amp; GK Management
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Od wykrycia błędu do oznaczonej sztuki na wykładaniu
+        </h2>
+      </div>
 
-      <a
-        href="/kontakt"
-        class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
-      >
-        Skonsultuj dobór wyrzutnika
-      </a>
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {integrationSteps.map((step) => (
+          <div class="rounded-xl border border-(--partner-border) bg-white p-6 shadow-xs">
+            <span class="inline-flex rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold tracking-wider text-(--partner-badge-text)">
+              {step.number}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {step.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne + powrót do przeglądu kategorii -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Brakuje miejsca na mechaniczny odrzut lub masz już na maszynie układ
+            znakowania sprayem?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj typ maszyny, rodzaj podłoża oraz informację, czy linia ma już
+            własną głowicę znakującą lub zbiornik ciśnieniowy. Sprawdzimy
+            możliwość integracji posiadanych komponentów ze sterowaniem W.H.
+            Leary albo dobierzemy kompletny układ znakowania sprayem pod
+            prędkość Twojej linii.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj znakowanie sprayem
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/produkty/wyrzutniki"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu systemów odrzutu i znakowania</span>
+        </a>
+      </div>
     </div>
   </section>
 </WhLearyProductTemplate>

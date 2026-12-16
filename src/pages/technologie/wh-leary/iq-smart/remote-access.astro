@@ -1,0 +1,409 @@
+---
+import WhLearyProductTemplate from "../../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "iQ Smart Services", href: "/technologie/wh-leary/iq-smart" },
+  { label: "iQ Remote Access" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/iq-smart/remote-access`;
+const bannerImage = "/banners/iQ-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKĘ I KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const heroImage = ""; // np. "/pictures/w-leary/iq-remote-access.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/IQ_SMART_SERVICES.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface SupportStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Kompatybilne sterowniki",
+    value: "Maq+ oraz Array",
+    note: "bezpieczne połączenie z podłączonym sterownikiem na hali",
+  },
+  {
+    label: "Dostępność w pakietach",
+    value: "Package # 1, # 3, # 5",
+    note: "roczna subskrypcja na sterownik z Offline Notice w standardzie",
+  },
+  {
+    label: "Zakres wsparcia",
+    value: "Diagnostyka + aktualizacje",
+    note: "zdalne rozwiązywanie problemów i aktualizacje oprogramowania",
+  },
+];
+
+const features: string[] = [
+  "Natychmiastowe logowanie technika wsparcia do sterownika na hali produkcyjnej",
+  "Szybkie, bezpieczne i skuteczne wsparcie techniczne przez sieć LearyNET",
+  "Realne skrócenie czasu przestojów maszyny i szybszy powrót do produkcji",
+  "Ograniczenie konieczności fizycznych wizyt serwisowych w zakładzie",
+  "Zdalne aktualizacje oprogramowania sterowników Maq+ i Array",
+];
+
+const supportSteps: SupportStep[] = [
+  {
+    number: "01",
+    title: "Bezpieczne połączenie ze sterownikiem",
+    text: "W razie zakłócenia lub potrzeby weryfikacji ustawień technik loguje się zdalnie przez zabezpieczoną sieć LearyNET bezpośrednio do podłączonego sterownika Maq+ lub Array.",
+  },
+  {
+    number: "02",
+    title: "Zdalna diagnostyka i rozwiązanie problemu",
+    text: "Zespół wsparcia analizuje stan systemu, parametry procesu i przyczyny błędu w czasie rzeczywistym — eliminując czas oczekiwania na dojazd serwisu na miejsce.",
+  },
+  {
+    number: "03",
+    title: "Aktualizacja i szybki powrót do normy",
+    text: "Po wprowadzeniu korekt lub przeprowadzeniu zdalnej aktualizacji oprogramowania linia wraca do pracy, co pomaga utrzymać założone plany i normy produkcyjne.",
+  },
+];
+
+const effectiveOgImage = heroImage || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "iQ Remote Access (LearyNET) — zdalna diagnostyka i wsparcie sterowników W.H. Leary",
+      description:
+        "Moduł iQ Remote Access (LearyNET) W.H. Leary zapewnia zdalną diagnostykę, rozwiązywanie problemów i aktualizacje oprogramowania dla sterowników Maq+ i Array, skracając przestoje na linii.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "iQ Remote Access (LearyNET)",
+      alternateName: "LearyNET Remote Access",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Zdalna diagnostyka, wsparcie techniczne i aktualizacje oprogramowania sterowników przemysłowych",
+      operatingSystem:
+        "Chmura W.H. Leary / Sterowniki W.H. Leary (Maq+, Array)",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "LearyNET Remote Access to moduł platformy iQ Smart Services umożliwiający bezpieczne, zdalne logowanie personelu wsparcia technicznego do podłączonych sterowników Maq+ i Array w celu szybkiej diagnostyki, rozwiązywania problemów oraz zdalnych aktualizacji oprogramowania.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isPartOf: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/iq-smart#software`,
+        name: "iQ Smart Services",
+        url: `${siteUrl}/technologie/wh-leary/iq-smart`,
+      },
+      featureList: features,
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Uruchomienie iQ Remote Access (LearyNET) i wsparcie dla klientów w Polsce",
+      serviceType:
+        "Udostępnienie zdalnego dostępu LearyNET, konfiguracja łączności sterowników i wsparcie techniczne",
+      description:
+        "Konfiguracja bezpiecznego dostępu zdalnego iQ Remote Access na sterownikach W.H. Leary oraz wsparcie w doborze pakietu subskrypcyjnego dla zakładów w Polsce.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="iQ Remote Access (LearyNET) — zdalna diagnostyka W.H. Leary"
+  description="LearyNET iQ Remote Access W.H. Leary — bezpieczna zdalna diagnostyka, rozwiązywanie problemów i aktualizacje oprogramowania sterowników Maq+ i Array bez czekania na wizytę serwisu."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="iQ Remote Access (LearyNET) — zdalna diagnostyka W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        iQ Remote Access
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Szybki powrót maszyny do pracy jest kluczowy dla utrzymania założonych
+        norm i terminów produkcyjnych. Moduł{" "}
+        <strong class="font-semibold text-slate-900">
+          iQ Remote Access (LearyNET)
+        </strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        zapewnia zdalną diagnostykę oraz rozwiązywanie problemów bezpośrednio na
+        podłączonych sterownikach{" "}
+        <a
+          href="/produkty/sterowniki-maq-plus"
+          class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+        >
+          Maq+
+        </a>{" "}
+        i <strong class="font-semibold text-slate-900">Array</strong> —
+        oszczędzając czas oraz koszty związane z fizycznymi wizytami
+        serwisowymi.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis i korzyści po lewej, rezerwacja grafiki po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Zdalna diagnostyka i rozwiązywanie problemów bez przestojów
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              <strong class="font-semibold text-slate-900">
+                LearyNET Remote Access
+              </strong>{" "}
+              pozwala personelowi wsparcia technicznego bezpiecznie zalogować
+              się do podłączonego sterownika na hali produkcyjnej. Zamiast
+              czekać na organizację dojazdu serwisu, zakład zyskuje bezpośrednią
+              weryfikację parametrów, diagnostykę usterek oraz wsparcie w czasie
+              rzeczywistym.
+            </p>
+
+            <p>
+              Połączenie obejmuje nie tylko bieżące rozwiązywanie problemów, ale
+              również zdalne aktualizacje oprogramowania (w tym{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Systemu Operacyjnego Monet
+              </a>
+              ). Moduł dostępny jest w pakietach subskrypcyjnych{" "}
+              <strong class="font-semibold text-slate-900">
+                Package # 1, Package # 3 oraz Package # 5
+              </strong>{" "}
+              w ramach platformy{" "}
+              <a
+                href="/technologie/wh-leary/iq-smart"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                iQ Smart Services
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe możliwości iQ Remote Access
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {features.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {brochurePdf && (
+            <div class="mt-8">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Broszura iQ Smart Services (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%): Rezerwacja grafiki -->
+        <figure class="lg:sticky lg:top-24 lg:col-span-2">
+          {heroImage ? (
+            <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-100 shadow-xs">
+              <img
+                src={heroImage}
+                alt="iQ Remote Access (LearyNET) — zdalna diagnostyka sterowników W.H. Leary"
+                class="block aspect-square w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-square w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+              <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                Rezerwacja grafiki (1:1)
+              </span>
+              <p class="mt-3 text-sm font-semibold text-slate-700">
+                iQ Remote Access (LearyNET)
+              </p>
+              <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                Wpisz ścieżkę w <code class="font-mono">heroImage</code> u góry
+                pliku (np.{" "}
+                <code class="font-mono">
+                  /pictures/w-leary/iq-remote-access.webp
+                </code>
+                ).
+              </p>
+            </div>
+          )}
+          <figcaption class="mt-2.5 text-center text-xs text-slate-500">
+            LearyNET Remote Access — bezpieczne wsparcie zdalne dla sterowników
+            Maq+ i Array
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Jak działa wsparcie zdalne krok po kroku -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Przebieg wsparcia · LearyNET &amp; GK Management
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Od zgłoszenia do wznowienia pracy linii
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {supportSteps.map((step) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <span class="inline-flex rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold tracking-wider text-(--partner-badge-text)">
+              {step.number}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {step.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA) + powrót do iQ Smart Services -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz uruchomić zdalną diagnostykę LearyNET na swoich sterownikach?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj modele posiadanych sterowników W.H. Leary (Maq+ / Array) oraz
+            informację o sieci zakładowej. Pomożemy dobrać odpowiedni pakiet iQ
+            i bezpiecznie uruchomić zdalny dostęp.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Zapytaj o iQ Remote Access
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/technologie/wh-leary/iq-smart"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu iQ Smart Services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

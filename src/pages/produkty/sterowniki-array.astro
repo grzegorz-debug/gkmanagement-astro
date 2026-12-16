@@ -1,0 +1,880 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "Sterowniki serii Array" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/sterowniki-array`;
+
+// Banner z sekcji sterowników (możesz też podmienić na "/banners/Array-22in-Monet-3.2-Web-header.webp")
+const bannerImage = "/banners/Controllers-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA 3 ZDJĘCIA DO GALERII ORAZ KARTY KATALOGOWE PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — galeria przełączy się sama.
+// ============================================================================
+interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  placeholderLabel: string;
+}
+
+const galleryImages: GalleryImage[] = [
+  {
+    src: "", // np. "/pictures/w-leary/Array-controller-1.webp"
+    alt: "Sterownik serii Array W.H. Leary — ekran dotykowy 22 cale z systemem Monet 3.0+",
+    caption: "Ekran dotykowy 55 cm (22 cale) z interfejsem Monet 3.0+",
+    placeholderLabel: "Zdjęcie 1",
+  },
+  {
+    src: "", // np. "/pictures/w-leary/Array-controller-2.webp"
+    alt: "Sterownik serii Array W.H. Leary — jednostka sterująca i konfiguracja wyjść",
+    caption:
+      "Jednostka sterująca Array — skalowalna konfiguracja do 24 zaworów",
+    placeholderLabel: "Zdjęcie 2",
+  },
+  {
+    src: "", // np. "/pictures/w-leary/Array-controller-3.webp"
+    alt: "Sterownik serii Array W.H. Leary — czytnik linii papilarnych SeQure ID i montaż",
+    caption: "Czytnik linii papilarnych SeQure ID i elastyczny montaż na linii",
+    placeholderLabel: "Zdjęcie 3",
+  },
+];
+
+const arrayBrochurePdf = ""; // np. "/docs/wh-leary/ARRAY_CONTROLLER_SERIES.pdf"
+const sequreIdBrochurePdf = ""; // np. "/docs/wh-leary/SEQURE_ID.pdf"
+const onTargetBrochurePdf = ""; // np. "/docs/wh-leary/ON_TARGET.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface ArrayConfigRow {
+  param: string;
+  ls904: string;
+  ls916: string;
+  ls924: string;
+}
+
+interface SoftwareTech {
+  name: string;
+  subtitle: string;
+  description: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Prędkość linii",
+    value: "910 m/min · 200 000 szt./h",
+    note: "stabilna aplikacja i inspekcja przy najwyższych wydajnościach (3 000 ft/min)",
+  },
+  {
+    label: "Skala konfiguracji",
+    value: "Do 24 zaworów i 24 wzorów",
+    note: "trzy warianty sprzętowe (LS-904, LS-916, LS-924) z możliwością rozbudowy",
+  },
+  {
+    label: "Kontrola jakości i wizja",
+    value: "Ponad 70 opcji detekcji",
+    note: "integracja kamerowa, system Monet 3.0+ i gotowość do iQ Smart Services",
+  },
+];
+
+const features: string[] = [
+  "Konfiguracja sterownika do 24 zaworów klejowych oraz 24 wzorów klejenia",
+  "Opatentowane oprogramowanie On-Target (automatyczna korekcja linii kleju) oraz technologia RejectTrak",
+  "System operacyjny Monet 3.0+ z ekranem dotykowym 55 cm (22 cale)",
+  "Ponad 70 opcji monitorowania i kontroli jakości opakowań",
+  "Bezpośrednia integracja z systemami inspekcji kamerowej",
+  "Elastyczne opcje montażu zdalnego ekranu dotykowego na linii",
+  "Język interfejsu przypisywany automatycznie do odcisku palca operatora (SeQure ID)",
+  "Pełna współpraca ze wszystkimi systemami odrzutu W.H. Leary oraz OEM",
+  "Pełna kompatybilność z chmurą iQ Smart Services",
+];
+
+// Zgodność 1:1 z tabelą Array Configurations na whleary.com
+const arrayConfigs: ArrayConfigRow[] = [
+  {
+    param: "Wyjścia kanałów / zaworów",
+    ls904: "Do 8",
+    ls916: "Do 8",
+    ls924: "Do 24",
+  },
+  {
+    param: "Wejścia wzorów (Pattern Inputs)",
+    ls904: "Do 4",
+    ls916: "Do 16",
+    ls924: "Do 24",
+  },
+  {
+    param: "Ekran 55 cm (22 cale) SeQure ID",
+    ls904: "Tak",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+  {
+    param: "Czytnik linii papilarnych SeQure ID",
+    ls904: "Opcja",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+  {
+    param: "Dodatkowe ekrany zdalne",
+    ls904: "1",
+    ls916: "Do 2",
+    ls924: "Do 3",
+  },
+  {
+    param: "Liczba wyzwalaczy (Triggers)",
+    ls904: "8",
+    ls916: "12",
+    ls924: "24",
+  },
+  {
+    param: "System operacyjny Monet 3.X",
+    ls904: "Tak",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+  {
+    param: "Technologia On-Target",
+    ls904: "Tak",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+  {
+    param: "Technologia SureScan",
+    ls904: "Tak",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+  {
+    param: "Technologia RejectTrak",
+    ls904: "Tak",
+    ls916: "Tak",
+    ls924: "Tak",
+  },
+];
+
+const softwareTechnologies: SoftwareTech[] = [
+  {
+    name: "On-Target",
+    subtitle: "Automatyczna korekcja linii kleju",
+    description:
+      "Opatentowana komunikacja między układem aplikacji kleju a detekcją — system samoczynnie koryguje położenie ścieżki klejowej, zanim zejdzie ona z docelowego obszaru opakowania.",
+  },
+  {
+    name: "SeQure ID Fingerprint",
+    subtitle: "Biometryczna kontrola dostępu i język",
+    description:
+      "Zastępuje tradycyjne hasła numeryczne logowaniem odciskiem palca. Chroni krytyczne ustawienia procesu przed nieuprawnioną zmianą i automatycznie przełącza język interfejsu pod operatora.",
+  },
+  {
+    name: "SureScan",
+    subtitle: "Nadzór każdej stacji kontroli",
+    description:
+      "Weryfikuje, czy każda aktywna stacja kontroli jakości działa prawidłowo. Jeśli wyrób nie przejdzie kompletu wymaganych sprawdzeń, zostaje automatycznie skierowany do odrzutu.",
+  },
+  {
+    name: "RejectTrak",
+    subtitle: "Opatentowane śledzenie do punktu wyrzutu",
+    description:
+      "Śledzi pojedynczy wadliwy użytek od punktu wykrycia wady aż do układu odrzutu, gwarantując pewne usunięcie dokładnie tej sztuki przy pełnej prędkości linii.",
+  },
+];
+
+const firstAvailableImage = galleryImages.find((img) => img.src)?.src || "";
+const effectiveOgImage = firstAvailableImage || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Sterowniki serii Array — aplikacja kleju, kontrola jakości i dane W.H. Leary",
+      description:
+        "Flagowa linia sterowników W.H. Leary Array (LS-904, LS-916, LS-924) do aplikacji kleju, kontroli jakości (ponad 70 opcji QA) i zbierania danych przy prędkościach do 910 m/min i 200 000 szt./h.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: "Sterowniki serii Array W.H. Leary",
+      alternateName: "Array Controller Line",
+      category:
+        "Sterowniki aplikacji kleju, kontroli jakości i zbierania danych",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "Linia sterowników W.H. Leary Array (modele LS-904, LS-916, LS-924) oferująca najwyższe prędkości przetwarzania (do 910 m/min i 200 000 szt./h), konfigurację do 24 zaworów i 24 wzorów, ponad 70 opcji detekcji QA, ekran dotykowy 55 cm (22 cale), system operacyjny Monet 3.0+ z technologiami On-Target, SeQure ID, SureScan i RejectTrak oraz kompatybilność z iQ Smart Services.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      hasVariant: [
+        {
+          "@type": "Product",
+          name: "Array LS-904",
+          description:
+            "Do 8 wyjść zaworów, do 4 wejść wzorów, 8 wyzwalaczy, Monet 3.X.",
+        },
+        {
+          "@type": "Product",
+          name: "Array LS-916",
+          description:
+            "Do 8 wyjść zaworów, do 16 wejść wzorów, 12 wyzwalaczy, SeQure ID, Monet 3.X.",
+        },
+        {
+          "@type": "Product",
+          name: "Array LS-924",
+          description:
+            "Do 24 wyjść zaworów, do 24 wejść wzorów, 24 wyzwalacze, SeQure ID, Monet 3.X.",
+        },
+      ],
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Prędkość robocza linii",
+          value: "do 910 m/min (3 000 ft/min) oraz 200 000 szt./h",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Maksymalna konfiguracja",
+          value: "do 24 zaworów i 24 wzorów (model LS-924)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Opcje detekcji jakości",
+          value: "ponad 70 opcji monitorowania oraz integracja z kamerami",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Oprogramowanie operacyjne",
+          value: "Monet 3.0+ (On-Target, SeQure ID, SureScan, RejectTrak)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Zbieranie danych i chmura",
+          value: "Kompatybilność z iQ Smart Services",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Dobór, integracja i wdrożenie sterowników serii Array W.H. Leary w Polsce",
+      serviceType:
+        "Integracja sterowników klejenia, kontroli jakości, odrzutu i chmury iQ na liniach opakowaniowych",
+      description:
+        "Dobór wariantu sterownika Array (LS-904, LS-916, LS-924), integracja z pompami, zaworami, czujnikami QA, wyrzutnikami oraz uruchomienie chmury iQ Smart Services.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="Sterowniki serii Array — aplikacja kleju, kontrola jakości i dane W.H. Leary"
+  description="Linia sterowników W.H. Leary Array (LS-904, LS-916, LS-924) — do 24 zaworów, ponad 70 opcji detekcji QA, prędkość do 910 m/min i 200 000 szt./h, Monet 3.0+ oraz iQ Smart Services."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="Sterowniki serii Array — aplikacja kleju i kontrola jakości W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Sterowniki serii Array
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Linia sterowników{" "}
+        <strong class="font-semibold text-slate-900">Array</strong> firmy{" "}
+        <strong class="font-semibold text-slate-900">W.H. Leary</strong> łączy
+        precyzyjną aplikację kleju, rozbudowaną kontrolę jakości oraz zbieranie
+        danych produkcyjnych w jednej, wysokowydajnej platformie. Oferuje
+        najwyższe prędkości przetwarzania, najszerszy zakres opcji kontroli
+        klejenia oraz autorskie technologie automatyzacji, które wydłużają czas
+        pracy maszyny i ograniczają przestoje.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis i cechy po lewej, galeria 3 zdjęć po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Skalowalna platforma dla linii o najwyższych wymaganiach
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              Systemy{" "}
+              <strong class="font-semibold text-slate-900">Array</strong>{" "}
+              dostępne są w trzech podstawowych formatach — jako układ wyłącznie
+              do aplikacji kleju, wyłącznie do kontroli jakości albo w pełni
+              zintegrowany sterownik klejenia i inspekcji QA. Każdą konfigurację
+              można rozbudować w przyszłości, dokładając kolejne funkcje wraz ze
+              zmianą wymagań odbiorców.
+            </p>
+
+            <p>
+              Zdalny ekran dotykowy o przekątnej{" "}
+              <strong class="font-semibold text-slate-900">
+                55 cm (22 cale)
+              </strong>{" "}
+              można zamontować w wielu miejscach na maszynie jako centralny
+              punkt zarządzania wszystkimi modułami. Płynna integracja pomp
+              klejowych, zaworów aplikacyjnych,{" "}
+              <a
+                href="/produkty/wyrzutniki"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                układów odrzutu
+              </a>{" "}
+              oraz ponad 70 opcji kontroli jakości pozwala utrzymać powtarzalną
+              jakość wyrobów przy prędkościach do{" "}
+              <strong class="font-semibold text-slate-900">
+                200 000 szt./h i 910 m/min (3 000 ft/min)
+              </strong>
+              .
+            </p>
+
+            <p>
+              Sterowniki pracują w oparciu o{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                System Operacyjny Monet 3.0+
+              </a>{" "}
+              oraz obsługują platformę chmurową{" "}
+              <a
+                href="/technologie/wh-leary/iq-smart"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                iQ Smart Services
+              </a>{" "}
+              do analizy zleceń, wydajności, odpadów, kodów przestojów i
+              defektów.
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe cechy serii Array
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {features.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {(arrayBrochurePdf || sequreIdBrochurePdf || onTargetBrochurePdf) && (
+            <div class="mt-8 flex flex-wrap gap-3">
+              {arrayBrochurePdf && (
+                <a
+                  href={arrayBrochurePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+                >
+                  <span>Broszura Array Controller Series (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {sequreIdBrochurePdf && (
+                <a
+                  href={sequreIdBrochurePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+                >
+                  <span>Broszura SeQure ID (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {onTargetBrochurePdf && (
+                <a
+                  href={onTargetBrochurePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+                >
+                  <span>Broszura On-Target (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%): Ręczna galeria 3 zdjęć (duży kadr + strzałki + 3 miniatury) -->
+        <div class="lg:sticky lg:top-24 lg:col-span-2" id="array-gallery">
+          <div class="relative overflow-hidden rounded-xl border border-(--partner-border) bg-(--partner-surface) shadow-xs">
+            <!-- Główny kadr (3 slajdy przełączane ręcznie) -->
+            {galleryImages.map((img, idx) => (
+              <div
+                data-gallery-slide={idx}
+                class:list={[
+                  "aspect-square w-full",
+                  idx === 0 ? "block" : "hidden",
+                ]}
+              >
+                {img.src ? (
+                  <button
+                    type="button"
+                    data-lightbox-src={img.src}
+                    data-lightbox-alt={img.alt}
+                    aria-label={`Powiększ zdjęcie: ${img.alt}`}
+                    class="group relative block h-full w-full cursor-zoom-in bg-white"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      class="h-full w-full object-contain p-3 transition-transform duration-200 group-hover:scale-[1.02]"
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </button>
+                ) : (
+                  <div class="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                    <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                      Rezerwacja · {img.placeholderLabel} /{" "}
+                      {galleryImages.length}
+                    </span>
+                    <p class="mt-3 text-sm font-semibold text-slate-700">
+                      Sterownik serii Array W.H. Leary
+                    </p>
+                    <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                      {img.caption}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+
+            <!-- Strzałka poprzednie -->
+            <button
+              type="button"
+              id="array-gallery-prev"
+              aria-label="Poprzednie zdjęcie"
+              class="absolute left-2.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-xs backdrop-blur-xs transition hover:border-(--partner-accent) hover:text-(--partner-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+
+            <!-- Strzałka następne -->
+            <button
+              type="button"
+              id="array-gallery-next"
+              aria-label="Następne zdjęcie"
+              class="absolute right-2.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 shadow-xs backdrop-blur-xs transition hover:border-(--partner-accent) hover:text-(--partner-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+            >
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+
+            <!-- Licznik slajdów -->
+            <span
+              id="array-gallery-counter"
+              class="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-semibold text-white"
+            >
+              1 / {galleryImages.length}
+            </span>
+          </div>
+
+          <!-- 3 klikalne miniatury pod głównym kadrem -->
+          <div class="mt-3 grid grid-cols-3 gap-2.5">
+            {galleryImages.map((img, idx) => (
+              <button
+                type="button"
+                data-gallery-thumb={idx}
+                data-gallery-caption={img.caption}
+                aria-label={`Pokaż ${img.placeholderLabel}: ${img.caption}`}
+                aria-pressed={idx === 0 ? "true" : "false"}
+                class:list={[
+                  "flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-lg border bg-white p-1.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)",
+                  idx === 0
+                    ? "border-(--partner-accent) ring-2 ring-(--partner-accent)/25"
+                    : "border-slate-200 opacity-80 hover:border-slate-300 hover:opacity-100",
+                ]}
+              >
+                {img.src ? (
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    class="h-full w-full object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="text-[11px] font-semibold text-slate-500">
+                    {img.placeholderLabel}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <!-- Podpis aktywnego ujęcia -->
+          <p
+            id="array-gallery-caption"
+            class="mt-2.5 text-center text-xs text-slate-500"
+          >
+            {galleryImages[0].caption}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Tabela konfiguracji Array LS-904 / LS-916 / LS-924 -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="w-full">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Porównanie modeli · Array Configurations
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-(--partner-accent) sm:text-3xl">
+          Dobierz konfigurację sterownika Array do swojej linii
+        </h2>
+      </div>
+
+      <div class="mt-8 overflow-x-auto rounded-xl border border-(--partner-border) bg-white shadow-xs">
+        <table class="w-full min-w-150 border-collapse text-left text-sm sm:text-base">
+          <thead>
+            <tr class="border-b border-slate-200 bg-(--partner-surface) text-slate-900">
+              <th class="px-4 py-3.5 font-bold">Parametr / funkcja</th>
+              <th class="px-4 py-3.5 text-center font-bold">Array LS-904</th>
+              <th class="px-4 py-3.5 text-center font-bold">Array LS-916</th>
+              <th class="px-4 py-3.5 text-center font-bold">Array LS-924</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            {arrayConfigs.map((row) => (
+              <tr class="hover:bg-slate-50/80">
+                <td class="px-4 py-3 font-semibold text-slate-900">
+                  {row.param}
+                </td>
+                <td class="px-4 py-3 text-center">
+                  {row.ls904 === "Tak" ? (
+                    <span
+                      class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                      aria-label="W standardzie"
+                    />
+                  ) : (
+                    row.ls904
+                  )}
+                </td>
+                <td class="px-4 py-3 text-center">
+                  {row.ls916 === "Tak" ? (
+                    <span
+                      class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                      aria-label="W standardzie"
+                    />
+                  ) : (
+                    row.ls916
+                  )}
+                </td>
+                <td class="px-4 py-3 text-center">
+                  {row.ls924 === "Tak" ? (
+                    <span
+                      class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                      aria-label="W standardzie"
+                    />
+                  ) : (
+                    row.ls924
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Przegląd technologii oprogramowania Monet 3.0+ -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Oprogramowanie · Monet 3.0+
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Kluczowe technologie wbudowane w serię Array
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {softwareTechnologies.map((tech) => (
+          <article class="flex flex-col rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <span class="text-xs font-bold uppercase tracking-wider text-(--partner-accent)">
+              {tech.name}
+            </span>
+            <h3 class="mt-1.5 text-base font-bold tracking-tight text-slate-900">
+              {tech.subtitle}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              {tech.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 5: Domknięcie konwersyjne (CTA) -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Dobierz wariant sterownika Array dla swojej linii produkcyjnej
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj liczbę wymaganych zaworów, planowany zakres kontroli jakości
+            (w tym ewentualne kamery) oraz typ maszyny. Pomożemy wybrać między
+            LS-904, LS-916 i LS-924 oraz zaplanować pełną integrację.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj dobór sterownika Array
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX DO POWIĘKSZANIA ZDJĘĆ Z GALERII -->
+  <dialog
+    id="array-lightbox"
+    aria-label="Podgląd zdjęcia w pełnym rozmiarze"
+    class="m-auto max-h-[90vh] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:bg-slate-900/80 backdrop:backdrop-blur-xs"
+  >
+    <div class="relative flex flex-col items-center">
+      <button
+        type="button"
+        id="array-lightbox-close"
+        aria-label="Zamknij podgląd zdjęcia"
+        class="absolute -right-3 -top-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-slate-700 shadow-lg transition hover:bg-slate-100 hover:text-slate-900"
+      >
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+      <img
+        id="array-lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[85vh] max-w-[90vw] rounded-xl bg-white object-contain p-2 shadow-2xl"
+      />
+    </div>
+  </dialog>
+
+  <script>
+    const slides = document.querySelectorAll<HTMLElement>(
+      "[data-gallery-slide]",
+    );
+    const thumbs = document.querySelectorAll<HTMLButtonElement>(
+      "[data-gallery-thumb]",
+    );
+    const prevBtn = document.getElementById("array-gallery-prev");
+    const nextBtn = document.getElementById("array-gallery-next");
+    const counterEl = document.getElementById("array-gallery-counter");
+    const captionEl = document.getElementById("array-gallery-caption");
+
+    let activeIndex = 0;
+
+    function showSlide(index: number) {
+      if (!slides.length) return;
+      activeIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("hidden", i !== activeIndex);
+        slide.classList.toggle("block", i === activeIndex);
+      });
+
+      thumbs.forEach((thumb, i) => {
+        const isActive = i === activeIndex;
+        thumb.setAttribute("aria-pressed", String(isActive));
+        thumb.classList.toggle("border-(--partner-accent)", isActive);
+        thumb.classList.toggle("ring-2", isActive);
+        thumb.classList.toggle("ring-(--partner-accent)/25", isActive);
+        thumb.classList.toggle("border-slate-200", !isActive);
+        thumb.classList.toggle("opacity-80", !isActive);
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+      }
+      if (captionEl && thumbs[activeIndex]) {
+        captionEl.textContent =
+          thumbs[activeIndex].getAttribute("data-gallery-caption") || "";
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => showSlide(activeIndex - 1));
+    nextBtn?.addEventListener("click", () => showSlide(activeIndex + 1));
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener("click", () => showSlide(i));
+    });
+
+    // Lightbox dla klikniętego głównego zdjęcia
+    const lightbox = document.getElementById(
+      "array-lightbox",
+    ) as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById(
+      "array-lightbox-img",
+    ) as HTMLImageElement | null;
+    const lightboxClose = document.getElementById("array-lightbox-close");
+    const lightboxTriggers = document.querySelectorAll<HTMLButtonElement>(
+      "[data-lightbox-src]",
+    );
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.close();
+      document.body.style.overflow = "";
+      if (lightboxImg) {
+        lightboxImg.src = "";
+        lightboxImg.alt = "";
+      }
+    }
+
+    lightboxTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = btn.getAttribute("data-lightbox-src") || "";
+        lightboxImg.alt = btn.getAttribute("data-lightbox-alt") || "";
+        document.body.style.overflow = "hidden";
+        lightbox.showModal();
+      });
+    });
+
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightbox?.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeLightbox();
+    });
+  </script>
+</WhLearyProductTemplate>

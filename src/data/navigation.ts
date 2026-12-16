@@ -31,6 +31,11 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/produkty',
     children: [
       {
+        label: 'Sterowniki Array',
+        href: '/produkty/sterowniki-array',
+        partner: 'wh-leary',
+      },
+      {
         label: 'Sterowniki MAQ+',
         href: '/produkty/sterowniki-maq-plus',
         partner: 'wh-leary',
@@ -51,7 +56,16 @@ export const NAV_ITEMS: NavItem[] = [
         href: '/technologie/wh-leary/system-operacyjny-monet',
         partner: 'wh-leary',
       },
-      { label: 'Technologie Linemods', href: '/technologie/linemods', partner: 'linemods' },
+      {
+        label: 'iQ Smart Services',
+        href: '/technologie/wh-leary/iq-smart',
+        partner: 'wh-leary',
+      },
+      {
+        label: 'Technologie Linemods',
+        href: '/technologie/linemods',
+        partner: 'linemods',
+      },
     ],
   },
   {
@@ -60,8 +74,21 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { label: 'Sztanca', href: '/rozwiazania/sztanca' },
       { label: 'Worki dwuwarstwowe', href: '/rozwiazania/worki-dwuwarstwowe' },
-      { label: 'Opakowania kartonowe i tekturowe (WH LEARY)', href: '/rozwiazania/wh-leary', partner: 'wh-leary' },
-      { label: 'Wdrożenia Linemods', href: '/rozwiazania/linemods', partner: 'linemods' },
+      {
+        label: 'Opakowania aseptyczne',
+        href: '/rozwiazania/opakowania-aseptyczne',
+        partner: 'wh-leary',
+      },
+      {
+        label: 'Opakowania kartonowe i tekturowe (WH LEARY)',
+        href: '/rozwiazania/wh-leary',
+        partner: 'wh-leary',
+      },
+      {
+        label: 'Wdrożenia Linemods',
+        href: '/rozwiazania/linemods',
+        partner: 'linemods',
+      },
     ],
   },
   { label: 'KONTAKT', href: '/kontakt' },

@@ -1,0 +1,605 @@
+---
+import WhLearyProductTemplate from "../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "Wyrzutniki opakowań", href: "/produkty/wyrzutniki" },
+  { label: "Wyrzutnik obrotowy" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/wyrzutniki/rotary`;
+const bannerImage = "/banners/rejection-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKI, WIDEO I KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const heroImage = ""; // np. "/pictures/w-leary/Rotary-ejector.webp"
+const monetImage = ""; // np. "/pictures/w-leary/Monet_rejection.webp"
+const videoSrc = ""; // np. "/video/wh-leary/rotary-ejector.webm"
+const videoPoster = ""; // np. "/pictures/w-leary/Rotary-ejector.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/ROTARY_EJECTOR.pdf"
+
+interface GallerySlot {
+  id: string;
+  label: string;
+  hint: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const gallerySlots: GallerySlot[] = [
+  {
+    id: "rotary-foto-1",
+    label: "Grafika 1 — zabudowa na składarko-sklejarce",
+    hint: "Miejsce na zdjęcie wyrzutnika obrotowego na maszynie (4:3)",
+    src: "",
+    alt: "Wyrzutnik obrotowy W.H. Leary zamontowany na składarko-sklejarce",
+    caption: "Modernizacja układu odrzutu na pracującej składarko-sklejarce",
+  },
+  {
+    id: "rotary-foto-2",
+    label: "Grafika 2 — zespół odrzutu liniowego / obrotowego",
+    hint: "Miejsce na zbliżenie mechanizmu lub wariantu Max (4:3)",
+    src: "",
+    alt: "Wyrzutnik obrotowy W.H. Leary — zespół mechaniczny odrzutu",
+    caption:
+      "Pewne wyciąganie pojedynczych i seryjnych braków przy wysokich prędkościach",
+  },
+];
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface QualificationStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Czas reakcji",
+    value: "< 15 ms",
+    note: "szybkie i powtarzalne wyzwolenie odrzutu",
+  },
+  {
+    label: "Prędkość robocza (Max)",
+    value: "> 650 m/min",
+    note: "ponad 2 150 stóp/min przy odrzucie w wariancie Max",
+  },
+  {
+    label: "Zakres wdrożenia",
+    value: "Upgrade + integracja",
+    note: "modernizacja starszych układów i spięcie ze sterowaniem",
+  },
+];
+
+const features: string[] = [
+  "Czas reakcji poniżej 15 ms",
+  "Możliwość modernizacji (retrofitu) większości marek i modeli składarko-sklejarek",
+  "Prędkość robocza powyżej 650 m/min (2 150 stóp/min) w wariancie Max",
+  "Silnik o wysokim momencie obrotowym z regulacją prędkości",
+  "Ruch liniowy w wyrzutniku Max ograniczający zatory i nadmierną rotację kartonu",
+  "Wiele wariantów wyrzutnika obrotowego dobieranych pod konstrukcję maszyny",
+  "Współpraca ze wszystkimi sterownikami W.H. Leary i aktywność tylko podczas biegu linii",
+  "Niezalecany do kartonów 4- i 6-punktowych",
+];
+
+const qualificationSteps: QualificationStep[] = [
+  {
+    number: "01",
+    title: "Ocena obecnego odrzutu i geometrii linii",
+    text: "Analizujemy dotychczasowy układ odrzutu, konstrukcję składarko-sklejarki, fasony opakowań (z wykluczeniem konstrukcji 4- i 6-punktowych) oraz docelowe prędkości produkcji.",
+  },
+  {
+    number: "02",
+    title: "Dobór wariantu i weryfikacja integracji z W.H. Leary",
+    text: "Dobieramy właściwą konfigurację wyrzutnika obrotowego (w tym wariant Max) oraz weryfikujemy warunki montażu i integracji ze sterowaniem W.H. Leary.",
+  },
+  {
+    number: "03",
+    title: "Wymiana przestarzałego układu i rozruch na linii",
+    text: "Zastępujemy zużyty lub wolny mechanizm odrzutu sprawdzonym rozwiązaniem W.H. Leary, integrujemy go ze sterowaniem i uruchamiamy powtarzalne usuwanie braków w ruchu.",
+  },
+];
+
+const effectiveOgImage = heroImage || bannerImage;
+
+const schemaGraphNodes: Record<string, unknown>[] = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: "Wyrzutnik obrotowy (Rotary Ejector) — modernizacja i integracja W.H. Leary",
+    description:
+      "Wyrzutnik obrotowy W.H. Leary (Rotary Ejector / Max) do modernizacji i zastępowania przestarzałych układów odrzutu na składarko-sklejarkach. Czas reakcji < 15 ms, prędkości powyżej 650 m/min (2 150 ft/min) oraz integracja ze sterowaniem Monet.",
+    inLanguage: "pl-PL",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${effectiveOgImage}`,
+    },
+    mainEntity: {
+      "@id": `${pageUrl}#product`,
+    },
+    ...(videoSrc ? { video: { "@id": `${pageUrl}#video` } } : {}),
+  },
+  {
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: "GK Management Sp. z o.o.",
+    url: siteUrl,
+  },
+  {
+    "@type": "Organization",
+    "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+    name: "W.H. Leary",
+    url: "https://www.whleary.com",
+  },
+  {
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: "Wyrzutnik obrotowy W.H. Leary",
+    alternateName: "Rotary Ejector",
+    category: "Wyrzutniki opakowań i automatyczne systemy odrzutu",
+    image: `${siteUrl}${effectiveOgImage}`,
+    description:
+      "System śledzenia i usuwania wadliwych wyrobów Rotary Ejector firmy W.H. Leary do modernizacji (retrofitu) większości marek i modeli składarko-sklejarek. Czas reakcji poniżej 15 ms, silnik o wysokim momencie obrotowym z regulacją prędkości, wariant Max usuwający produkty ruchem liniowym przy prędkościach powyżej 650 m/min (2 150 ft/min). Niezalecany do kartonów 4- i 6-punktowych.",
+    brand: {
+      "@type": "Brand",
+      name: "W.H. Leary",
+    },
+    manufacturer: {
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+    },
+    isRelatedTo: [
+      {
+        "@type": "Product",
+        "@id": `${siteUrl}/produkty/wyrzutniki#product`,
+        name: "Systemy automatycznego odrzutu opakowań W.H. Leary",
+        url: `${siteUrl}/produkty/wyrzutniki`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/system-operacyjny-monet#software`,
+        name: "System Operacyjny Monet",
+        url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
+      },
+    ],
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "Czas reakcji",
+        value: "< 15 ms",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Prędkość robocza (wariant Max)",
+        value: "powyżej 650 m/min (2 150 stóp/min)",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Napęd i ruch",
+        value:
+          "Silnik o wysokim momencie obrotowym z regulacją prędkości; ruch liniowy w wariancie Max ograniczający zatory i nadmierną rotację kartonu",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Modernizacja i sterowanie",
+        value:
+          "Retrofit większości składarko-sklejarek; współpraca ze wszystkimi sterownikami W.H. Leary (Monet), praca tylko przy pracującej maszynie",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Ograniczenie zastosowania",
+        value: "Niezalecany do kartonów 4- i 6-punktowych",
+      },
+    ],
+  },
+  {
+    "@type": "Service",
+    "@id": `${pageUrl}#upgrade-service`,
+    name: "Modernizacja przestarzałych układów odrzutu i integracja Rotary Ejector W.H. Leary",
+    serviceType:
+      "Modernizacja (upgrade) starych układów odrzutu na składarko-sklejarkach oraz integracja wyrzutnika obrotowego W.H. Leary",
+    description:
+      "Audyt istniejącej linii, wymiana przestarzałych mechanizmów odrzutu na sprawdzony system Rotary Ejector W.H. Leary oraz integracja ze sterowaniem i śledzeniem produktu.",
+    provider: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    areaServed: [
+      {
+        "@type": "Country",
+        name: "Polska",
+      },
+    ],
+    isRelatedTo: {
+      "@id": `${pageUrl}#product`,
+    },
+  },
+];
+
+if (videoSrc) {
+  schemaGraphNodes.push({
+    "@type": "VideoObject",
+    "@id": `${pageUrl}#video`,
+    name: "Wyrzutnik obrotowy W.H. Leary (Rotary Ejector) — prezentacja działania",
+    description:
+      "Prezentacja działania wyrzutnika obrotowego W.H. Leary na linii produkcyjnej.",
+    thumbnailUrl: `${siteUrl}${videoPoster || effectiveOgImage}`,
+    contentUrl: `${siteUrl}${videoSrc}`,
+    encodingFormat: "video/webm",
+    inLanguage: "pl-PL",
+  });
+}
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": schemaGraphNodes,
+};
+---
+
+<WhLearyProductTemplate
+  title="Wyrzutnik obrotowy — modernizacja i integracja W.H. Leary"
+  description="Wyrzutnik obrotowy W.H. Leary (Rotary Ejector) — upgrade przestarzałych układów odrzutu na składarko-sklejarkach, czas reakcji < 15 ms, prędkości powyżej 650 m/min (2 150 stóp/min) i integracja z Monet."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="Wyrzutnik obrotowy — systemy odrzutu W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Wyrzutnik obrotowy
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        <strong class="font-semibold text-slate-900">
+          Rotary Ejector firmy W.H. Leary
+        </strong>{" "}
+        pozwala zastąpić przestarzałe lub zbyt wolne układy odrzutu na
+        istniejących składarko-sklejarkach (<em>retrofit</em>) oraz zintegrować
+        usuwanie wadliwych użytków z nowoczesnym sterowaniem w ruchu.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki oraz opis modernizacji i integracji (100% szerokości pola tekstowego) -->
+  <section class="w-full pb-12 pt-6 sm:pb-14 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-8 w-full">
+        <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+          Upgrade przestarzałych układów odrzutu i integracja na pracujących
+          składarko-sklejarkach
+        </h2>
+
+        <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p>
+            W zakładach pracujących na starszych maszynach lub przestarzałych
+            rozwiązaniach odrzutu to właśnie mechanizm usuwania braków często
+            ogranicza wydajność albo powoduje zatory i niepewny odrzut.
+            Rozwiązanie{" "}
+            <strong class="font-semibold text-slate-900">Rotary Ejector</strong>{" "}
+            umożliwia modernizację większości marek i modeli składarko-sklejarek
+            — w wariancie{" "}
+            <strong class="font-semibold text-slate-900">Max</strong> usuwa
+            wyroby przy prędkościach przekraczających deklarowane w metrykach
+            wartości, a silnik o wysokim momencie obrotowym z regulacją
+            prędkości pewnie wyciąga pojedyncze oraz seryjne braki.
+          </p>
+
+          <p>
+            Urządzenie współpracuje ze wszystkimi{" "}
+            <a
+              href="/produkty/sterowniki-maq-plus"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              sterownikami W.H. Leary
+            </a>{" "}
+            i działa wyłącznie wtedy, gdy składarko-sklejarka jest w ruchu. W
+            odróżnieniu od innych rozwiązań obrotowych wyrzutnik{" "}
+            <strong class="font-semibold text-slate-900">Max</strong> wyciąga
+            produkt ruchem liniowym, ograniczając ryzyko zacięć spowodowanych
+            zatrzymywaniem się kartonu lub jego nadmierną rotacją. Ze względu na
+            specyfikę pracy rozwiązanie nie jest zalecane do kartonów 4- i
+            6-punktowych.
+          </p>
+
+          <p>
+            Wdrożenie traktujemy jako spójną modernizację i integrację z
+            istniejącą linią — oceniamy stan i geometrię maszyny, dobieramy
+            odpowiedni wariant wyrzutnika obrotowego oraz spinamy go z układem
+            sterowania i kontroli jakości{" "}
+            <strong class="font-semibold text-slate-900">W.H. Leary</strong>,
+            aby zastąpić zawodne, przestarzałe rozwiązania sprawdzonym
+            standardem produkcyjnym.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Kluczowe cechy techniczne wyrzutnika obrotowego
+        </h2>
+
+        <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-3.5 text-base leading-relaxed text-slate-700 sm:grid-cols-2 lg:gap-x-12">
+          {features.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Pas medialny W.H. Leary — 2 zdjęcia + 1 wideo -->
+  <section class="w-full bg-(--partner-dark,#004b87) py-12 text-white sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          Galeria i wideo · W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Wyrzutnik obrotowy na maszynie i w trakcie pracy
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {gallerySlots.map((slot) => (
+          <figure class="flex flex-col">
+            {slot.src ? (
+              <div class="overflow-hidden rounded-xl border border-white/15 bg-black/25 shadow-lg">
+                <img
+                  src={slot.src}
+                  alt={slot.alt}
+                  class="block aspect-4/3 w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 p-6 text-center">
+                <span class="inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+                  {slot.label}
+                </span>
+                <p class="mt-3 max-w-xs text-xs leading-relaxed text-slate-300">
+                  {slot.hint}
+                </p>
+              </div>
+            )}
+            <figcaption class="mt-2.5 text-center text-xs text-slate-200">
+              {slot.caption}
+            </figcaption>
+          </figure>
+        ))}
+
+        <!-- Slot 3: Wideo -->
+        <figure class="flex flex-col">
+          {videoSrc ? (
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-black/40 shadow-lg">
+              <video
+                class="block aspect-4/3 w-full bg-black object-contain"
+                controls
+                poster={videoPoster || heroImage || undefined}
+                disablepictureinpicture
+                disableRemotePlayback
+                controlslist="nodownload"
+                preload="metadata"
+                playsinline
+                aria-label="Prezentacja wideo: Wyrzutnik obrotowy W.H. Leary w pracy"
+              >
+                <source src={videoSrc} type="video/webm" />
+                Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+              </video>
+            </div>
+          ) : (
+            <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 p-6 text-center">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-(--partner-secondary,#a28e2a) text-white shadow-sm">
+                <svg
+                  class="ml-0.5 h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+              <span class="mt-3 text-xs font-bold uppercase tracking-wider text-white">
+                Rezerwacja wideo — Rotary Ejector
+              </span>
+              <p class="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-300">
+                Uzupełnij <code class="font-mono text-white">videoSrc</code> u
+                góry pliku, aby włączyć odtwarzacz.
+              </p>
+            </div>
+          )}
+          <figcaption class="mt-2.5 text-center text-xs text-slate-200">
+            Prezentacja wideo: praca wyrzutnika obrotowego na linii
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Oprogramowanie Monet — śledzenie produktu i Machine Clear -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-4">
+          {monetImage ? (
+            <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-3 shadow-xs">
+              <img
+                src={monetImage}
+                alt="Konfiguracja odrzutu i opróżniania maszyny w oprogramowaniu Monet W.H. Leary"
+                class="block h-auto w-full rounded-lg object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Rezerwacja grafiki — Monet OS
+              </span>
+              <p class="mt-2 max-w-xs text-xs leading-relaxed text-slate-500">
+                Ekran konfiguracji odrzutu w systemie Monet (zmienna{" "}
+                <code class="font-mono">monetImage</code>).
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="space-y-4 lg:col-span-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Sterowanie i śledzenie produktu · Monet OS
+          </p>
+          <h2 class="text-2xl font-bold tracking-tight text-(--partner-accent) sm:text-3xl">
+            Precyzyjne usuwanie braków i opróżnianie linii w systemie Monet
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700 sm:text-lg">
+            Skuteczność odrzutu zależy od dokładnego śledzenia każdego użytku.{" "}
+            <a
+              href="/technologie/wh-leary/system-operacyjny-monet"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              System Operacyjny Monet
+            </a>{" "}
+            wykorzystuje dane z wielu wejść odległości na maszynie, aby śledzić
+            oznaczony wadliwy wyrób aż do punktu wyrzutu i rozliczyć jego
+            usunięcie.
+          </p>
+          <p class="text-base leading-relaxed text-slate-700">
+            Rozwiązanie odrzutu W.H. Leary obejmuje również funkcje{" "}
+            <em>Machine Clear</em> (zatrzymanie maszyny lub podajnika), co
+            pozwala usuwać sztuki, które nie przeszły wszystkich wymaganych
+            kontroli jakości, i utrzymać powtarzalny poziom wyrobów gotowych.
+          </p>
+
+          {brochurePdf && (
+            <div class="pt-2">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Karta katalogowa Rotary Ejector (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 5: Modernizacja i integracja krok po kroku -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Upgrade i integracja · GK Management &amp; W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Jak zastępujemy przestarzałe układy odrzutu na istniejącej linii
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-slate-600">
+          Dopasowujemy wariant wyrzutnika obrotowego do posiadanej
+          składarko-sklejarki oraz wymagań procesu — z uwzględnieniem ograniczeń
+          konstrukcyjnych i integracji ze sterowaniem.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {qualificationSteps.map((step) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <span class="inline-flex rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold tracking-wider text-(--partner-badge-text)">
+              {step.number}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {step.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 6: Domknięcie konwersyjne (CTA) + powrót do przeglądu kategorii -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz zmodernizować stary układ odrzutu na swojej
+            składarko-sklejarce?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj markę i model maszyny, typy wykonywanych kartonów oraz
+            docelową prędkość biegu. Ocenimy możliwość upgrade'u do rozwiązania
+            Rotary Ejector W.H. Leary i zweryfikujemy integrację na Twojej
+            linii.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj upgrade odrzutu
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/produkty/wyrzutniki"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu wyrzutników opakowań</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

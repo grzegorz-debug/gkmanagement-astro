@@ -1,0 +1,417 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Rozwiązania", href: "/rozwiazania" },
+  { label: "Opakowania aseptyczne" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/rozwiazania/opakowania-aseptyczne`;
+const bannerImage = "/banners/liquid-fill-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKĘ ORAZ 2 BROSZURY PDF (ze źródła W.H. Leary)
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy pojawią się same.
+// ============================================================================
+const solutionImage = ""; // np. "/pictures/w-leary/liquid-fill-qa.webp"
+const liquidFillBrochurePdf = ""; // np. "/docs/wh-leary/LIQUID_FILL_QA_SOLUTION.pdf"
+const flameSealerBrochurePdf = ""; // np. "/docs/wh-leary/QA_LIQUID_FILL_FLAME_SEALER.pdf"
+
+interface PillarItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface InspectionPoint {
+  name: string;
+  detail: string;
+}
+
+const keyPillars: PillarItem[] = [
+  {
+    label: "Dedykowane środowisko",
+    value: "Maszyny Flame Seal",
+    note: "system kontroli jakości zaprojektowany specjalnie dla zgrzewarek płomieniowych",
+  },
+  {
+    label: "Nadzór detekcji",
+    value: "Technologia SureScan",
+    note: "stałe monitorowanie wyjść wszystkich czujników gwarantujące wykrycie wady",
+  },
+  {
+    label: "Śledzenie i odrzut",
+    value: "RejectTrak + szybki wyrzutnik",
+    note: "elektroniczne śledzenie wadliwego kartonu i odrzut w sekcji końcowego składania",
+  },
+];
+
+const inspectionPoints: InspectionPoint[] = [
+  {
+    name: "Odstęp między kartonami (carton gap)",
+    detail:
+      "kontrola prawidłowych odstępów na biegu maszyny zapobiegająca błędom podawania",
+  },
+  {
+    name: "Położenie otworu wlewowego (pour spout location)",
+    detail:
+      "weryfikacja poprawnego umiejscowienia aplikacji zamknięcia / wlewu na kartonie",
+  },
+  {
+    name: "Przekoszenie kartonu (skewed carton)",
+    detail:
+      "wykrywanie skośnego prowadzenia użytku przed zgrzewaniem i składaniem",
+  },
+  {
+    name: "Podwójne pobranie (double feeds)",
+    detail: "detekcja pobrania dwóch kartonów jednocześnie na wejściu linii",
+  },
+  {
+    name: "Ścienianie krawędzi (skiving)",
+    detail:
+      "kontrola prawidłowego pocienienia krawędzi tektury przed zawinięciem zakładki",
+  },
+  {
+    name: "Przecięcie zakładki (hem cut-through)",
+    detail:
+      "wykrywanie uszkodzeń i przecięć osłabiających szczelność szwu bocznego",
+  },
+  {
+    name: "Grubość zakładki (hem thickness)",
+    detail: "weryfikacja prawidłowej grubości zawiniętej krawędzi (hemming)",
+  },
+  {
+    name: "Wysunięcie lub brak zakładki (hem out)",
+    detail:
+      "detekcja błędnie uformowanej lub rozchylonej krawędzi przed zgrzewem",
+  },
+  {
+    name: "Pomieszane nakłady (mixed copy)",
+    detail:
+      "ochrona przed zmieszaniem różnych wariantów graficznych lub językowych w partii",
+  },
+  {
+    name: "Zatory w maszynie (jam)",
+    detail: "natychmiastowe wykrycie zablokowania biegu kartonów na linii",
+  },
+  {
+    name: "Kontrola liczenia partii (batch count control)",
+    detail:
+      "nadzór nad prawidłową liczbą pełnowartościowych kartonów w pakiecie",
+  },
+];
+
+const effectiveOgImage = solutionImage || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Opakowania aseptyczne (Liquid Fill) — kontrola jakości W.H. Leary dla maszyn flame seal",
+      description:
+        "System kontroli jakości W.H. Leary dla maszyn zgrzewających płomieniowo (flame seal) do produkcji kartonów aseptycznych. Technologie SureScan i RejectTrak, kontrola skiving, hem thickness, położenia korka, mixed copy i automatyczny odrzut.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#solution`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#solution`,
+      name: "System kontroli jakości W.H. Leary dla opakowań aseptycznych (Liquid Fill)",
+      alternateName:
+        "Liquid Fill Quality Assurance System for Flame Seal Machines",
+      category:
+        "Systemy kontroli jakości i odrzutu dla linii produkcji kartonów aseptycznych (flame seal)",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "Dedykowany system kontroli jakości W.H. Leary dla maszyn zgrzewających płomieniowo (flame seal) produkujących kartony aseptyczne do płynów. Monitoruje wszystkie wyjścia czujników w technologii SureScan, śledzi elektronicznie każdy wykryty defekt dzięki opatentowanej technologii RejectTrak i odrzuca wadliwe kartony szybkim wyrzutnikiem w sekcji końcowego składania.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Typ obsługiwanych maszyn",
+          value:
+            "Maszyny zgrzewające płomieniowo (flame seal) do kartonów aseptycznych",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Technologie nadzoru i odrzutu",
+          value:
+            "SureScan, RejectTrak, szybki wyrzutnik w sekcji końcowego składania",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Kontrolowane parametry",
+          value:
+            "carton gap, pour spout location, skewed carton, double feeds, skiving, hem cut-through, hem thickness, hem out, mixed copy, jam, batch count control",
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Dobór i integracja systemów kontroli jakości W.H. Leary dla opakowań aseptycznych w Polsce",
+      serviceType:
+        "Integracja inspekcji QA, sterowników i układów odrzutu na maszynach flame seal",
+      description:
+        "Wsparcie techniczne, dobór czujników oraz integracja systemów kontroli jakości W.H. Leary na liniach produkcji kartonów aseptycznych.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#solution`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="Opakowania aseptyczne (Liquid Fill) — kontrola jakości W.H. Leary"
+  description="System kontroli jakości W.H. Leary dla maszyn flame seal produkujących kartony aseptyczne. SureScan, RejectTrak, kontrola skiving, hem thickness, położenia wlewu, mixed copy i szybki odrzut."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="Opakowania aseptyczne (Liquid Fill) — rozwiązania kontroli jakości W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Opakowania aseptyczne
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        W produkcji kartonów aseptycznych do płynów (<em>liquid fill</em>) każda
+        nieszczelność szwu lub błąd uformowania krawędzi przekłada się na
+        wysokie ryzyko reklamacji całej partii.{" "}
+        <strong class="font-semibold text-slate-900">W.H. Leary</strong> oferuje
+        unikalny na rynku system kontroli jakości zaprojektowany specjalnie dla
+        maszyn zgrzewających płomieniowo (<em>flame seal</em>) — pozwalający
+        dostarczać wolne od wad opakowania aseptyczne przy jednoczesnym
+        zwiększaniu wydajności produkcji.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe filary + opis działania w procesie (100% szerokości) -->
+  <section class="w-full pb-12 pt-6 sm:pb-14 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyPillars.map((pillar) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {pillar.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {pillar.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{pillar.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 w-full space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+        <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+          Pełna kontrola od podajnika do sekcji końcowego składania
+        </h2>
+
+        <p>
+          Wyjścia wszystkich czujników inspekcyjnych są na bieżąco nadzorowane
+          przez technologię{" "}
+          <strong class="font-semibold text-slate-900">SureScan</strong>, która
+          gwarantuje pewność działania każdej stacji detekcji. Jeżeli
+          którykolwiek karton nie spełnia założonych wymagań jakościowych,
+          zostaje elektronicznie oznaczony i prześledzony przez całą maszynę{" "}
+          <em>flame seal</em> za pomocą opatentowanej technologii{" "}
+          <strong class="font-semibold text-slate-900">RejectTrak</strong>.
+        </p>
+
+        <p>
+          Wadliwe opakowania są automatycznie usuwane w sekcji końcowego
+          składania za pomocą szybkiego{" "}
+          <a
+            href="/produkty/wyrzutniki"
+            class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+          >
+            układu odrzutu
+          </a>{" "}
+          — bez zatrzymywania linii i bez ręcznej ingerencji operatora. Całość
+          pracuje na sterownikach{" "}
+          <a
+            href="/produkty/sterowniki-array"
+            class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+          >
+            Array
+          </a>{" "}
+          lub{" "}
+          <a
+            href="/produkty/sterowniki-maq-plus"
+            class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+          >
+            Maq+
+          </a>{" "}
+          pod kontrolą{" "}
+          <a
+            href="/technologie/wh-leary/system-operacyjny-monet"
+            class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+          >
+            Systemu Operacyjnego Monet
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Zakres 11 kontrolowanych parametrów i defektów (2 kolumny) -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="w-full">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Zakres inspekcji · Liquid Fill QA
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Co kontroluje system na linii opakowań aseptycznych?
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-slate-600">
+          Każdy wykryty defekt jest rejestrowany i śledzony elektronicznie przez
+          wszystkie sekcje maszyny aż do pewnego odrzutu wadliwej sztuki:
+        </p>
+      </div>
+
+      <ul class="mt-8 grid grid-cols-1 gap-x-10 gap-y-4 text-base leading-relaxed text-slate-700 sm:grid-cols-2 lg:gap-x-12">
+        {inspectionPoints.map((point) => (
+          <li class="flex items-start gap-3 rounded-xl border border-(--partner-border) bg-white px-5 py-4 shadow-xs">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+            <div>
+              <p class="font-semibold text-slate-900">{point.name}</p>
+              <p class="mt-0.5 text-sm leading-relaxed text-slate-600">
+                {point.detail}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {(solutionImage || liquidFillBrochurePdf || flameSealerBrochurePdf) && (
+        <div class="mt-10 space-y-6">
+          {solutionImage && (
+            <div class="flex w-full items-center justify-center overflow-hidden rounded-xl border border-(--partner-border) bg-white p-4 sm:p-6">
+              <img
+                src={solutionImage}
+                alt="Kontrola jakości opakowań aseptycznych na maszynie flame seal — W.H. Leary"
+                class="block h-auto max-w-full object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+
+          {(liquidFillBrochurePdf || flameSealerBrochurePdf) && (
+            <div class="flex flex-wrap gap-3">
+              {liquidFillBrochurePdf && (
+                <a
+                  href={liquidFillBrochurePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+                >
+                  <span>Liquid Fill Quality Assurance Solution (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {flameSealerBrochurePdf && (
+                <a
+                  href={flameSealerBrochurePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+                >
+                  <span>QA for Liquid Fill Carton on Flame Sealer (PDF)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA) -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Sprawdź, jak zabezpieczyć jakość produkcji na Twojej linii flame
+            seal
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Jeśli planujesz rozbudowę maszyny do kartonów aseptycznych o
+            kontrolę krawędzi (<em>skiving / hemming</em>), położenia wlewu,
+            miksów nakładu lub automatyczny odrzut wadliwych użytków,
+            porozmawiajmy o konkretnych parametrach procesu i integracji.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Umów konsultację techniczną
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

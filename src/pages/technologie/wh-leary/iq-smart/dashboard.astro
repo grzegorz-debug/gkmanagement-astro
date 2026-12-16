@@ -1,0 +1,386 @@
+---
+import WhLearyProductTemplate from "../../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "iQ Smart Services", href: "/technologie/wh-leary/iq-smart" },
+  { label: "iQ Dashboard" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/iq-smart/dashboard`;
+const bannerImage = "/banners/iQ-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA 2 GRAFIKI ORAZ KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const brochurePdf = ""; // np. "/docs/wh-leary/IQ_SMART_SERVICES.pdf"
+
+interface GallerySlot {
+  id: string;
+  label: string;
+  hint: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const gallerySlots: GallerySlot[] = [
+  {
+    id: "iq-dashboard-grafika-1",
+    label: "Grafika 1 — widok główny iQ Dashboard",
+    hint: "Miejsce na zrzut ekranu z raportami wydajności i czasu pracy (16:10)",
+    src: "", // np. "/pictures/w-leary/iq-dashboard-reports.webp"
+    alt: "Widok raportów produkcyjnych i wydajności maszyn w iQ Dashboard W.H. Leary",
+    caption:
+      "Zestawienie czasu pracy maszyny, nakładów oraz trendów produkcyjnych",
+  },
+  {
+    id: "iq-dashboard-grafika-2",
+    label: "Grafika 2 — analiza odrzutów i eksport danych",
+    hint: "Miejsce na widok analizy odrzutów, przestojów lub raportu zmianowego (16:10)",
+    src: "", // np. "/pictures/w-leary/iq-dashboard-rejects.webp"
+    alt: "Analiza sum odrzutów, awarii i przestojów w module iQ Dashboard W.H. Leary",
+    caption:
+      "Bieżąca kontrola odrzutów, przyczyn przestojów oraz eksport CSV do Excela",
+  },
+];
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Dostępność w pakietach",
+    value: "Package # 2, # 3, # 4, # 5",
+    note: "roczna subskrypcja na sterownik z Offline Notice w standardzie",
+  },
+  {
+    label: "Dostęp do raportów",
+    value: "Komputer i tablet",
+    note: "bezpieczne logowanie do danych i raportów na żywo",
+  },
+  {
+    label: "Eksport i dalsza analiza",
+    value: "Pliki CSV → MS Excel",
+    note: "szybki eksport danych do własnych zestawień i raportów",
+  },
+];
+
+const features: string[] = [
+  "Analiza wydajności i wykorzystania maszyn w czasie rzeczywistym",
+  "Monitorowanie produktywności składarko-sklejarek na każdej zmianie",
+  "Identyfikacja obszarów do usprawnień procesowych i sprzętowych",
+  "Natychmiastowy podgląd sumy odrzutów ze składarko-sklejarki",
+  "Wczesne wykrywanie potencjalnych słabych punktów i strat materiałowych",
+  "Analiza trendów zatrzymań i przestojów maszyny",
+  "Dostęp do danych w formacie CSV z możliwością importu do MS Excel",
+];
+
+const effectiveOgImage = gallerySlots[0]?.src || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "iQ Dashboard — uporządkowane dane produkcyjne i raporty W.H. Leary",
+      description:
+        "Moduł iQ Dashboard W.H. Leary zamienia dane ze sterownika na hali w czytelne raporty w czasie rzeczywistym: czas pracy, nakłady, odrzuty, awarie, trendy przestojów i eksport CSV do MS Excel.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "iQ Dashboard",
+      alternateName: "W.H. Leary iQ Dashboard",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Chmurowe raportowanie produkcyjne, analiza wydajności maszyn i odrzutów",
+      operatingSystem:
+        "Chmura W.H. Leary (przeglądarka na komputerze i tablecie)",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "Moduł iQ Dashboard platformy iQ Smart Services dostarcza dane produkcyjne w formie zwięzłych raportów w czasie rzeczywistym — obejmujących czas pracy maszyn, liczniki produkcji, sumy odrzutów, awarie i straty materiałowe, z bezpiecznym dostępem z komputera lub tabletu oraz eksportem CSV do MS Excel.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isPartOf: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/iq-smart#software`,
+        name: "iQ Smart Services",
+        url: `${siteUrl}/technologie/wh-leary/iq-smart`,
+      },
+      featureList: features,
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Uruchomienie iQ Dashboard i dostęp do chmury W.H. Leary w Polsce",
+      serviceType:
+        "Udostępnienie modułu iQ Dashboard, dobór pakietu i konfiguracja raportowania produkcyjnego",
+      description:
+        "Zapewnienie dostępu do chmurowego raportowania iQ Dashboard W.H. Leary oraz wsparcie w uruchomieniu analizy danych ze sterowników na hali.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="iQ Dashboard — dane produkcyjne i raporty W.H. Leary"
+  description="Moduł iQ Dashboard W.H. Leary — raporty czasu pracy, nakładów, odrzutów, awarii i przestojów w czasie rzeczywistym. Dostęp z komputera i tabletu oraz eksport CSV do MS Excel."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="iQ Dashboard — analiza danych produkcyjnych i raporty W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        iQ Dashboard
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Moduł <strong class="font-semibold text-slate-900">iQ Dashboard</strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        zamienia dane ze sterownika na hali w uporządkowane, zwięzłe raporty
+        dostępne w czasie rzeczywistym — obejmujące m.in. czas pracy maszyny,
+        wielkość produkcji, sumę odrzutów, awarie oraz straty materiałowe.
+        Pozwala wyłapywać trendy, wskazywać konkretne usprawnienia oparte na
+        danych i podejmować długofalowe decyzje produkcyjne.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + opis i lista możliwości -->
+  <section class="w-full pb-12 pt-6 sm:pb-14 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 w-full">
+        <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+          Uporządkowane dane produkcyjne gotowe do analizy
+        </h2>
+
+        <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p>
+            Bezpieczne logowanie z poziomu komputera lub tabletu daje kadrze
+            zarządzającej i technologom stały dostęp do danych na żywo oraz
+            raportów historycznych. Ułatwia to utrzymanie bieżącego harmonogramu
+            produkcji, a jednocześnie dostarcza twardych argumentów przy
+            planowaniu usprawnień procesowych i sprzętowych na linii.
+          </p>
+
+          <p>
+            Dane zbierane ze{" "}
+            <a
+              href="/produkty/sterowniki-maq-plus"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              sterowników W.H. Leary
+            </a>{" "}
+            (pracujących pod kontrolą{" "}
+            <a
+              href="/technologie/wh-leary/system-operacyjny-monet"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              Systemu Operacyjnego Monet
+            </a>
+            ) przekładają się na wymierne efekty — w materiałach W.H. Leary
+            jeden z klientów odnotował oszczędności sięgające nawet miliona
+            dolarów w skali roku. Moduł dostępny jest w pakietach{" "}
+            <strong class="font-semibold text-slate-900">
+              Package # 2, # 3, # 4 oraz # 5
+            </strong>{" "}
+            w ramach{" "}
+            <a
+              href="/technologie/wh-leary/iq-smart"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              iQ Smart Services
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Co analizujesz w iQ Dashboard
+        </h3>
+
+        <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-3.5 text-base leading-relaxed text-slate-700 sm:grid-cols-2 lg:gap-x-12">
+          {features.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        {brochurePdf && (
+          <div class="mt-8">
+            <a
+              href={brochurePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+            >
+              <span>Broszura iQ Smart Services (PDF)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Rezerwacja miejsc na 2 grafiki (układ 2-kolumnowy 16:10) -->
+  <section class="w-full bg-(--partner-dark,#004b87) py-12 text-white sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          Widoki systemu · iQ Dashboard
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Przykładowe ekrany raportów i analizy
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {gallerySlots.map((slot) => (
+          <figure class="flex flex-col">
+            {slot.src ? (
+              <div class="overflow-hidden rounded-xl border border-white/15 bg-black/25 shadow-lg">
+                <img
+                  src={slot.src}
+                  alt={slot.alt}
+                  class="block aspect-16/10 w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-16/10 w-full flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 p-6 text-center">
+                <span class="inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+                  {slot.label}
+                </span>
+                <p class="mt-3 max-w-sm text-xs leading-relaxed text-slate-300">
+                  {slot.hint}
+                </p>
+              </div>
+            )}
+            <figcaption class="mt-2.5 text-center text-xs text-slate-200">
+              {slot.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA) + powrót do iQ Smart Services -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz analizować wydajność i odrzuty swoich maszyn w iQ Dashboard?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj liczbę sterowników W.H. Leary na hali oraz zakres raportów,
+            które są kluczowe dla Twojej produkcji. Pomożemy dobrać pakiet i
+            uruchomić dostęp do chmury.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Zapytaj o iQ Dashboard
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/technologie/wh-leary/iq-smart"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu iQ Smart Services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

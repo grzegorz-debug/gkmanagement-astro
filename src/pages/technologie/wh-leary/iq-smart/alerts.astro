@@ -1,0 +1,400 @@
+---
+import WhLearyProductTemplate from "../../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "iQ Smart Services", href: "/technologie/wh-leary/iq-smart" },
+  { label: "iQ Alerts" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/iq-smart/alerts`;
+const bannerImage = "/banners/iQ-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKĘ I KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const heroImage = ""; // np. "/pictures/w-leary/iq-alerts.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/IQ_SMART_SERVICES.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface AlertTypeItem {
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Dostępność w pakietach",
+    value: "Package # 2, # 3, # 5",
+    note: "roczna subskrypcja na sterownik z Offline Notice w standardzie",
+  },
+  {
+    label: "Urządzenia odbiorcze",
+    value: "Smartfon, tablet, watch, PC",
+    note: "powiadomienia dostarczane na dowolne urządzenie mobilne lub komputer",
+  },
+  {
+    label: "Tryb dostarczania",
+    value: "Natychmiast lub raport dzienny",
+    note: "alerty natychmiastowe, cykliczne oraz dzienne podsumowanie e-mail",
+  },
+];
+
+const features: string[] = [
+  "Natychmiastowe powiadomienia o ryzykach produkcyjnych i jakościowych",
+  "Odbiór alertów na smartfonie, tablecie, smartwatchu oraz komputerze",
+  "Konfigurowalne reguły powiadomień dopasowane do indywidualnych potrzeb zakładu",
+  "Tryb natychmiastowy, cykliczny lub dzienne podsumowanie wydajności na e-mail",
+  "Gwarancja pełnego wykorzystania wdrożonych systemów kontroli jakości",
+  "Bieżący nadzór nad wszystkimi kluczowymi punktami kontrolnymi produkcji",
+];
+
+const alertTypes: AlertTypeItem[] = [
+  {
+    title: "Nadmierne przestoje maszyny",
+    text: "Szybki sygnał o zatrzymaniu linii lub przedłużającym się postoju, pozwalający na natychmiastową interwencję.",
+  },
+  {
+    title: "Wzrost braków na zmianie",
+    text: "Informacja o przekroczeniu założonego poziomu odpadu lub odrzutów w trakcie bieżącej zmiany.",
+  },
+  {
+    title: "Niezgodność kodów kreskowych",
+    text: "Powiadomienie o nierozwiązanych błędach odczytu kodów (barcode no match) zagrażających jakości partii.",
+  },
+  {
+    title: "Wyłączenie alarmów i zmiany ustawień",
+    text: "Natychmiastowy alert w przypadku wyłączenia alarmów systemu lub ingerencji w krytyczne ustawienia procesu.",
+  },
+];
+
+const effectiveOgImage = heroImage || bannerImage;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "iQ Alerts — natychmiastowe powiadomienia produkcyjne i jakościowe W.H. Leary",
+      description:
+        "Moduł iQ Alerts W.H. Leary wysyła natychmiastowe, cykliczne lub dzienne powiadomienia o przestojach, wzroście braków, błędach kodów kreskowych i wyłączonych alarmach na smartfon, tablet, smartwatch lub komputer.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${effectiveOgImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "iQ Alerts",
+      alternateName: "W.H. Leary iQ Alerts Notifications",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Chmurowe powiadomienia o ryzykach produkcyjnych, przestojach i kontroli jakości",
+      operatingSystem:
+        "Chmura W.H. Leary (smartfon, tablet, smartwatch, komputer, e-mail)",
+      image: `${siteUrl}${effectiveOgImage}`,
+      description:
+        "Moduł iQ Alerts platformy iQ Smart Services informuje kadrę zarządzającą o ryzykach produkcyjnych i jakościowych w momencie ich wystąpienia — w tym o przestojach maszyny, wzroście braków na zmianie, niezgodnościach kodów kreskowych, zmianach ustawień oraz wyłączeniu alarmów.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      isPartOf: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/iq-smart#software`,
+        name: "iQ Smart Services",
+        url: `${siteUrl}/technologie/wh-leary/iq-smart`,
+      },
+      featureList: features,
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Uruchomienie iQ Alerts i konfiguracja powiadomień W.H. Leary w Polsce",
+      serviceType:
+        "Udostępnienie modułu iQ Alerts, dobór pakietu subskrypcyjnego i konfiguracja alertów produkcyjnych",
+      description:
+        "Zapewnienie dostępu do modułu iQ Alerts W.H. Leary oraz wsparcie w konfiguracji reguł powiadomień dla zakładów opakowaniowych w Polsce.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="iQ Alerts — powiadomienia produkcyjne i jakościowe W.H. Leary"
+  description="Moduł iQ Alerts W.H. Leary — natychmiastowe alerty o przestojach, wzroście braków, błędach kodów kreskowych i wyłączonych alarmach na smartfon, tablet, smartwatch i komputer."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="iQ Alerts — natychmiastowe powiadomienia produkcyjne W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        iQ Alerts
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Rosnące wymagania jakościowe odbiorców oraz presja na krótsze terminy
+        realizacji wymagają szybkiej i trafnej reakcji na zagrożenia na hali.
+        Moduł <strong class="font-semibold text-slate-900">iQ Alerts</strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        utrzymuje kadrę zarządzającą w stałym kontakcie z pracą linii,
+        natychmiast sygnalizując zdarzenia mogące zagrozić jakości partii lub
+        terminowemu wykonaniu zlecenia.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis i możliwości po lewej, rezerwacja grafiki po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Wczesna reakcja na zakłócenia — nawet poza halą produkcyjną
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              <strong class="font-semibold text-slate-900">iQ Alerts</strong>{" "}
+              pozwala kierownikom i technologom, którzy nie przebywają stale
+              przy maszynie, monitorować kluczowe ryzyka w czasie rzeczywistym.
+              Zdefiniowane przez użytkownika powiadomienia trafiają na dowolne
+              urządzenie inteligentne już przy pierwszym wystąpieniu problemu —
+              pozwalając ograniczyć przestoje, zredukować odpady i utrzymać
+              harmonogram produkcji.
+            </p>
+
+            <p>
+              System wspiera pełne wykorzystanie wdrożonej kontroli jakości na{" "}
+              <a
+                href="/produkty/sterowniki-maq-plus"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                sterownikach W.H. Leary
+              </a>{" "}
+              i w{" "}
+              <a
+                href="/technologie/wh-leary/system-operacyjny-monet"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Systemie Operacyjnym Monet
+              </a>
+              . Moduł dostępny jest w pakietach{" "}
+              <strong class="font-semibold text-slate-900">
+                Package # 2, Package # 3 oraz Package # 5
+              </strong>{" "}
+              w ramach{" "}
+              <a
+                href="/technologie/wh-leary/iq-smart"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                iQ Smart Services
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe możliwości iQ Alerts
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {features.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {brochurePdf && (
+            <div class="mt-8">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Broszura iQ Smart Services (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%): Rezerwacja grafiki -->
+        <figure class="lg:sticky lg:top-24 lg:col-span-2">
+          {heroImage ? (
+            <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-slate-100 shadow-xs">
+              <img
+                src={heroImage}
+                alt="iQ Alerts — powiadomienia produkcyjne i jakościowe W.H. Leary"
+                class="block aspect-square w-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-square w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+              <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                Rezerwacja grafiki (1:1)
+              </span>
+              <p class="mt-3 text-sm font-semibold text-slate-700">
+                iQ Alerts — powiadomienia
+              </p>
+              <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                Wpisz ścieżkę w <code class="font-mono">heroImage</code> u góry
+                pliku (np.{" "}
+                <code class="font-mono">/pictures/w-leary/iq-alerts.webp</code>
+                ).
+              </p>
+            </div>
+          )}
+          <figcaption class="mt-2.5 text-center text-xs text-slate-500">
+            Alerty na smartfon, tablet, smartwatch i komputer — w czasie
+            rzeczywistym
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Przykładowe rodzaje alertów -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Zakres monitorowanych zdarzeń · iQ Alerts
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          O jakich zdarzeniach informuje system?
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {alertTypes.map((alert) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <h3 class="text-base font-bold tracking-tight text-(--partner-accent)">
+              {alert.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {alert.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA) + powrót do iQ Smart Services -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz otrzymywać natychmiastowe alerty z kluczowych linii?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj liczbę sterowników W.H. Leary oraz zdarzenia, które chcesz
+            monitorować w pierwszej kolejności (przestoje, braki, kody, alarmy).
+            Dobierzemy pakiet i skonfigurujemy powiadomienia.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Zapytaj o iQ Alerts
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/technologie/wh-leary/iq-smart"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu iQ Smart Services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

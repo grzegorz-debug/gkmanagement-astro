@@ -1,0 +1,525 @@
+---
+import WhLearyProductTemplate from "../../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Technologie", href: "/technologie" },
+  { label: "iQ Smart Services" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/technologie/wh-leary/iq-smart`;
+const bannerImage = "/banners/iQ-banner.webp";
+
+interface ValuePillar {
+  title: string;
+  text: string;
+}
+
+interface IqModuleTile {
+  id: string;
+  code: string;
+  subtitle: string;
+  summary: string;
+  href: string;
+  src: string; // Po dodaniu grafiki do public/pictures/w-leary/ wpisz ścieżkę poniżej
+  alt: string;
+}
+
+interface IqPackageRow {
+  pkg: string;
+  remoteAccess: boolean;
+  dashboard: boolean;
+  status: boolean;
+  alerts: boolean;
+  offlineNotice: boolean;
+}
+
+const valuePillars: ValuePillar[] = [
+  {
+    title: "Industry 4.0 dla mieszanego parku maszynowego",
+    text: "Dane trafiają do chmury bezpośrednio ze sterownika W.H. Leary (np. Array lub Maq+), dzięki czemu jednym standardem monitoringu i raportowania można objąć zarówno nowe, jak i modernizowane maszyny różnych marek.",
+  },
+  {
+    title: "Niski próg wejścia bez ciężkiego projektu MES",
+    text: "Zamiast wielomiesięcznego wdrożenia IT uruchamiasz gotową usługę chmurową na sterowniku, który już fizycznie kontroluje klejenie, inspekcję jakości i odrzut — z otwartą ścieżką do strumieniowania danych do ERP.",
+  },
+  {
+    title: "Dostęp do chmury przez lokalnego integratora",
+    text: "Jako GK Management Sp. z o.o. zapewniamy klientom w Polsce bezpośredni dostęp do środowiska chmurowego W.H. Leary, pomagamy dobrać pakiet subskrypcyjny i spinamy dane z praktyką na hali.",
+  },
+];
+
+// ============================================================================
+// 5 MODUŁÓW iQ SMART SERVICES (kafelki prowadzące do podstron)
+// Po wrzuceniu grafik do public/pictures/w-leary/ uzupełnij pole `src`.
+// ============================================================================
+const iqModules: IqModuleTile[] = [
+  {
+    id: "iq-remote-access",
+    code: "iQ Remote Access",
+    subtitle: "Zdalna diagnostyka i wsparcie",
+    summary:
+      "Zdalna diagnostyka i rozwiązywanie problemów na sterowniku bez czekania na fizyczną wizytę serwisu.",
+    href: "/technologie/wh-leary/iq-smart/remote-access",
+    src: "", // np. "/pictures/w-leary/iq-remote-access.webp"
+    alt: "iQ Remote Access — zdalna diagnostyka sterowników W.H. Leary",
+  },
+  {
+    id: "iq-dashboard",
+    code: "iQ Dashboard",
+    subtitle: "Dane produkcyjne do analizy",
+    summary:
+      "Analiza wydajności maszyn, monitorowanie trendów oraz gotowe raporty operacyjne ze wszystkich zmian.",
+    href: "/technologie/wh-leary/iq-smart/dashboard",
+    src: "", // np. "/pictures/w-leary/iq-dashboard.webp"
+    alt: "iQ Dashboard — analiza danych produkcyjnych i raporty W.H. Leary",
+  },
+  {
+    id: "iq-alerts",
+    code: "iQ Alerts",
+    subtitle: "Powiadomienia alarmowe",
+    summary:
+      "Automatyczne alerty informujące o odchyleniach i zdarzeniach na linii w czasie rzeczywistym.",
+    href: "/technologie/wh-leary/iq-smart/alerts",
+    src: "", // np. "/pictures/w-leary/iq-alerts.webp"
+    alt: "iQ Alerts — powiadomienia o alertach produkcyjnych W.H. Leary",
+  },
+  {
+    id: "iq-status",
+    code: "iQ Status",
+    subtitle: "Monitorowanie wydajności",
+    summary:
+      "Bieżący podgląd wielkości produkcji i stanu pracy linii na podstawie danych ze sterownika.",
+    href: "/technologie/wh-leary/iq-smart/status",
+    src: "", // np. "/pictures/w-leary/iq-status.webp"
+    alt: "iQ Status — monitorowanie bieżącej produkcji W.H. Leary",
+  },
+  {
+    id: "iq-integration",
+    code: "iQ Integration",
+    subtitle: "Strumieniowanie danych do ERP",
+    summary:
+      "Bezpośrednie przekazywanie danych produkcyjnych ze sterownika na hali do zakładowych systemów ERP.",
+    href: "/technologie/wh-leary/iq-smart/integration",
+    src: "", // np. "/pictures/w-leary/iq-integration.webp"
+    alt: "iQ Integration — integracja danych produkcyjnych z ERP W.H. Leary",
+  },
+];
+
+// Zgodność 1:1 z tabelą iQ Packages na whleary.com
+const iqPackages: IqPackageRow[] = [
+  {
+    pkg: "Package # 1",
+    remoteAccess: true,
+    dashboard: false,
+    status: false,
+    alerts: false,
+    offlineNotice: true,
+  },
+  {
+    pkg: "Package # 2",
+    remoteAccess: false,
+    dashboard: true,
+    status: false,
+    alerts: true,
+    offlineNotice: true,
+  },
+  {
+    pkg: "Package # 3",
+    remoteAccess: true,
+    dashboard: true,
+    status: false,
+    alerts: true,
+    offlineNotice: true,
+  },
+  {
+    pkg: "Package # 4",
+    remoteAccess: false,
+    dashboard: true,
+    status: true,
+    alerts: false,
+    offlineNotice: true,
+  },
+  {
+    pkg: "Package # 5",
+    remoteAccess: true,
+    dashboard: true,
+    status: true,
+    alerts: true,
+    offlineNotice: true,
+  },
+];
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "iQ Smart Services — chmurowa platforma danych i diagnostyki W.H. Leary (Industry 4.0)",
+      description:
+        "Chmurowe usługi iQ Smart Services W.H. Leary przesyłające dane ze sterownika na hali w czasie rzeczywistym. Praktyczne wejście w Industry 4.0 dla mieszanego parku maszynowego z dostępem do chmury przez GK Management Sp. z o.o.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${bannerImage}`,
+      },
+      mainEntity: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#software`,
+      name: "iQ Smart Services",
+      alternateName: "W.H. Leary iQ Smart Cloud Based Service",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory:
+        "Chmurowa platforma monitorowania produkcji, diagnostyki i integracji danych (Industry 4.0)",
+      operatingSystem: "Chmura W.H. Leary / Sterowniki przemysłowe W.H. Leary",
+      image: `${siteUrl}${bannerImage}`,
+      description:
+        "Chmurowe rozwiązanie W.H. Leary przesyłające dane bezpośrednio ze sterownika na hali produkcyjnej przez bezpieczną sieć w czasie rzeczywistym. Umożliwia analizę wydajności maszyn, monitorowanie trendów, raportowanie operacyjne, zdalną diagnostykę oraz strumieniowanie danych do ERP. Dostępne w pięciu rocznych pakietach subskrypcyjnych na sterownik z powiadomieniem Offline Notice (e-mail lub SMS) w każdym pakiecie.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      featureList: [
+        "iQ Remote Access — zdalna diagnostyka i rozwiązywanie problemów",
+        "iQ Dashboard — dane produkcyjne do analizy, trendów i raportów operacyjnych",
+        "iQ Alerts — powiadomienia alarmowe w czasie rzeczywistym",
+        "iQ Status — bieżące monitorowanie wydajności produkcji",
+        "iQ Integration — strumieniowanie danych produkcyjnych do systemów ERP",
+        "Offline Notice w każdym pakiecie — powiadomienie e-mail lub SMS przy utracie połączenia sterownika",
+        "5 pakietów subskrypcyjnych rozliczanych rocznie za sterownik",
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#cloud-service`,
+      name: "Dostęp do chmury i wdrożenie iQ Smart Services w Polsce",
+      serviceType:
+        "Udostępnienie chmury W.H. Leary iQ Smart Services, dobór pakietu subskrypcyjnego i integracja danych produkcyjnych",
+      description:
+        "Zapewnienie dostępu do środowiska chmurowego iQ Smart Services W.H. Leary oraz wsparcie wdrożeniowe dla zakładów opakowaniowych w Polsce.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#software`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="iQ Smart Services — chmurowe usługi danych i diagnostyki W.H. Leary"
+  description="iQ Smart Services W.H. Leary — praktyczne wejście w Industry 4.0 dla mieszanego parku maszynowego. Zdalna diagnostyka, dashboardy, alerty, status produkcji i integracja ERP przez GK Management Sp. z o.o."
+  ogImage={bannerImage}
+  bannerImage={bannerImage}
+  bannerAlt="iQ Smart Services — chmurowe usługi danych i diagnostyki W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        iQ Smart Services
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Story / wprowadzenie (100% szerokości pola tekstowego) -->
+  <section class="w-full py-6 sm:py-8">
+    <div class="mx-auto w-full max-w-7xl space-y-4 px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+        Maksymalna efektywność produkcji na wyciągnięcie ręki
+      </h2>
+
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Na większości hal produkcyjnych cenne dane o prędkości biegu,
+        przestojach czy odrzutach kończą się na lokalnym ekranie maszyny — a
+        wnioski wyciąga się dopiero po zakończeniu zmiany.{" "}
+        <strong class="font-semibold text-slate-900">iQ Smart Services</strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        zmienia ten model: przesyła dane bezpośrednio ze{" "}
+        <a
+          href="/produkty/sterowniki-maq-plus"
+          class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+        >
+          sterownika na hali
+        </a>{" "}
+        przez bezpieczną sieć do chmury w czasie rzeczywistym, dając pełny obraz
+        pracy maszyn, trendów i raportów operacyjnych do podejmowania
+        świadomych, proaktywnych decyzji.
+      </p>
+
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        To praktyczne, ekonomiczne wejście w{" "}
+        <strong class="font-semibold text-slate-900">Industry 4.0</strong>,
+        które nie wymaga wymiany maszyn ani wielomiesięcznego projektu IT. Jako
+        integrator{" "}
+        <strong class="font-semibold text-slate-900">
+          GK Management Sp. z o.o.
+        </strong>{" "}
+        zapewniamy naszym klientom bezpośredni dostęp do chmury iQ oraz wsparcie
+        w uruchomieniu jej na pracujących liniach.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: 3 filary wartości (wielomarkowość, niski próg wejścia, lokalny integrator) -->
+  <section class="w-full pb-10 pt-2 sm:pb-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {valuePillars.map((pillar) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <h2 class="text-lg font-bold tracking-tight text-(--partner-accent)">
+              {pillar.title}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+              {pillar.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: 5 modułów iQ Smart Services — klikalny pas 5-kolumnowy do podstron -->
+  <section class="w-full pb-12 sm:pb-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Moduły platformy · W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Wybierz obszar iQ Smart Services
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-slate-600">
+          Każdy moduł odpowiada na konkretne zadanie na linii — od zdalnej
+          diagnostyki i alertów po analizę trendów i strumieniowanie danych do
+          ERP, w pełnej współpracy z{" "}
+          <a
+            href="/technologie/wh-leary/system-operacyjny-monet"
+            class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+          >
+            Systemem Operacyjnym Monet
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        {iqModules.map((mod) => (
+          <a
+            href={mod.href}
+            class="group flex flex-col rounded-xl border border-(--partner-border) bg-white p-3.5 transition hover:border-(--partner-accent) hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent)"
+          >
+            <div class="aspect-square w-full overflow-hidden rounded-lg bg-slate-100">
+              {mod.src ? (
+                <img
+                  src={mod.src}
+                  alt={mod.alt}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="flex h-full w-full flex-col items-center justify-center border border-dashed border-slate-300 bg-(--partner-surface) p-4 text-center">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-(--partner-accent)">
+                    {mod.code}
+                  </span>
+                  <span class="mt-1 text-[11px] text-slate-500">
+                    Rezerwacja grafiki (1:1)
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <h3 class="mt-3.5 text-base font-bold tracking-tight text-(--partner-accent) group-hover:text-(--partner-accent-hover)">
+              {mod.code}
+            </h3>
+            <p class="mt-0.5 text-xs font-semibold text-slate-500">
+              {mod.subtitle}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {mod.summary}
+            </p>
+
+            <span class="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold uppercase tracking-wider text-(--partner-accent)">
+              <span>Zobacz moduł</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Pakiety subskrypcyjne iQ Packages — tekst po lewej (1/3), tabela po prawej (2/3) -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Lewa kolumna: Opis pakietów i Offline Notice -->
+        <div class="lg:col-span-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Subskrypcja roczna na sterownik · iQ Packages
+          </p>
+          <h2 class="mt-1.5 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Pięć pakietów iQ oraz powiadomienie Offline Notice w standardzie
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            iQ Smart Services dostępne jest w pięciu pakietach subskrypcyjnych
+            rozliczanych rocznie za każdy sterownik. Wszystkie pakiety zawierają
+            funkcję{" "}
+            <strong class="font-semibold text-slate-900">Offline Notice</strong>
+            , która wysyła wiadomość e-mail lub SMS w chwili, gdy sterownik
+            traci łączność i przestaje zbierać dane — zapewniając ciągłość
+            rejestracji na każdej zmianie.
+          </p>
+        </div>
+
+        <!-- Prawa kolumna: Tabela pakietów -->
+        <div class="lg:col-span-8">
+          <div class="overflow-x-auto rounded-xl border border-(--partner-border) bg-white shadow-xs">
+            <table class="w-full min-w-135 border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-(--partner-surface) text-slate-900">
+                  <th class="px-3.5 py-3 font-bold">Pakiet</th>
+                  <th class="px-3 py-3 text-center font-bold">Remote Access</th>
+                  <th class="px-3 py-3 text-center font-bold">Dashboard</th>
+                  <th class="px-3 py-3 text-center font-bold">Status</th>
+                  <th class="px-3 py-3 text-center font-bold">Alerts</th>
+                  <th class="px-3 py-3 text-center font-bold">
+                    Offline Notice
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                {iqPackages.map((row) => (
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="whitespace-nowrap px-3.5 py-3 font-semibold text-slate-900">
+                      {row.pkg}
+                    </td>
+                    <td class="px-3 py-3 text-center">
+                      {row.remoteAccess ? (
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                          aria-label="W pakiecie"
+                        />
+                      ) : (
+                        <span class="text-slate-300">—</span>
+                      )}
+                    </td>
+                    <td class="px-3 py-3 text-center">
+                      {row.dashboard ? (
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                          aria-label="W pakiecie"
+                        />
+                      ) : (
+                        <span class="text-slate-300">—</span>
+                      )}
+                    </td>
+                    <td class="px-3 py-3 text-center">
+                      {row.status ? (
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                          aria-label="W pakiecie"
+                        />
+                      ) : (
+                        <span class="text-slate-300">—</span>
+                      )}
+                    </td>
+                    <td class="px-3 py-3 text-center">
+                      {row.alerts ? (
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-accent)"
+                          aria-label="W pakiecie"
+                        />
+                      ) : (
+                        <span class="text-slate-300">—</span>
+                      )}
+                    </td>
+                    <td class="px-3 py-3 text-center">
+                      {row.offlineNotice ? (
+                        <span
+                          class="inline-block h-2.5 w-2.5 rounded-full bg-(--partner-secondary,#a28e2a)"
+                          aria-label="W pakiecie"
+                        />
+                      ) : (
+                        <span class="text-slate-300">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 5: Domknięcie konwersyjne (CTA) -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz uruchomić dostęp do chmury iQ Smart Services na swoich
+            liniach?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj liczbę i modele sterowników W.H. Leary w zakładzie oraz
+            oczekiwany zakres danych (diagnostyka, dashboardy, alerty lub
+            integracja z ERP). Dobierzemy optymalny pakiet i przygotujemy
+            wdrożenie.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Zapytaj o dostęp do chmury iQ
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

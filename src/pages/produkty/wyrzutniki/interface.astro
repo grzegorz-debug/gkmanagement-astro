@@ -1,0 +1,610 @@
+---
+import WhLearyProductTemplate from "../../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "Wyrzutniki opakowań", href: "/produkty/wyrzutniki" },
+  { label: "Interfejs odrzutu maszyny" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/wyrzutniki/interface`;
+const bannerImage = "/banners/rejection-banner.webp";
+
+// ============================================================================
+// REZERWACJA MIEJSC NA GRAFIKI, WIDEO I KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const monetImage = ""; // np. "/pictures/w-leary/Monet_rejection.webp"
+const videoSrc = ""; // np. "/video/wh-leary/machine-rejection-interface.webm"
+const videoPoster = ""; // np. "/pictures/w-leary/bobst-flipper_whleary.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/MACHINE_REJECTION_INTERFACE.pdf"
+
+interface GallerySlot {
+  id: string;
+  label: string;
+  hint: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const gallerySlots: GallerySlot[] = [
+  {
+    id: "interface-foto-1",
+    label: "Grafika 1 — integracja z wyrzutem maszyny",
+    hint: "Miejsce na zdjęcie integracji na składarko-sklejarce (4:3)",
+    src: "",
+    alt: "Integracja interfejsu odrzutu W.H. Leary z wbudowanym układem maszyny",
+    caption:
+      "Spięcie kontroli i śledzenia W.H. Leary z wbudowanym odrzutem linii",
+  },
+  {
+    id: "interface-foto-2",
+    label: "Grafika 2 — śledzenie i czujnik weryfikacji odrzutu",
+    hint: "Miejsce na zdjęcie punktu odrzutu lub czujnika weryfikacji (4:3)",
+    src: "",
+    alt: "Weryfikacja skutecznego usunięcia kartonu na linii produkcyjnej",
+    caption: "Śledzenie użytku i potwierdzenie fizycznego usunięcia braku",
+  },
+];
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface IntegrationStep {
+  number: string;
+  title: string;
+  text: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Prędkość odrzutu pojedynczego użytku",
+    value: "650 m/min",
+    note: "(2 150 stóp/min) z technologią RejectTrak",
+  },
+  {
+    label: "Kontrola wykonania odrzutu",
+    value: "Czujnik błędu odrzutu",
+    note: "potwierdza faktyczne usunięcie wadliwego kartonu",
+  },
+  {
+    label: "Dedykowane zestawy montażowe",
+    value: "5 marek składarko-sklejarek",
+    note: "Bobst, Brausse, Duran (Omega), Heidelberg, Signature",
+  },
+];
+
+const features: string[] = [
+  "Wykorzystanie wbudowanego układu odrzutu maszyny macierzystej bez dublowania mechaniki",
+  "Technologia RejectTrak — śledzenie produktu od stacji kontroli jakości do punktu wyrzutu",
+  "Odrzut pojedynczego wadliwego użytku przy prędkości 650 m/min (2 150 stóp/min)",
+  "Czujnik błędu odrzutu (reject fail sensor) weryfikujący pełne usunięcie wadliwego kartonu",
+  "Dedykowane zestawy instalacyjne dla składarko-sklejarek: Bobst, Brausse, Duran (Omega), Heidelberg oraz Signature",
+  "Współpraca z systemem Monet (wiele wejść odległości oraz opcje Machine Clear przy zatrzymaniu maszyny lub podajnika)",
+];
+
+const integrationSteps: IntegrationStep[] = [
+  {
+    number: "01",
+    title: "Analiza wbudowanego odrzutu i automatyki maszyny",
+    text: "Sprawdzamy stan i logikę fabrycznego układu odrzutu na składarko-sklejarce, dostępne sygnały sterujące, rozmieszczenie stacji kontroli oraz wymagane prędkości biegu.",
+  },
+  {
+    number: "02",
+    title: "Dobór interfejsu, zestawu instalacyjnego i weryfikacji",
+    text: "Dobieramy konfigurację interfejsu W.H. Leary (z uwzględnieniem dedykowanych zestawów montażowych m.in. dla marek Bobst, Brausse, Duran/Omega, Heidelberg czy Signature) oraz sposób potwierdzania odrzutu.",
+  },
+  {
+    number: "03",
+    title: "Integracja ze sterowaniem Monet i testy w ruchu",
+    text: "Łączymy śledzenie produktu (RejectTrak / Monet) z układem odrzutu maszyny, konfigurujemy czujnik błędu odrzutu oraz opcje Machine Clear i uruchamiamy pracę na linii.",
+  },
+];
+
+const effectiveOgImage = monetImage || bannerImage;
+
+const schemaGraphNodes: Record<string, unknown>[] = [
+  {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: "Interfejs odrzutu maszyny (Machine Rejection Interface) — integracja i upgrade W.H. Leary",
+    description:
+      "Interfejs odrzutu maszyny W.H. Leary (Machine Rejection Interface) integrujący kontrolę jakości i śledzenie RejectTrak / Monet z wbudowanym układem odrzutu składarko-sklejarki. Odrzut pojedynczego użytku przy 650 m/min (2 150 ft/min), czujnik błędu odrzutu i zestawy dla Bobst, Brausse, Duran (Omega), Heidelberg i Signature.",
+    inLanguage: "pl-PL",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${effectiveOgImage}`,
+    },
+    mainEntity: {
+      "@id": `${pageUrl}#product`,
+    },
+    ...(videoSrc ? { video: { "@id": `${pageUrl}#video` } } : {}),
+  },
+  {
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: "GK Management Sp. z o.o.",
+    url: siteUrl,
+  },
+  {
+    "@type": "Organization",
+    "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+    name: "W.H. Leary",
+    url: "https://www.whleary.com",
+  },
+  {
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: "Interfejs odrzutu maszyny W.H. Leary",
+    alternateName: "Machine Rejection Interface",
+    category: "Wyrzutniki opakowań i automatyczne systemy odrzutu",
+    image: `${siteUrl}${effectiveOgImage}`,
+    description:
+      "Interfejs odrzutu maszyny W.H. Leary łączący system kontroli jakości i śledzenia (RejectTrak / Monet) z wbudowanym mechanizmem odrzutu maszyny macierzystej. Odrzuca pojedynczy wadliwy wyrób przy prędkości 650 m/min (2 150 stóp/min), wykorzystuje czujnik błędu odrzutu do potwierdzenia usunięcia kartonu oraz oferuje dedykowane zestawy instalacyjne dla składarko-sklejarek Bobst, Brausse, Duran (Omega), Heidelberg i Signature.",
+    brand: {
+      "@type": "Brand",
+      name: "W.H. Leary",
+    },
+    manufacturer: {
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+    },
+    isRelatedTo: [
+      {
+        "@type": "Product",
+        "@id": `${siteUrl}/produkty/wyrzutniki#product`,
+        name: "Systemy automatycznego odrzutu opakowań W.H. Leary",
+        url: `${siteUrl}/produkty/wyrzutniki`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/technologie/wh-leary/system-operacyjny-monet#software`,
+        name: "System Operacyjny Monet",
+        url: `${siteUrl}/technologie/wh-leary/system-operacyjny-monet`,
+      },
+    ],
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "Prędkość odrzutu pojedynczego użytku",
+        value: "650 m/min (2 150 stóp/min) z technologią RejectTrak",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Potwierdzenie odrzutu",
+        value: "Czujnik błędu odrzutu (reject fail sensor)",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Dedykowane zestawy instalacyjne",
+        value: "Bobst, Brausse, Duran (Omega), Heidelberg, Signature",
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Sterowanie i opróżnianie linii",
+        value:
+          "Współpraca z systemem Monet (wiele wejść odległości oraz opcje Machine Clear przy zatrzymaniu maszyny lub podajnika)",
+      },
+    ],
+  },
+  {
+    "@type": "Service",
+    "@id": `${pageUrl}#integration-service`,
+    name: "Integracja i modernizacja odrzutu na składarko-sklejarkach — W.H. Leary",
+    serviceType:
+      "Integracja interfejsu odrzutu maszyny W.H. Leary z wbudowanym układem odrzutu składarko-sklejarki oraz upgrade sterowania i śledzenia",
+    description:
+      "Audyt istniejącej maszyny, dobór interfejsu i zestawu montażowego W.H. Leary oraz integracja śledzenia wadliwych użytków z fabrycznym odrzutem linii.",
+    provider: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    areaServed: [
+      {
+        "@type": "Country",
+        name: "Polska",
+      },
+    ],
+    isRelatedTo: {
+      "@id": `${pageUrl}#product`,
+    },
+  },
+];
+
+if (videoSrc) {
+  schemaGraphNodes.push({
+    "@type": "VideoObject",
+    "@id": `${pageUrl}#video`,
+    name: "Interfejs odrzutu maszyny W.H. Leary — integracja i działanie",
+    description:
+      "Prezentacja działania interfejsu odrzutu maszyny W.H. Leary na linii produkcyjnej.",
+    thumbnailUrl: `${siteUrl}${videoPoster || effectiveOgImage}`,
+    contentUrl: `${siteUrl}${videoSrc}`,
+    encodingFormat: "video/webm",
+    inLanguage: "pl-PL",
+  });
+}
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": schemaGraphNodes,
+};
+---
+
+<WhLearyProductTemplate
+  title="Interfejs odrzutu maszyny — integracja i upgrade W.H. Leary"
+  description="Interfejs odrzutu maszyny W.H. Leary (Machine Rejection Interface) — integracja z wbudowanym odrzutem składarko-sklejarki, RejectTrak do 650 m/min (2 150 ft/min), czujnik błędu odrzutu i zestawy dla Bobst, Brausse, Duran (Omega), Heidelberg i Signature."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage}
+  bannerAlt="Interfejs odrzutu maszyny — systemy odrzutu W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        Interfejs odrzutu maszyny
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Intro na 100% szerokości pola tekstowego -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        <strong class="font-semibold text-slate-900">
+          Machine Rejection Interface firmy W.H. Leary
+        </strong>{" "}
+        łączy system kontroli jakości i śledzenia z wbudowanym układem odrzutu
+        maszyny macierzystej, pozwalając zmodernizować sterowanie i weryfikację
+        braków na istniejących składarko-sklejarkach bez budowania odrębnego
+        mechanizmu odrzutu.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki oraz opis integracji i upgrade'u (100% szerokości pola tekstowego) -->
+  <section class="w-full pb-12 pt-6 sm:pb-14 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-8 w-full">
+        <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+          Integracja ze sterowaniem, śledzenie RejectTrak i upgrade starszej
+          automatyki
+        </h2>
+
+        <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p>
+            W wielu zakładach składarko-sklejarki posiadają już fabryczny
+            mechanizm odrzutu, ale ich dotychczasowa elektronika, logika
+            śledzenia lub weryfikacja wykonania odrzutu nie nadążają za
+            dzisiejszymi wymaganiami jakościowymi i prędkościami pracy.
+            Rozwiązanie{" "}
+            <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+            wpina się w maszynę macierzystą, aby wykorzystać jej wbudowany układ
+            odrzutu i precyzyjnie usuwać niezgodne wyroby z linii produkcyjnej.
+          </p>
+
+          <p>
+            Po wykryciu niezgodności opatentowane oprogramowanie śledzące (
+            <em>RejectTrak</em>) prowadzi wyrób od stacji kontroli jakości aż do
+            punktu wyrzutu, a{" "}
+            <strong class="font-semibold text-slate-900">
+              czujnik błędu odrzutu
+            </strong>{" "}
+            potwierdza, że mechanizm faktycznie usunął wadliwy karton.
+            Rozwiązanie pozwala odrzucać pojedynczy wadliwy użytek przy
+            prędkościach rzędu{" "}
+            <strong class="font-semibold text-slate-900">
+              650 m/min (2 150 stóp/min)
+            </strong>
+            , a dla składarko-sklejarek marek{" "}
+            <strong class="font-semibold text-slate-900">
+              Bobst, Brausse, Duran (Omega), Heidelberg oraz Signature
+            </strong>{" "}
+            dostępne są dedykowane zestawy instalacyjne.
+          </p>
+
+          <p>
+            W praktyce wdrożeniowej taki interfejs sprawdza się wtedy, gdy
+            mechanika fabrycznego odrzutu na linii jest sprawna i dobrze
+            osadzona w maszynie, a celem jest podniesienie dokładności
+            śledzenia, powtarzalności oraz kontroli skuteczności odrzutu poprzez
+            spięcie z architekturą{" "}
+            <a
+              href="/produkty/sterowniki-maq-plus"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              sterowników W.H. Leary
+            </a>{" "}
+            i{" "}
+            <a
+              href="/technologie/wh-leary/system-operacyjny-monet"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              systemu Monet
+            </a>
+            . Jeśli wbudowany układ na starszej maszynie jest zużyty lub
+            ogranicza zakres formatów, porównujemy to podejście z montażem
+            dedykowanego wyrzutnika liniowego lub obrotowego.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h2 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Kluczowe cechy i założenia integracji
+        </h2>
+
+        <ul class="mt-4 grid grid-cols-1 gap-x-10 gap-y-3.5 text-base leading-relaxed text-slate-700 sm:grid-cols-2 lg:gap-x-12">
+          {features.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Pas medialny W.H. Leary — 2 zdjęcia + 1 wideo -->
+  <section class="w-full bg-(--partner-dark,#004b87) py-12 text-white sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          Galeria i wideo · W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          Integracja z odrzutem maszyny i weryfikacja w ruchu
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {gallerySlots.map((slot) => (
+          <figure class="flex flex-col">
+            {slot.src ? (
+              <div class="overflow-hidden rounded-xl border border-white/15 bg-black/25 shadow-lg">
+                <img
+                  src={slot.src}
+                  alt={slot.alt}
+                  class="block aspect-4/3 w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 p-6 text-center">
+                <span class="inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+                  {slot.label}
+                </span>
+                <p class="mt-3 max-w-xs text-xs leading-relaxed text-slate-300">
+                  {slot.hint}
+                </p>
+              </div>
+            )}
+            <figcaption class="mt-2.5 text-center text-xs text-slate-200">
+              {slot.caption}
+            </figcaption>
+          </figure>
+        ))}
+
+        <!-- Slot 3: Wideo -->
+        <figure class="flex flex-col">
+          {videoSrc ? (
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-black/40 shadow-lg">
+              <video
+                class="block aspect-4/3 w-full bg-black object-contain"
+                controls
+                poster={videoPoster || undefined}
+                disablepictureinpicture
+                disableRemotePlayback
+                controlslist="nodownload"
+                preload="metadata"
+                playsinline
+                aria-label="Prezentacja wideo: Interfejs odrzutu maszyny W.H. Leary w pracy"
+              >
+                <source src={videoSrc} type="video/webm" />
+                Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.
+              </video>
+            </div>
+          ) : (
+            <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-white/30 bg-white/5 p-6 text-center">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-(--partner-secondary,#a28e2a) text-white shadow-sm">
+                <svg
+                  class="ml-0.5 h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+              <span class="mt-3 text-xs font-bold uppercase tracking-wider text-white">
+                Rezerwacja wideo — Machine Rejection Interface
+              </span>
+              <p class="mt-1.5 max-w-xs text-xs leading-relaxed text-slate-300">
+                Uzupełnij <code class="font-mono text-white">videoSrc</code> u
+                góry pliku, aby włączyć odtwarzacz.
+              </p>
+            </div>
+          )}
+          <figcaption class="mt-2.5 text-center text-xs text-slate-200">
+            Prezentacja wideo: praca układu odrzutu na linii
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Oprogramowanie Monet — śledzenie produktu i Machine Clear -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-4">
+          {monetImage ? (
+            <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-3 shadow-xs">
+              <img
+                src={monetImage}
+                alt="Konfiguracja odrzutu i opróżniania maszyny w oprogramowaniu Monet W.H. Leary"
+                class="block h-auto w-full rounded-lg object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Rezerwacja grafiki — Monet OS
+              </span>
+              <p class="mt-2 max-w-xs text-xs leading-relaxed text-slate-500">
+                Ekran konfiguracji odrzutu w systemie Monet (zmienna{" "}
+                <code class="font-mono">monetImage</code>).
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="space-y-4 lg:col-span-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Sterowanie i śledzenie produktu · Monet OS
+          </p>
+          <h2 class="text-2xl font-bold tracking-tight text-(--partner-accent) sm:text-3xl">
+            Śledzenie użytków i opróżnianie linii w systemie Monet
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700 sm:text-lg">
+            Skuteczne wykorzystanie wbudowanego odrzutu maszyny wymaga ciągłego
+            śledzenia każdego arkusza lub kartonu.{" "}
+            <a
+              href="/technologie/wh-leary/system-operacyjny-monet"
+              class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+            >
+              System Operacyjny Monet
+            </a>{" "}
+            integruje technologie odrzutu oraz dane z wielu wejść odległości na
+            maszynie, aby doprowadzić oznaczony wadliwy wyrób do właściwego
+            punktu usunięcia i rozliczyć jego odrzut.
+          </p>
+          <p class="text-base leading-relaxed text-slate-700">
+            Rozwiązanie W.H. Leary oferuje również opcje <em>Machine Clear</em>{" "}
+            (zatrzymanie maszyny lub podajnika), które pozwalają usunąć produkty
+            niezweryfikowane pod kątem wszystkich wymaganych kontroli jakości.
+          </p>
+
+          {brochurePdf && (
+            <div class="pt-2">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Karta katalogowa Machine Rejection Interface (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 5: Integracja i upgrade krok po kroku -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Integracja i upgrade · GK Management &amp; W.H. Leary
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Jak łączymy kontrolę i śledzenie z układem odrzutu maszyny
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-slate-600">
+          Oceniamy istniejący układ na składarko-sklejarce i dobieramy sposób
+          integracji tak, aby wykorzystać potencjał maszyny i sterowania W.H.
+          Leary.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {integrationSteps.map((step) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs">
+            <span class="inline-flex rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold tracking-wider text-(--partner-badge-text)">
+              {step.number}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {step.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {step.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 6: Domknięcie konwersyjne (CTA) + powrót do przeglądu kategorii -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-white p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz zintegrować kontrolę jakości i śledzenie z odrzutem na swojej
+            składarko-sklejarce?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj markę i model maszyny, informację o posiadanym wbudowanym
+            układzie odrzutu oraz wymagane prędkości produkcji. Ocenimy
+            możliwość integracji lub doboru odrębnego wyrzutnika W.H. Leary.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj integrację odrzutu
+        </a>
+      </div>
+
+      <div>
+        <a
+          href="/produkty/wyrzutniki"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-(--partner-accent) transition hover:text-(--partner-accent-hover) sm:text-base"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Wróć do przeglądu wyrzutników opakowań</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>
