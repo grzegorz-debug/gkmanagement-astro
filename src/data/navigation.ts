@@ -45,6 +45,16 @@ export const NAV_ITEMS: NavItem[] = [
         href: '/produkty/wyrzutniki',
         partner: 'wh-leary',
       },
+      {
+        label: 'System Glue Fill',
+        href: '/produkty/glue-fill',
+        partner: 'wh-leary',
+      },
+      {
+        label: 'InvisiScore (Water Scoring)',
+        href: '/produkty/water-scoring',
+        partner: 'wh-leary',
+      },
     ],
   },
   {

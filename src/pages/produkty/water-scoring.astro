@@ -1,0 +1,456 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "InvisiScore (Water Scoring)" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/water-scoring`;
+
+// ============================================================================
+// REZERWACJA MIEJSC NA BANNER, GRAFIKĘ PORÓWNAWCZĄ ORAZ BROSZURĘ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const bannerImage = ""; // np. "/banners/water-scoring-banner.webp"
+const comparisonImage = ""; // np. "/pictures/w-leary/water-scoring-comparison.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/INVISISCORE_WATER_SCORING.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface SpecItem {
+  label: string;
+  value: string;
+}
+
+interface ApplicationArea {
+  tag: string;
+  title: string;
+  description: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Geometria zgięcia",
+    value: "Precyzyjna linia bigu",
+    note: "zgięcie podąża dokładnie za bigiem, a nie za kierunkiem fali",
+  },
+  {
+    label: "Ochrona powierzchni",
+    value: "Bez pękania linerów",
+    note: "wyższa elastyczność włókien chroni strukturę tektury i zadruk",
+  },
+  {
+    label: "Niezależne wdrożenie",
+    value: "Dowolna maszyna",
+    note: "praca jako samodzielny system lub moduł w sterowniku W.H. Leary",
+  },
+];
+
+const keyBenefits: string[] = [
+  "Proste zgięcia i powtarzalne szczeliny (consistent gaps) — wysoka dokładność wymiarowa gotowych pudeł",
+  "Eliminacja efektu rolling scores — zgięcie prowadzi się po linii bigu, także w poprzek kierunku fali",
+  "Brak pękania linerów i zadruku — ochrona estetyki opakowania i ograniczenie reklamacji jakościowych",
+  "Mniej zatorów u odbiorcy końcowego — łatwiejsze rozkładanie i stabilna praca pudeł w automatach pakujących",
+  "Wyższa prędkość biegu maszyny — płynniejsze składanie przekłada się bezpośrednio na wydajność zmiany",
+  "Elastyczna integracja — możliwość wpięcia w istniejący sterownik W.H. Leary lub wdrożenia jako niezależny układ",
+];
+
+// Zestawienie wdrożeniowe — 1:1 ze Schema.org (additionalProperty)
+const keySpecs: SpecItem[] = [
+  {
+    label: "Zasada działania",
+    value:
+      "Bezdotykowa, precyzyjna aplikacja szybkoschnącego płynu zmiękczającego w linii bigu",
+  },
+  {
+    label: "Medium robocze",
+    value:
+      "Płyn na bazie wody, bezalkoholowy (bezpieczny również dla opakowań spożywczych)",
+  },
+  {
+    label: "Obsługiwane podłoża",
+    value: "Tektura falista, karton lity, cienki papier (ulotki / wkładki)",
+  },
+  {
+    label: "Architektura sterowania",
+    value:
+      "System niezależny (standalone) lub rozbudowa istniejącego sterownika W.H. Leary",
+  },
+  {
+    label: "Efekt w procesie",
+    value:
+      "Redukcja sztywności zginania, wzrost elastyczności włókien, eliminacja naprężeń w spoinie",
+  },
+  {
+    label: "Zastosowanie na linii",
+    value:
+      "Składarko-sklejarki (w tym Flexo Folder Gluer), linie kartonowe, maszyny introligatorskie",
+  },
+];
+
+const applicationAreas: ApplicationArea[] = [
+  {
+    tag: "Obszar 01",
+    title: "Tektura falista (Flexo Folder Gluer)",
+    description:
+      "Wysoka sztywność przy niskiej masie tektury falistej utrudnia składanie — szczególnie w poprzek kierunku fali. Water scoring lokalnie obniża opór zginania, zapobiega łamaniu włókien oraz pękaniu wewnętrznego i zewnętrznego linera, eliminuje przekoszenia i zapewnia powtarzalne wymiary pudeł pod automatyczne pakowanie.",
+  },
+  {
+    tag: "Obszar 02",
+    title: "Opakowania kartonowe (Folding Carton)",
+    description:
+      "W opakowaniach zadrukowanych mechaniczne bigowanie często powoduje mikropęknięcia farby na krawędziach, przez które prześwituje surowe podłoże. Zastosowanie płynu zmiękczającego zwiększa elastyczność wierzchnich warstw w linii zgięcia, zachowując estetykę zadruku i bezpieczeństwo w aplikacjach spożywczych.",
+  },
+  {
+    tag: "Obszar 03",
+    title: "Introligatornia i ulotki (Print Finishing)",
+    description:
+      "Przy składaniu dużych arkuszy cienkiego papieru do małych formatów (np. ulotki farmaceutyczne o grubości 3–4 mm) naniesienie bardzo cienkiej linii wody w miejscach zgięcia sprawia, że złożone ulotki pozostają idealnie płaskie, nie „rozprężają się” i pozwalają na szybsze, bardziej zwarte pakowanie.",
+  },
+];
+
+const effectiveOgImage = comparisonImage || bannerImage || undefined;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "InvisiScore (Water Scoring) — zmiękczanie bigów W.H. Leary",
+      description:
+        "System InvisiScore Water Scoring W.H. Leary do bezdotykowego zmiękczania bigów na tekturze falistej, kartonie litym i w introligatorni. Eliminuje pękanie linerów, rolling scores i zatory w pakowaniu.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      ...(effectiveOgImage
+        ? {
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: `${siteUrl}${effectiveOgImage}`,
+            },
+          }
+        : {}),
+      mainEntity: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: "InvisiScore Water Scoring W.H. Leary",
+      alternateName: "System zmiękczania bigów Water Scoring",
+      category:
+        "Systemy zmiękczania bigów (Water Scoring) dla tektury falistej, kartonu litego i introligatorni",
+      ...(effectiveOgImage ? { image: `${siteUrl}${effectiveOgImage}` } : {}),
+      description:
+        "System InvisiScore Water Scoring firmy W.H. Leary aplikuje szybkoschnący, bezalkoholowy płyn zmiękczający na bazie wody dokładnie w linii bigu. Czasowo obniża sztywność zginania i zwiększa elastyczność włókien, eliminując efekt rolling scores, pękanie linerów oraz zadruku. Może pracować jako niezależny układ lub moduł w istniejącym sterowniku W.H. Leary.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      additionalProperty: keySpecs.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.value,
+      })),
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Dobór i wdrożenie systemu InvisiScore (Water Scoring) W.H. Leary w Polsce",
+      serviceType:
+        "Integracja układów zmiękczania bigów (water scoring) na składarko-sklejarkach, liniach FFG i maszynach introligatorskich",
+      description:
+        "Dobór konfiguracji i wdrożenie niezależnego układu InvisiScore Water Scoring lub jego integracja z istniejącym sterownikiem W.H. Leary na dowolnej maszynie w zakładach opakowaniowych w Polsce.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="InvisiScore (Water Scoring) — zmiękczanie bigów W.H. Leary"
+  description="System InvisiScore Water Scoring W.H. Leary do bezdotykowego zmiękczania bigów na tekturze falistej, kartonie litym i w introligatorni. Praca niezależna lub ze sterownikiem W.H. Leary."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage || undefined}
+  bannerAlt="InvisiScore (Water Scoring) — system zmiękczania bigów W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        InvisiScore (Water Scoring)
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Wprowadzenie (100% szerokości pola tekstowego) -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Gdy tradycyjne bigowanie mechaniczne nie obniża wystarczająco sztywności
+        zginania podłoża, w linii zgięcia pozostają naprężenia. Skutek na hali
+        jest natychmiastowy: karton próbuje „wrócić” do płaskiej postaci i zrywa
+        świeże spoiny klejowe, zewnętrzne warstwy (linery) oraz zadruk pękają, a
+        przekoszone zgięcia (<em>rolling scores</em>) powodują zatory na
+        automatycznych liniach pakujących u odbiorcy.{" "}
+        <strong class="font-semibold text-slate-900">
+          InvisiScore (Water Scoring)
+        </strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        rozwiązuje ten problem u źródła — aplikuje szybkoschnący płyn
+        zmiękczający dokładnie w linii bigu, czasowo obniżając sztywność podłoża
+        i zwiększając elastyczność włókien.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis po lewej, grafika + zestawienie po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Proste zgięcia i wyższa wydajność linii — bez pękania włókien i
+            przekoszeń
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              Precyzyjne naniesienie szybkoschnącego, bezalkoholowego płynu na
+              bazie wody dokładnie wzdłuż linii bigu natychmiast penetruje
+              podłoże — nawet przy najwyższych prędkościach pracy maszyny.
+              Dzięki czasowemu zmniejszeniu oporu zginania tektura i karton
+              składają się lekko, powtarzalnie i bez nadmiernych naprężeń w
+              spoinie klejowej.
+            </p>
+
+            <p>
+              Rozwiązanie eliminuje problem tzw. rolowania bigu (
+              <em>rolling scores</em>) oraz rozjeżdżania się szczelin (
+              <em>gaps</em>), które są główną przyczyną zatorów na maszynach
+              pakujących i liniach <em>pack-on-demand</em> u klienta końcowego.
+              Układ{" "}
+              <strong class="font-semibold text-slate-900">InvisiScore</strong>{" "}
+              może zostać dołożony do istniejącego sterownika{" "}
+              <a
+                href="/produkty/sterowniki-array"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Array
+              </a>{" "}
+              lub{" "}
+              <a
+                href="/produkty/sterowniki-maq-plus"
+                class="font-semibold text-(--partner-accent) underline decoration-(--partner-accent)/40 underline-offset-4 transition hover:decoration-(--partner-accent)"
+              >
+                Maq+
+              </a>{" "}
+              albo uruchomiony jako w pełni niezależny system na dowolnej
+              maszynie w zakładzie.
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Najważniejsze korzyści procesowe
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {keyBenefits.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {brochurePdf && (
+            <div class="mt-8">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Broszura InvisiScore Water Scoring (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%, sticky): Rezerwacja grafiki + Zestawienie wdrożeniowe -->
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:col-span-2">
+          <figure>
+            {comparisonImage ? (
+              <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-3 shadow-xs">
+                <img
+                  src={comparisonImage}
+                  alt="Porównanie zgięcia tektury falistej bez oraz z zastosowaniem technologii InvisiScore Water Scoring"
+                  class="block aspect-4/3 w-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+                <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                  Rezerwacja grafiki (4:3)
+                </span>
+                <p class="mt-3 text-sm font-semibold text-slate-700">
+                  InvisiScore Water Scoring — porównanie bigu
+                </p>
+                <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                  Wpisz ścieżkę w <code class="font-mono">comparisonImage</code>{" "}
+                  u góry pliku (np.{" "}
+                  <code class="font-mono">
+                    /pictures/w-leary/water-scoring-comparison.webp
+                  </code>
+                  ).
+                </p>
+              </div>
+            )}
+          </figure>
+
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-5 shadow-xs sm:p-6">
+            <h3 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              Zestawienie wdrożeniowe
+            </h3>
+
+            <dl class="mt-4 divide-y divide-slate-200/80 text-sm">
+              {keySpecs.map((spec) => (
+                <div class="py-2.5 first:pt-0 last:pb-0">
+                  <dt class="font-semibold text-slate-900">{spec.label}</dt>
+                  <dd class="mt-0.5 leading-relaxed text-slate-600">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Trzy kluczowe obszary zastosowań -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Zastosowania przemysłowe · Water Scoring
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Gdzie technologia InvisiScore daje największy efekt?
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {applicationAreas.map((area) => (
+          <article class="flex flex-col rounded-xl border border-(--partner-border) bg-white p-6 shadow-xs">
+            <span class="inline-flex w-fit rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-(--partner-badge-text)">
+              {area.tag}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {area.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {area.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA — door opener) -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Zmagasz się z pękającym linerem, przekoszeniem zgięć lub zatorami na
+            liniach pakujących u odbiorcy?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj typ maszyny, rodzaj podłoża (falę lub gramaturę kartonu) oraz
+            informację, czy pracujesz już na sterowniku W.H. Leary. Dobierzemy
+            niezależny układ{" "}
+            <strong class="font-semibold text-slate-900">
+              InvisiScore (Water Scoring)
+            </strong>{" "}
+            albo zintegrujemy go z Twoją istniejącą instalacją.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj wdrożenie InvisiScore
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>

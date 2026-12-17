@@ -1,0 +1,511 @@
+---
+import WhLearyProductTemplate from "../../templates/wh-leary/WhLearyProductTemplate.astro";
+import type { BreadcrumbItem } from "../../data/navigation";
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Produkty", href: "/produkty" },
+  { label: "System Glue Fill" },
+];
+
+const siteUrl = (Astro.site?.toString() || "https://gkmanagement.eu").replace(
+  /\/$/,
+  "",
+);
+const pageUrl = `${siteUrl}/produkty/glue-fill`;
+
+// ============================================================================
+// REZERWACJA MIEJSC NA BANNER, 2 GRAFIKI Z PDF ORAZ KARTĘ KATALOGOWĄ PDF
+// Po wrzuceniu plików do public/ wpisz ścieżki poniżej — boksy przełączą się same.
+// ============================================================================
+const bannerImage = ""; // np. "/banners/glue-fill-banner.webp"
+const productImage = ""; // Zdjęcie 1 (prawa kolumna): np. "/pictures/w-leary/glue-fill-controller.webp"
+const applicationImage = ""; // Zdjęcie 2 (lewa kolumna): np. "/pictures/w-leary/glue-fill-application.webp"
+const brochurePdf = ""; // np. "/docs/wh-leary/GLUE_FILL_LE_B.17.3.pdf"
+
+interface MetricItem {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface SpecItem {
+  label: string;
+  value: string;
+}
+
+interface ConfigLevel {
+  step: string;
+  title: string;
+  description: string;
+}
+
+const keyMetrics: MetricItem[] = [
+  {
+    label: "Technologia pomiaru",
+    value: "100% bezdotykowa",
+    note: "czujnik montowany nad klejownikiem — brak sond w kleju, minimalna konserwacja",
+  },
+  {
+    label: "Stabilność poziomu",
+    value: '6,3 mm (0,25")',
+    note: "automatyczne utrzymanie stałego poziomu podczas ciągłej pracy maszyny",
+  },
+  {
+    label: "Zakres wdrożenia",
+    value: "Dowolna maszyna",
+    note: "niezależny, w pełni customizowalny układ — bez wymiany obecnego sterownika",
+  },
+];
+
+const keyBenefits: string[] = [
+  "Zero kontaktu z klejem — brak zanurzonych sond, brak oblepiania czujnika i minimalna konserwacja",
+  "Ciągła praca linii — automatyczne utrzymanie poziomu co 6,3 mm bez zatrzymywania maszyny na dolewki",
+  "Odporność na trudną chemię — opcjonalne zawory gilotynowe z gniazdem teflonowym odporne na agresywne rozpuszczalniki",
+  "Ochrona przed przelaniem — automatyczne główne odcięcie bezpieczeństwa (main glue safety shut-down)",
+  "Pełna elastyczność wdrożenia — od samego monitoringu z alarmem po kompletny układ z zaworami i pompą 1:1 dla dowolnego klejownika",
+];
+
+// Minimalny Dowód Techniczny — zgodność 1:1 z kartą katalogową W.H. Leary B.17.3
+const keySpecs: SpecItem[] = [
+  {
+    label: "Pomiar poziomu",
+    value: "Bezdotykowy (brak sond i elementów zanurzonych w kleju)",
+  },
+  {
+    label: "Monitorowane stany",
+    value: "Niski poziom, wysoki poziom, napełnianie, brak napełniania",
+  },
+  {
+    label: "Dokładność utrzymania poziomu",
+    value: '6,3 mm (0,25")',
+  },
+  {
+    label: "Różnica poziomów (low / high)",
+    value: 'Regulowana do 152 mm (6")',
+  },
+  {
+    label: "Sygnalizacja i alarmy",
+    value:
+      "Diody LED stanu klejownika i zaworów, wyjścia alarmowe (wizualne i dźwiękowe), test ręczny zaworu",
+  },
+  {
+    label: "Zabezpieczenie przed przelaniem",
+    value: "Automatyczne główne odcięcie kleju (main glue safety shut-down)",
+  },
+  {
+    label: "Sterowanie i obudowa",
+    value: "Programowalny procesor, obudowa przemysłowa ze złączami DIN",
+  },
+  {
+    label: "Zasilanie i pobór mocy",
+    value: "230 V, 50 Hz (lub 115 V, 60 Hz), pobór 500 VA",
+  },
+  {
+    label: "Wymiary i masa sterownika",
+    value: "173 × 241 × 107 mm (szer. × wys. × gł.), 6 kg",
+  },
+  {
+    label: "Zestaw bazowy i zgodność",
+    value:
+      "Sterownik z przewodem zasilającym, czujnik z uchwytem i przewodem, certyfikat CE",
+  },
+  {
+    label: "Opcje rozbudowy",
+    value:
+      "Zawory gilotynowe 230 V / 115 V (gniazdo teflonowe), pompa klejowa 1:1 z wężem",
+  },
+];
+
+const configLevels: ConfigLevel[] = [
+  {
+    step: "Poziom 01",
+    title: "Bezdotykowy monitoring i alarmowanie",
+    description:
+      "Montaż czujnika nad dowolnym klejownikiem oraz sterownika z sygnalizacją LED i wyjściami alarmowymi (wizualnym i dźwiękowym) dla stanów niskiego i wysokiego poziomu.",
+  },
+  {
+    step: "Poziom 02",
+    title: "Automatyczne utrzymanie poziomu",
+    description:
+      "Rozbudowa o zawory gilotynowe z gniazdem teflonowym (230 V lub 115 V) utrzymujące poziom co 6,3 mm oraz automatyczne główne odcięcie bezpieczeństwa eliminujące ryzyko przelania.",
+  },
+  {
+    step: "Poziom 03",
+    title: "Kompletny układ zasilania szyty na miarę",
+    description:
+      "Pełna customizacja pod park maszynowy zakładu: integracja z pompą klejową 1:1, wężami, dedykowanym mocowaniem czujnika pod geometrię wanny oraz obecny sposób podawania kleju.",
+  },
+];
+
+const effectiveOgImage =
+  productImage || applicationImage || bannerImage || undefined;
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "System Glue Fill — bezdotykowa kontrola i utrzymanie poziomu kleju W.H. Leary",
+      description:
+        "Bezdotykowy, w pełni customizowalny system Glue Fill W.H. Leary (B.17.3) do monitorowania i automatycznego utrzymania stałego poziomu kleju co 6,3 mm w dowolnym klejowniku.",
+      inLanguage: "pl-PL",
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      ...(effectiveOgImage
+        ? {
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              url: `${siteUrl}${effectiveOgImage}`,
+            },
+          }
+        : {}),
+      mainEntity: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "GK Management Sp. z o.o.",
+      url: siteUrl,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      name: "W.H. Leary",
+      url: "https://www.whleary.com",
+    },
+    {
+      "@type": "Product",
+      "@id": `${pageUrl}#product`,
+      name: "System Glue Fill W.H. Leary",
+      alternateName: "Glue Pot Level Monitoring System (B.17.3)",
+      category:
+        "Bezdotykowe systemy kontroli i automatycznego uzupełniania poziomu kleju",
+      ...(effectiveOgImage ? { image: `${siteUrl}${effectiveOgImage}` } : {}),
+      description:
+        "Bezdotykowy system kontroli i utrzymania poziomu kleju W.H. Leary (B.17.3) przeznaczony do dowolnego klejownika. Monitoruje stany niski, wysoki, napełnianie i brak napełniania, utrzymuje stały poziom co 6,3 mm bez przerywania pracy maszyny, współpracuje z zaworami gilotynowymi z gniazdem teflonowym oraz pompami 1:1 i posiada automatyczne główne odcięcie bezpieczeństwa.",
+      brand: {
+        "@type": "Brand",
+        name: "W.H. Leary",
+      },
+      manufacturer: {
+        "@id": `${siteUrl}/partnerzy/wh-leary#manufacturer`,
+      },
+      additionalProperty: keySpecs.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.value,
+      })),
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Customizacja, dobór i integracja systemu Glue Fill W.H. Leary w Polsce",
+      serviceType:
+        "Dobór konfiguracji bezdotykowej kontroli poziomu kleju, zaworów gilotynowych i zasilania pompą 1:1",
+      description:
+        "Indywidualne dopasowanie i wdrożenie układu Glue Fill na dowolnej maszynie i klejowniku w zakładach opakowaniowych w Polsce — bez konieczności wymiany istniejącego systemu klejenia.",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "Polska",
+        },
+      ],
+      isRelatedTo: {
+        "@id": `${pageUrl}#product`,
+      },
+    },
+  ],
+};
+---
+
+<WhLearyProductTemplate
+  title="System Glue Fill — bezdotykowa kontrola poziomu kleju W.H. Leary"
+  description="Bezdotykowy, w pełni customizowalny system Glue Fill W.H. Leary do monitorowania i automatycznego utrzymania poziomu kleju co 6,3 mm w dowolnym klejowniku."
+  ogImage={effectiveOgImage}
+  bannerImage={bannerImage || undefined}
+  bannerAlt="System Glue Fill — bezdotykowa kontrola i utrzymanie poziomu kleju W.H. Leary"
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </Fragment>
+
+  <Fragment slot="content-top">
+    <div class="w-full text-center">
+      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        System Glue Fill
+      </h1>
+    </div>
+  </Fragment>
+
+  <!-- SEKCJA 1: Wprowadzenie (100% szerokości pola tekstowego) -->
+  <section class="w-full pt-6 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="w-full text-base leading-relaxed text-slate-700 sm:text-lg">
+        Tradycyjne układy kontroli poziomu oparte na zanurzonych sondach
+        wymagają stałego czyszczenia i ograniczają się wyłącznie do alarmowania,
+        gdy kleju już brakuje.{" "}
+        <strong class="font-semibold text-slate-900">System Glue Fill</strong>{" "}
+        firmy <strong class="font-semibold text-slate-900">W.H. Leary</strong>{" "}
+        rozwiązuje ten problem inaczej: bezdotykowy czujnik montowany
+        bezpośrednio nad dowolnym klejownikiem nie ma żadnego kontaktu ze
+        spoiwem, a sterownik nie tylko sygnalizuje stany graniczne, lecz
+        automatycznie utrzymuje stały poziom kleju w trakcie ciągłej pracy
+        maszyny — bez przerw na ręczne dolewki, bez ryzyka pracy „na sucho” i
+        bez przelania wanny.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEKCJA 2: Kluczowe metryki + układ 60/40 (opis + zdjęcie 2 po lewej, zdjęcie 1 + specyfikacja po prawej) -->
+  <section class="w-full pb-12 pt-6 sm:pb-16 sm:pt-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {keyMetrics.map((metric) => (
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) px-5 py-4">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {metric.label}
+            </dt>
+            <dd class="mt-1 text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+              {metric.value}
+            </dd>
+            <p class="mt-0.5 text-xs text-slate-600">{metric.note}</p>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-5 lg:gap-12">
+        <!-- Lewa kolumna (60%) -->
+        <div class="lg:col-span-3">
+          <h2 class="text-xl font-bold tracking-tight text-(--partner-accent) sm:text-2xl">
+            Stały poziom kleju na dowolnej maszynie — bez przestojów i bez sond
+            w kleju
+          </h2>
+
+          <div class="mt-4 space-y-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p>
+              System monitoruje cztery stany pracy klejownika (
+              <em>niski poziom</em>, <em>wysoki poziom</em>,{" "}
+              <em>napełnianie</em>, <em>brak napełniania</em>) i czytelnie
+              sygnalizuje je diodami LED na panelu sterownika. Przekroczenie
+              poziomów granicznych wyzwala alarm wizualny oraz dźwiękowy. Dzięki
+              bezdotykowemu pomiarowi obsługa i konserwacja czujnika są
+              ograniczone do minimum, a układ można wdrożyć na praktycznie
+              każdej maszynie — niezależnie od marki posiadanego sterownika
+              klejenia.
+            </p>
+
+            <p>
+              W wersji z automatycznym napełnianiem system utrzymuje stały
+              poziom kleju z dokładnością{" "}
+              <strong class="font-semibold text-slate-900">
+                6,3 mm (0,25")
+              </strong>{" "}
+              (z możliwością regulacji różnicy poziomów do{" "}
+              <strong class="font-semibold text-slate-900">152 mm</strong>).
+              Zastosowanie{" "}
+              <strong class="font-semibold text-slate-900">
+                zaworów gilotynowych z gniazdem teflonowym
+              </strong>{" "}
+              zapewnia odporność na agresywne rozpuszczalniki, a{" "}
+              <strong class="font-semibold text-slate-900">
+                automatyczne główne odcięcie bezpieczeństwa
+              </strong>{" "}
+              skutecznie eliminuje ryzyko przepełnienia klejownika. Całość
+              uzupełnia funkcja ręcznego napełniania do szybkiego testu zaworów
+              oraz opcja kompletnego zasilania z{" "}
+              <strong class="font-semibold text-slate-900">
+                pompą klejową 1:1
+              </strong>
+              .
+            </p>
+          </div>
+
+          <div class="mt-8 border-t border-slate-200 pt-6">
+            <h3 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Kluczowe korzyści i możliwości customizacji
+            </h3>
+
+            <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+              {keyBenefits.map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-(--partner-secondary,#a28e2a)" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Zdjęcie 2 z PDF B.17.3 — domyka wizualnie lewą kolumnę względem specyfikacji po prawej -->
+          <figure class="mt-8">
+            {applicationImage ? (
+              <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-3 shadow-xs sm:p-4">
+                <img
+                  src={applicationImage}
+                  alt="Montaż bezdotykowego czujnika Glue Fill nad klejownikiem oraz układ zaworu i zasilania"
+                  class="block aspect-4/3 w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+                <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                  Rezerwacja · Zdjęcie 2 z PDF (4:3)
+                </span>
+                <p class="mt-3 text-sm font-semibold text-slate-700">
+                  Zabudowa nad klejownikiem / komponenty układu Glue Fill
+                </p>
+                <p class="mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+                  Wpisz ścieżkę w{" "}
+                  <code class="font-mono">applicationImage</code> u góry pliku
+                  (np.{" "}
+                  <code class="font-mono">
+                    /pictures/w-leary/glue-fill-application.webp
+                  </code>
+                  ).
+                </p>
+              </div>
+            )}
+            <figcaption class="mt-2.5 text-center text-xs text-slate-500">
+              Bezdotykowy czujnik montowany nad klejownikiem — bez kontaktu z
+              klejem i bez ryzyka oblepiania
+            </figcaption>
+          </figure>
+
+          {brochurePdf && (
+            <div class="mt-8">
+              <a
+                href={brochurePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-(--partner-border) bg-white px-4 py-2.5 text-sm font-semibold text-(--partner-accent) shadow-xs transition hover:border-(--partner-accent) hover:bg-(--partner-surface)"
+              >
+                <span>Karta katalogowa Glue Fill B.17.3 (PDF)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Prawa kolumna (40%, sticky): Zdjęcie 1 + Minimalny Dowód Techniczny -->
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:col-span-2">
+          <figure>
+            {productImage ? (
+              <div class="overflow-hidden rounded-xl border border-(--partner-border) bg-white p-3 shadow-xs">
+                <img
+                  src={productImage}
+                  alt="System Glue Fill W.H. Leary — sterownik i bezdotykowy czujnik poziomu kleju"
+                  class="block aspect-4/3 w-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div class="flex aspect-4/3 w-full flex-col items-center justify-center rounded-xl border border-dashed border-(--partner-border) bg-(--partner-surface) p-6 text-center">
+                <span class="inline-flex rounded-full bg-(--partner-badge-bg) px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-(--partner-badge-text)">
+                  Rezerwacja · Zdjęcie 1 z PDF (4:3)
+                </span>
+                <p class="mt-3 text-sm font-semibold text-slate-700">
+                  Sterownik Systemu Glue Fill W.H. Leary
+                </p>
+                <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">
+                  Wpisz ścieżkę w <code class="font-mono">productImage</code> u
+                  góry pliku (np.{" "}
+                  <code class="font-mono">
+                    /pictures/w-leary/glue-fill-controller.webp
+                  </code>
+                  ).
+                </p>
+              </div>
+            )}
+          </figure>
+
+          <div class="rounded-xl border border-(--partner-border) bg-(--partner-surface) p-5 shadow-xs sm:p-6">
+            <h3 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+              Specyfikacja techniczna (B.17.3)
+            </h3>
+
+            <dl class="mt-4 divide-y divide-slate-200/80 text-sm">
+              {keySpecs.map((spec) => (
+                <div class="py-2.5 first:pt-0 last:pb-0">
+                  <dt class="font-semibold text-slate-900">{spec.label}</dt>
+                  <dd class="mt-0.5 leading-relaxed text-slate-600">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: Modułowa customizacja — 3 poziomy konfiguracji -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Konfiguracja pod konkretny zakład · Customizacja
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Trzy poziomy dopasowania systemu Glue Fill
+        </h2>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {configLevels.map((level) => (
+          <article class="flex flex-col rounded-xl border border-(--partner-border) bg-white p-6 shadow-xs">
+            <span class="inline-flex w-fit rounded-md bg-(--partner-badge-bg) px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-(--partner-badge-text)">
+              {level.step}
+            </span>
+            <h3 class="mt-3 text-lg font-bold tracking-tight text-slate-900">
+              {level.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {level.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 4: Domknięcie konwersyjne (CTA — door opener) -->
+  <section class="w-full border-t border-slate-200 bg-white py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-(--partner-border) bg-(--partner-surface) p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center lg:p-10">
+        <div class="max-w-3xl space-y-2.5">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Chcesz wyeliminować ręczne dolewanie kleju i ryzyko przelań na
+            swojej maszynie?
+          </h2>
+          <p class="text-base leading-relaxed text-slate-700">
+            Podaj typ maszyny, liczbę klejowników oraz rodzaj stosowanego kleju.
+            Skonfigurujemy bezdotykowy układ{" "}
+            <strong class="font-semibold text-slate-900">Glue Fill</strong>{" "}
+            dokładnie pod Twoją linię — bez konieczności wymiany obecnego
+            systemu klejenia.
+          </p>
+        </div>
+
+        <a
+          href="/kontakt"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg bg-(--partner-accent) px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-(--partner-accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--partner-accent) sm:text-base"
+        >
+          Skonsultuj konfigurację Glue Fill
+        </a>
+      </div>
+    </div>
+  </section>
+</WhLearyProductTemplate>
