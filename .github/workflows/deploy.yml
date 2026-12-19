@@ -20,9 +20,7 @@ jobs:
       - run: |
           npx astro check
           npm run build
-          rm -f dist/video/wh-leary/MAQ-Combination-Controller_001_1080p.webm \
-                dist/video/wh-leary/MAQ-Detection-for-Die-Cutter_1080p.webm \
-                dist/video/wh-leary/We-are-W-H-Leary-Company.webm
+          find dist -type f -size +25M -print -delete
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
