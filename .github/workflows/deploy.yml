@@ -1,4 +1,4 @@
-name: Deploy Astro to Cloudflare Pages
+﻿name: Deploy Astro to Cloudflare Pages
 
 on:
   push:
@@ -16,13 +16,18 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-      - run: npm ci
-      - run: |
-          npx astro check
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npx astro check
+      - name: Build & strip >25 MiB assets
+        run: |
           npm run build
           find dist -type f -size +25M -print -delete
-      - uses: cloudflare/wrangler-action@v3
+          ls -lh dist/video/wh-leary || true
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=gkmanagement-astro --branch=main
+          command: pages deploy dist --project-name=gkmanagement-astro --branch=main --commit-dirty=true
